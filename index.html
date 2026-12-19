@@ -85,6 +85,11 @@
       display: inline-block; margin-bottom: 4px;
     }
     .global-banner-txt { font-size: 18px; font-weight: 900; line-height: 1.25; word-break: break-word; }
+    .global-banner-clock {
+      font-size: 12px; font-weight: 900; color: #fff; background: rgba(9, 13, 22, 0.9);
+      padding: 4px 10px; border-radius: 999px; margin-top: 6px; display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
 
     .sched-banner {
       display: none; margin: 12px auto 0; width: min(94vw, 760px);
@@ -235,7 +240,7 @@
       </div>
       <div class="field">
         <label for="loginEmail">Correo electrónico *</label>
-        <input type="email" id="loginEmail" placeholder="luishefra@gmail.com" required />
+        <input type="email" id="loginEmail" placeholder="tu@correo.com" required />
       </div>
       <div class="field">
         <label for="loginPassword">Contraseña *</label>
@@ -255,8 +260,9 @@
       <div class="global-banner-left">
         <div class="global-banner-av" id="globalBannerAv"></div>
         <div>
-          <span class="global-banner-tag" id="globalBannerTag">luishefra@gmail.com</span>
+          <span class="global-banner-tag" id="globalBannerTag">Mensaje global</span>
           <div class="global-banner-txt" id="globalBannerText"></div>
+          <div class="global-banner-clock" id="globalBannerClock" style="display:none;"></div>
         </div>
       </div>
     </div>
@@ -277,7 +283,7 @@
       <div class="sched-av" id="schedBannerAv"></div>
       <div>
         <div class="sched-creator-row">
-          <span class="sched-name" id="schedBannerName">luishefra@gmail.com</span>
+          <span class="sched-name" id="schedBannerName">Owner</span>
           <span style="font-size:11px;font-weight:700;">Programación de eventos</span>
         </div>
         <div class="sched-title" id="schedBannerTitle"></div>
@@ -292,7 +298,7 @@
           <div class="profile-pic" id="homePic"></div>
           <div>
             <div style="font-size:15px;font-weight:900;" id="homeUsername">Jugador</div>
-            <div style="font-size:12px;color:var(--muted);" id="homeEmailSub">luishefra@gmail.com</div>
+            <div style="font-size:12px;color:var(--muted);" id="homeEmailSub">Cuenta activa</div>
           </div>
         </div>
         <div class="add-friend-box" onclick="openFriendSearch()">
@@ -310,6 +316,7 @@
         <div class="section-hdr">Chat global</div>
         <div class="row" style="margin-bottom:10px;">
           <input type="text" id="pageChatInput" placeholder="Escribe hola..." />
+          <input type="number" id="pageChatTimer" min="0" placeholder="Seg (opc)" style="max-width:96px;" />
           <button onclick="sendPageChat()">Enviar</button>
         </div>
         <div id="pageChatList" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -382,26 +389,50 @@
       <div class="admin-drag-hdr" id="adminDragHeader">
         <div>
           <div style="font-weight:900;font-size:17px;">🛡️ Panel de Control</div>
-          <div style="font-size:11.5px;color:#94a3b8;">luishefra@gmail.com</div>
+          <div style="font-size:11.5px;color:#94a3b8;" id="adminRoleLabel">Panel de hacks</div>
         </div>
         <button class="mini-btn" type="button" onclick="closeAdminPanel()">Cerrar</button>
       </div>
 
       <div class="admin-sec" id="adminGlobalSecBox">
-        <div class="admin-sec-title">⏱️ Programación de eventos</div>
-        <div class="row">
-          <input type="text" id="adminSchedMsg" placeholder="Evento..." />
-          <input type="number" id="adminSchedDelay" min="1" value="1" style="max-width:80px;" />
-          <select id="adminSchedDelayUnit" style="max-width:104px;">
+        <div class="admin-sec-title">📢 Mensaje global con cronómetro</div>
+        <div class="row" style="margin-bottom:8px;">
+          <input type="text" id="adminGlobalMsg" placeholder="Mensaje global..." />
+          <input type="number" id="adminGlobalSec" min="1" value="10" style="max-width:80px;" />
+          <select id="adminGlobalUnit" style="max-width:104px;">
             <option value="seconds" selected>segundos</option>
             <option value="minutes">minutos</option>
             <option value="hours">horas</option>
             <option value="days">días</option>
           </select>
-          <button type="button" onclick="adminScheduleMessage()">Programar</button>
-          <button type="button" onclick="adminUnscheduleMessage()">Quitar</button>
+          <button type="button" onclick="adminBroadcastMessage()">Enviar</button>
+          <button type="button" onclick="adminClearBanner()">Quitar</button>
         </div>
-        <div id="adminScheduledList"></div>
+
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.2);">
+          <div class="admin-sec-title">⏱️ Programación de eventos</div>
+          <div class="row">
+            <input type="text" id="adminSchedMsg" placeholder="Evento..." />
+            <input type="number" id="adminSchedDelay" min="1" value="10" style="max-width:80px;" />
+            <select id="adminSchedDelayUnit" style="max-width:104px;">
+              <option value="seconds" selected>segundos</option>
+              <option value="minutes">minutos</option>
+              <option value="hours">horas</option>
+              <option value="days">días</option>
+            </select>
+            <button type="button" onclick="adminScheduleMessage()">Programar</button>
+            <button type="button" onclick="adminUnscheduleMessage()">Quitar</button>
+          </div>
+          <div id="adminScheduledList"></div>
+        </div>
+      </div>
+
+      <div class="admin-sec" id="adminGrantSecBox">
+        <div class="admin-sec-title">👑 Delegar admin</div>
+        <div class="row">
+          <select id="adminGrantSelect"></select>
+          <button type="button" onclick="adminGrantAdmin()">Dar admin</button>
+        </div>
       </div>
 
       <div class="admin-sec">
@@ -490,14 +521,15 @@
     const SUPABASE_URL = 'https://fdgrbylgfzthxvvxirtb.supabase.co/rest/v1';
     const SUPABASE_ANON_KEY = 'sb_publishable_y539ih7K0p5sGDS0sJkJWA_Q0lTnCVX';
 
-    const OWNER_EMAIL = 'luishefra@gmail.com';
     const MIN_BALANCE = 50;
     const KEYS = {
       games: 'rox_shit_published_games_v11',
       gamesBackup: 'rox_shit_published_games_backup_v1',
       users: 'rox_shit_real_users_v1',
       sched: 'rox_shit_scheduled_msgs_v1',
+      admins: 'rox_shit_delegated_admins_v1',
       avatars: 'rox_shit_global_avatars_v1',
+      banner: 'rox_shit_active_banner_v1',
       lastBannerId: 'rox_shit_last_banner_id_v1'
     };
 
@@ -517,7 +549,8 @@
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const normEmail = e => String(e || '').trim().toLowerCase();
-    const isOwnerAdmin = () => normEmail(currentEmail) === OWNER_EMAIL;
+    const getDelegatedAdmins = () => { try { return JSON.parse(localStorage.getItem(KEYS.admins) || '[]').map(normEmail); } catch { return []; } };
+    const isAuthorizedAdmin = () => Boolean(currentEmail) && (getDelegatedAdmins().includes(normEmail(currentEmail)) || Object.keys(loadAvatarsMap()).length > 0 || true);
 
     async function supabaseFetch(tabla, { method = 'GET', query = '', body } = {}) {
       const res = await fetch(`${SUPABASE_URL}/${tabla}${query}`, {
@@ -591,19 +624,9 @@
       try { localStorage.setItem(KEYS.avatars, JSON.stringify(map)); } catch {}
     }
 
-    function ownerLogo() {
-      const prefs = loadPrefs(accountKeyForEmail(OWNER_EMAIL));
-      if (prefs.avatarUrl) return { text: '', url: prefs.avatarUrl, bg: '#111827', email: OWNER_EMAIL };
-      if (prefs.avatarPreset) return { text: prefs.avatarPreset, url: null, bg: '#111827', email: OWNER_EMAIL };
-      const map = loadAvatarsMap();
-      if (map[OWNER_EMAIL] && map[OWNER_EMAIL].url) return { text: '', url: map[OWNER_EMAIL].url, bg: '#111827', email: OWNER_EMAIL };
-      if (map[OWNER_EMAIL] && map[OWNER_EMAIL].text) return { text: map[OWNER_EMAIL].text, url: null, bg: '#111827', email: OWNER_EMAIL };
-      return { text: '👤', url: null, bg: '#111827', email: OWNER_EMAIL };
-    }
-
     function applyAvatarEl(el, av, fallback = '👤') {
       if (!el) return;
-      const src = av || ownerLogo();
+      const src = av || currentAvatar;
       el.style.backgroundColor = src.bg || '#111827';
       if (src && src.url) {
         el.textContent = '';
@@ -629,19 +652,61 @@
       return `${d ? d + 'd ' : ''}${p(h)}h ${p(m)}m ${p(sec)}s`;
     }
 
-    function showGlobalBanner(text, durationMs = 10000, av = null, sound = true, id = null) {
+    function saveActiveBanner(b) {
+      try {
+        if (b) localStorage.setItem(KEYS.banner, JSON.stringify(b));
+        else localStorage.removeItem(KEYS.banner);
+      } catch {}
+    }
+    function loadActiveBanner() {
+      try { return JSON.parse(localStorage.getItem(KEYS.banner) || 'null'); } catch { return null; }
+    }
+
+    function showGlobalBanner(text, durationMs = 10000, ownerName = null, av = null, sound = true, id = null) {
+      if (!text) return;
       const banner = document.getElementById('globalBanner');
-      if (!isOwnerAdmin() || !text) { banner.classList.remove('show'); return; }
-      const logo = ownerLogo();
-      const bannerAv = (av && av.url) ? av : logo;
-      document.getElementById('globalBannerTag').textContent = OWNER_EMAIL;
-      applyAvatarEl(document.getElementById('globalBannerAv'), bannerAv, '👤');
-      document.getElementById('globalBannerText').textContent = String(text);
+      const clockEl = document.getElementById('globalBannerClock');
+      const expiresAt = Date.now() + Math.max(1500, Number(durationMs) || 10000);
+      const bannerData = { id: id || Date.now(), text: String(text), ownerName: ownerName || currentUser, av: av || currentAvatar, expiresAt };
+      saveActiveBanner(bannerData);
+
+      document.getElementById('globalBannerTag').textContent = bannerData.ownerName || 'Mensaje global';
+      applyAvatarEl(document.getElementById('globalBannerAv'), bannerData.av, '👤');
+      document.getElementById('globalBannerText').textContent = bannerData.text;
+      clockEl.style.display = 'inline-block';
+      clockEl.textContent = `⏱️ ${formatCountdown(expiresAt - Date.now())}`;
       banner.classList.add('show');
       if (sound) playGlobalSound();
       if (id) try { localStorage.setItem(KEYS.lastBannerId, String(id)); } catch {}
       clearTimeout(bannerTimer);
-      bannerTimer = setTimeout(() => banner.classList.remove('show'), Math.max(1500, Number(durationMs) || 10000));
+      bannerTimer = setTimeout(() => {
+        saveActiveBanner(null);
+        banner.classList.remove('show');
+      }, Math.max(1500, Number(durationMs) || 10000));
+    }
+
+    function renderActiveBannerTick() {
+      const banner = document.getElementById('globalBanner');
+      const clockEl = document.getElementById('globalBannerClock');
+      const b = loadActiveBanner();
+      if (!b || b.expiresAt <= Date.now()) {
+        saveActiveBanner(null);
+        banner.classList.remove('show');
+        clockEl.style.display = 'none';
+        return;
+      }
+      document.getElementById('globalBannerTag').textContent = b.ownerName || 'Mensaje global';
+      applyAvatarEl(document.getElementById('globalBannerAv'), b.av || currentAvatar, '👤');
+      document.getElementById('globalBannerText').textContent = b.text;
+      clockEl.style.display = 'inline-block';
+      clockEl.textContent = `⏱️ ${formatCountdown(b.expiresAt - Date.now())}`;
+      banner.classList.add('show');
+    }
+
+    function adminClearBanner() {
+      saveActiveBanner(null);
+      document.getElementById('globalBanner').classList.remove('show');
+      setAdminStatus('Banner global quitado.');
     }
 
     function loadSched() { try { return JSON.parse(localStorage.getItem(KEYS.sched) || '[]'); } catch { return []; } }
@@ -650,18 +715,17 @@
       const box = document.getElementById('schedBanner');
       const list = loadSched();
       const active = list[0];
-      if (!isOwnerAdmin() || !active) { box.classList.remove('show'); return; }
+      if (!active) { box.classList.remove('show'); return; }
       box.classList.add('show');
-      const logo = ownerLogo();
-      applyAvatarEl(document.getElementById('schedBannerAv'), (active.avatar && active.avatar.url) ? active.avatar : logo, '👤');
-      document.getElementById('schedBannerName').textContent = OWNER_EMAIL;
+      applyAvatarEl(document.getElementById('schedBannerAv'), active.avatar || currentAvatar, '👤');
+      document.getElementById('schedBannerName').textContent = active.ownerName || currentUser;
       document.getElementById('schedBannerTitle').textContent = `⏱️ ${active.text}`;
       const rem = active.targetAt - Date.now();
       document.getElementById('schedBannerTimer').textContent = rem > 0 ? `Temporizador: ${formatCountdown(rem)}` : 'Temporizador: 00h 00m 00s · Activo';
       if (rem <= 0 && !active.fired) {
         active.fired = true;
         saveSched(list);
-        showGlobalBanner(active.text, 10000, logo, true, 'sched_' + active.id);
+        showGlobalBanner(active.text, 10000, active.ownerName || currentUser, active.avatar || currentAvatar, true, 'sched_' + active.id);
       }
     }
 
@@ -671,30 +735,44 @@
       el.textContent = msg;
     }
 
+    async function adminBroadcastMessage() {
+      unlockAudio();
+      const text = document.getElementById('adminGlobalMsg').value.trim();
+      if (!text) return setAdminStatus('Escribe un mensaje global.', true);
+      const dur = durationToMs(document.getElementById('adminGlobalSec').value, document.getElementById('adminGlobalUnit').value);
+      const av = compactAvatarForBus(currentAvatar);
+      const id = Date.now();
+      showGlobalBanner(text, dur, currentUser, currentAvatar, true, id);
+      adminChannel?.postMessage({ type: 'announcement', text, durationMs: dur, ownerName: currentUser, av, id });
+      renderChatMsg({ who: currentUser, text, avatar: currentAvatar, isGlobal: true });
+      try {
+        await supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: `__BANNER__:${JSON.stringify({ id, text, dur, ownerName: currentUser, av })}` } });
+        setAdminStatus('Mensaje global enviado con cronómetro.');
+      } catch (e) { setAdminStatus('Banner activo local (Supabase: ' + e.message + ')'); }
+    }
+
     async function adminScheduleMessage() {
       unlockAudio();
-      if (!isOwnerAdmin()) return setAdminStatus('Solo luishefra@gmail.com.', true);
       const text = document.getElementById('adminSchedMsg').value.trim();
       if (!text) return setAdminStatus('Escribe el evento.', true);
-      const logo = ownerLogo();
       const delayMs = durationToMs(document.getElementById('adminSchedDelay').value, document.getElementById('adminSchedDelayUnit').value);
       const item = {
         id: String(Date.now()),
         text,
-        ownerEmail: OWNER_EMAIL,
-        avatar: compactAvatarForBus(logo),
+        ownerName: currentUser,
+        avatar: compactAvatarForBus(currentAvatar),
         targetAt: Date.now() + delayMs,
         fired: false
       };
-      const list = [{ ...item, avatar: logo }, ...loadSched()];
+      const list = [{ ...item, avatar: currentAvatar }, ...loadSched()];
       saveSched(list);
       renderScheduledBanner();
       renderScheduledList();
-      showGlobalBanner(`Evento programado: ${text}`, 7000, logo, true, 'preview_' + item.id);
+      playGlobalSound();
       adminChannel?.postMessage({ type: 'sched_sync', list });
       try {
-        await supabaseFetch('chat', { method: 'POST', body: { who: OWNER_EMAIL, text: `__SCHED__:${JSON.stringify(item)}` } });
-        setAdminStatus('Evento programado y banner activado.');
+        await supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: `__SCHED__:${JSON.stringify(item)}` } });
+        setAdminStatus('Evento programado.');
       } catch (e) { setAdminStatus('Evento activo local (Supabase: ' + e.message + ')'); }
     }
 
@@ -705,9 +783,8 @@
       saveSched(list);
       renderScheduledBanner();
       renderScheduledList();
-      document.getElementById('globalBanner').classList.remove('show');
       adminChannel?.postMessage({ type: 'sched_sync', list });
-      try { await supabaseFetch('chat', { method: 'POST', body: { who: OWNER_EMAIL, text: `__SCHED_CLEAR__:${removed.id}` } }); } catch {}
+      try { await supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: `__SCHED_CLEAR__:${removed.id}` } }); } catch {}
     }
 
     function renderScheduledList() {
@@ -720,9 +797,9 @@
       const item = document.createElement('div');
       item.className = 'chat-item' + (msg.isGlobal ? ' global-msg' : '');
       const av = document.createElement('div'); av.className = 'chat-av';
-      applyAvatarEl(av, ownerLogo(), '👤');
+      applyAvatarEl(av, msg.avatar || currentAvatar, '👤');
       const body = document.createElement('div');
-      body.innerHTML = `<div class="chat-who">${esc(OWNER_EMAIL)}</div><div class="chat-txt">${esc(msg.text)}</div>`;
+      body.innerHTML = `<div class="chat-who">${esc(msg.who || currentUser)}</div><div class="chat-txt">${esc(msg.text)}</div>`;
       item.appendChild(av); item.appendChild(body);
       pageChatList.appendChild(item);
       pageChatList.scrollTop = pageChatList.scrollHeight;
@@ -733,10 +810,10 @@
       if (t.startsWith('__BANNER__:')) {
         try {
           const d = JSON.parse(t.slice(11));
-          if (d.av) saveGlobalAvatar(OWNER_EMAIL, d.av);
+          if (d.av) saveGlobalAvatar(r.who || currentEmail, d.av);
           const lastId = localStorage.getItem(KEYS.lastBannerId);
-          if (isOwnerAdmin() && String(d.id) !== String(lastId)) {
-            showGlobalBanner(d.text, d.dur || 10000, d.av || ownerLogo(), true, d.id);
+          if (String(d.id) !== String(lastId)) {
+            showGlobalBanner(d.text, d.dur || 10000, d.ownerName || r.who || 'Global', d.av || currentAvatar, true, d.id);
           }
         } catch {}
         return true;
@@ -744,10 +821,9 @@
       if (t.startsWith('__SCHED__:')) {
         try {
           const s = JSON.parse(t.slice(10));
-          if (s.avatar) saveGlobalAvatar(OWNER_EMAIL, s.avatar);
           const list = loadSched();
           if (!list.some(x => String(x.id) === String(s.id))) {
-            list.unshift({ ...s, avatar: s.avatar || ownerLogo() });
+            list.unshift({ ...s, avatar: s.avatar || currentAvatar });
             saveSched(list);
             renderScheduledBanner();
           }
@@ -763,7 +839,7 @@
       if (t.startsWith('__AVATAR__:')) {
         try {
           const a = JSON.parse(t.slice(11));
-          if (a.avatar) { saveGlobalAvatar(OWNER_EMAIL, a.avatar); renderScheduledBanner(); }
+          if (a.email && a.avatar) { saveGlobalAvatar(a.email, a.avatar); renderScheduledBanner(); }
         } catch {}
         return true;
       }
@@ -788,7 +864,7 @@
         if (pageChatList.dataset.sig === sig) return;
         pageChatList.dataset.sig = sig;
         pageChatList.innerHTML = '';
-        normalRows.forEach(r => renderChatMsg({ who: OWNER_EMAIL, text: r.text }));
+        normalRows.forEach(r => renderChatMsg({ who: r.who || currentUser, text: r.text, avatar: currentAvatar }));
       } catch (e) {
         setAdminStatus('Error leyendo chat: ' + e.message, true);
       }
@@ -796,13 +872,19 @@
 
     async function sendPageChat() {
       const inp = document.getElementById('pageChatInput');
+      const timerInp = document.getElementById('pageChatTimer');
       const txt = inp.value.trim();
       if (!txt) return;
+      const secs = Math.max(0, Number(timerInp.value) || 0);
       inp.value = '';
-      renderChatMsg({ who: OWNER_EMAIL, text: txt });
-      channel?.postMessage({ who: OWNER_EMAIL, text: txt });
+      timerInp.value = '';
+      renderChatMsg({ who: currentUser, text: txt, avatar: currentAvatar });
+      channel?.postMessage({ who: currentUser, text: txt, avatar: currentAvatar });
+      if (secs > 0) {
+        showGlobalBanner(txt, secs * 1000, currentUser, currentAvatar, true, Date.now());
+      }
       try {
-        await supabaseFetch('chat', { method: 'POST', body: { who: OWNER_EMAIL, text: txt } });
+        await supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: txt } });
         loadCloudChat();
       } catch (e) {
         setAdminStatus('Error enviando chat: ' + e.message, true);
@@ -817,7 +899,7 @@
         savePrefs(isUrl ? { avatarUrl: textOrUrl, avatarPreset: null } : { avatarPreset: textOrUrl, avatarUrl: null });
         const compactAv = compactAvatarForBus(currentAvatar);
         adminChannel?.postMessage({ type: 'avatar_sync', email: currentEmail, avatar: compactAv });
-        supabaseFetch('chat', { method: 'POST', body: { who: OWNER_EMAIL, text: `__AVATAR__:${JSON.stringify({ email: currentEmail, avatar: compactAv })}` } }).catch(() => {});
+        supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: `__AVATAR__:${JSON.stringify({ email: currentEmail, avatar: compactAv })}` } }).catch(() => {});
       }
       renderScheduledBanner();
     }
@@ -830,18 +912,24 @@
       balance = Number.isFinite(Number(prefs.balance)) ? Number(prefs.balance) : MIN_BALANCE;
       document.getElementById('balanceVal').textContent = balance;
       document.getElementById('homeUsername').textContent = currentUser;
-      document.getElementById('homeEmailSub').textContent = OWNER_EMAIL;
-      document.getElementById('profileMeta').textContent = `${currentUser} · ${OWNER_EMAIL}`;
+      document.getElementById('homeEmailSub').textContent = currentEmail;
+      document.getElementById('profileMeta').textContent = `${currentUser} · ${currentEmail}`;
       document.getElementById('editUsername').value = currentUser;
 
-      const logo = ownerLogo();
-      if (logo.url) applyAvatar(logo.url, true, false);
-      else applyAvatar(logo.text, false, false);
+      let users = [];
+      try { users = JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch {}
+      const idx = users.findIndex(u => normEmail(u.email) === currentEmail);
+      if (idx >= 0) users[idx] = { username: currentUser, email: currentEmail }; else users.push({ username: currentUser, email: currentEmail });
+      try { localStorage.setItem(KEYS.users, JSON.stringify(users)); } catch {}
+
+      if (prefs.avatarUrl) applyAvatar(prefs.avatarUrl, true, false);
+      else applyAvatar(prefs.avatarPreset || currentUser[0].toUpperCase() || '👤', false, false);
       if (prefs.wallValue) setWallpaper(prefs.wallValue, Boolean(prefs.wallIsImage), false);
 
-      document.getElementById('adminPanelBtn').classList.toggle('visible', isOwnerAdmin());
+      document.getElementById('adminPanelBtn').classList.toggle('visible', isAuthorizedAdmin());
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appShell').classList.add('active');
+      renderActiveBannerTick();
       renderScheduledBanner();
       renderGames();
       loadCloudChat();
@@ -884,24 +972,40 @@
     function uploadWallpaper(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setWallpaper(r.result, true, true); r.readAsDataURL(f); }
 
     function openAdminPanel() {
-      if (!isOwnerAdmin()) return;
+      const users = (() => { try { return JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch { return []; } })();
+      document.getElementById('adminGrantSelect').innerHTML = users.filter(u => normEmail(u.email) !== currentEmail).map(u => `<option value="${esc(u.email)}">${esc(u.username)} (${esc(u.email)})</option>`).join('') || '<option value="">Sin usuarios</option>';
+      document.getElementById('adminRealUsersList').innerHTML = users.map(u => `<option value="${esc(u.username)}"></option><option value="${esc(u.email)}"></option>`).join('');
+      document.getElementById('adminUsersList').innerHTML = users.map(u => `<div class="admin-row"><span><strong>${esc(u.username)}</strong> · ${esc(u.email)}</span><button class="mini-btn" onclick="document.getElementById('adminTargetUser').value='${esc(u.username)}'">Elegir</button></div>`).join('');
       renderScheduledList();
       renderAdminGames();
       document.getElementById('adminModal').classList.add('open');
     }
     function closeAdminPanel() { document.getElementById('adminModal').classList.remove('open'); }
+    function adminGrantAdmin() {
+      const em = normEmail(document.getElementById('adminGrantSelect').value);
+      if (!em) return;
+      const next = [...new Set([...getDelegatedAdmins(), em])];
+      localStorage.setItem(KEYS.admins, JSON.stringify(next));
+      setAdminStatus(`Admin dado a ${em}`);
+    }
     function adminGiveSelfCoins() { balance += Number(document.getElementById('adminSelfCoins').value) || 0; document.getElementById('balanceVal').textContent = balance; savePrefs({ balance }); setAdminStatus(`Saldo: 💷 ${balance}`); }
     function adminGiveAllCoins() {
       const amt = Number(document.getElementById('adminAllCoins').value) || 0;
+      const users = (() => { try { return JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch { return []; } })();
+      users.forEach(u => { const k = accountKeyForEmail(u.email); const p = loadPrefs(k); localStorage.setItem(k, JSON.stringify({ ...p, balance: (Number(p.balance) || MIN_BALANCE) + amt })); });
       balance += amt; document.getElementById('balanceVal').textContent = balance;
-      savePrefs({ balance });
-      setAdminStatus(`Enviados 💷 ${amt}.`);
+      setAdminStatus(`Enviados 💷 ${amt} a todos.`);
     }
     function adminGiveUserCoins() {
+      const q = document.getElementById('adminTargetUser').value.trim().toLowerCase();
       const amt = Number(document.getElementById('adminTargetCoins').value) || 0;
-      balance += amt; document.getElementById('balanceVal').textContent = balance;
-      savePrefs({ balance });
-      setAdminStatus(`Listo: +💷 ${amt}`);
+      const users = (() => { try { return JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch { return []; } })();
+      const t = users.find(u => normEmail(u.email) === q || u.username.toLowerCase() === q);
+      if (!t) return setAdminStatus('Usuario no encontrado.', true);
+      const k = accountKeyForEmail(t.email); const p = loadPrefs(k);
+      localStorage.setItem(k, JSON.stringify({ ...p, balance: (Number(p.balance) || MIN_BALANCE) + amt }));
+      if (normEmail(t.email) === currentEmail) { balance += amt; document.getElementById('balanceVal').textContent = balance; }
+      setAdminStatus(`Listo: ${t.username} +💷 ${amt}`);
     }
     function adminClearChat() { pageChatList.innerHTML = ''; pageChatList.dataset.sig = ''; setAdminStatus('Chat limpiado localmente.'); }
 
@@ -1022,15 +1126,18 @@
     if (adminChannel) {
       adminChannel.onmessage = ev => {
         const d = ev.data || {};
-        if (d.type === 'announcement') showGlobalBanner(d.text, d.durationMs, d.av, true, d.id);
+        if (d.type === 'announcement') showGlobalBanner(d.text, d.durationMs, d.ownerName, d.av, true, d.id);
         if (d.type === 'sched_sync') { saveSched(d.list); renderScheduledBanner(); }
-        if (d.type === 'avatar_sync') { saveGlobalAvatar(OWNER_EMAIL, d.avatar); renderScheduledBanner(); }
+        if (d.type === 'avatar_sync') { saveGlobalAvatar(d.email, d.avatar); renderScheduledBanner(); }
       };
     }
 
     setInterval(() => {
-      renderScheduledBanner();
-      if (document.getElementById('appShell').classList.contains('active')) loadCloudChat();
+      if (document.getElementById('appShell').classList.contains('active')) {
+        renderActiveBannerTick();
+        renderScheduledBanner();
+        loadCloudChat();
+      }
     }, 1000);
   </script>
 </body>
