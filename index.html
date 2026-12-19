@@ -91,28 +91,45 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .sched-banner {
+    .poll-banner, .sched-banner {
       display: none; margin: 12px auto 0; width: min(94vw, 760px);
       border-radius: 16px; padding: 14px 16px; color: #090d16;
     }
+    .poll-banner.show { display: block; }
     .sched-banner.show { display: flex; align-items: center; gap: 13px; }
-    .sched-creator-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
-    .sched-av {
+    .poll-creator-hdr, .sched-creator-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .poll-av, .sched-av {
       width: 46px; height: 46px; border-radius: 50%; background: #111827; color: #fff;
       border: 2px solid #ffffff; display: grid; place-items: center;
       font-weight: 900; font-size: 18px; overflow: hidden;
       background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto;
     }
-    .sched-name {
+    .poll-owner-name, .sched-name {
       font-size: 13px; font-weight: 900; color: #fff;
       background: rgba(9, 13, 22, 0.88); padding: 2px 9px; border-radius: 999px;
     }
-    .sched-title { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
-    .sched-timer {
+    .poll-q, .sched-title { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
+    .poll-meta, .sched-timer {
       font-size: 11.5px; font-weight: 800; color: #fff;
       background: rgba(9, 13, 22, 0.85); display: inline-block;
-      padding: 2px 9px; border-radius: 999px; margin-bottom: 4px; font-variant-numeric: tabular-nums;
+      padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-variant-numeric: tabular-nums;
     }
+    .poll-opts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .poll-vote-btn {
+      padding: 9px 14px; border-radius: 10px; border: 2px solid #ffffff;
+      background: rgba(9, 13, 22, 0.9); color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .poll-vote-btn.voted { background: #15803d; }
+    .poll-rank { display: flex; flex-direction: column; gap: 6px; }
+    .poll-rank-row {
+      position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; font-weight: 900; padding: 8px 11px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.92); border: 1.5px solid #ffffff; color: #090d16;
+    }
+    .poll-rank-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; transition: width 0.25s ease; z-index: 0; }
+    .poll-rank-row.leader .poll-rank-fill { background: linear-gradient(90deg, #16a34a, #22c55e); }
+    .poll-rank-row.loser .poll-rank-fill { background: linear-gradient(90deg, #dc2626, #f87171); }
+    .poll-rank-content { position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; gap: 8px; }
 
     /* Topbar & Layout */
     .topbar {
@@ -279,6 +296,18 @@
       </div>
     </header>
 
+    <div class="poll-banner rainbow-surface" id="pollBanner">
+      <div class="poll-creator-hdr">
+        <div class="poll-av" id="pollAvatar"></div>
+        <span class="poll-owner-name" id="pollOwnerName">Owner</span>
+        <span style="font-size:11px;font-weight:700;">Encuesta global</span>
+      </div>
+      <div class="poll-q" id="pollQuestion"></div>
+      <div class="poll-meta" id="pollMeta"></div>
+      <div class="poll-opts" id="pollOptions"></div>
+      <div class="poll-rank" id="pollRanking"></div>
+    </div>
+
     <div class="sched-banner rainbow-surface" id="schedBanner">
       <div class="sched-av" id="schedBannerAv"></div>
       <div>
@@ -344,7 +373,7 @@
             </div>
           </div>
           <div>
-            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Logo / avatar</div>
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Foto de perfil</div>
             <div class="preset-row">
               <button class="mini-btn" onclick="setAvatarPreset('👤')">👤</button>
               <button class="mini-btn" onclick="setAvatarPreset('😎')">😎</button>
@@ -389,15 +418,15 @@
       <div class="admin-drag-hdr" id="adminDragHeader">
         <div>
           <div style="font-weight:900;font-size:17px;">🛡️ Panel de Control</div>
-          <div style="font-size:11.5px;color:#94a3b8;" id="adminRoleLabel">Panel de hacks</div>
+          <div style="font-size:11.5px;color:#94a3b8;" id="adminRoleLabel">Owner: luishefra@gmail.com</div>
         </div>
         <button class="mini-btn" type="button" onclick="closeAdminPanel()">Cerrar</button>
       </div>
 
       <div class="admin-sec" id="adminGlobalSecBox">
         <div class="admin-sec-title">📢 Mensaje global con cronómetro</div>
-        <div class="row" style="margin-bottom:8px;">
-          <input type="text" id="adminGlobalMsg" placeholder="Mensaje global..." />
+        <div class="row">
+          <input type="text" id="adminGlobalMsg" placeholder="Escribe un anuncio..." />
           <input type="number" id="adminGlobalSec" min="1" value="10" style="max-width:80px;" />
           <select id="adminGlobalUnit" style="max-width:104px;">
             <option value="seconds" selected>segundos</option>
@@ -410,13 +439,33 @@
         </div>
 
         <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.2);">
+          <div class="admin-sec-title">📊 Encuesta global</div>
+          <div class="row" style="margin-bottom:6px;">
+            <input type="text" id="adminPollQuestion" placeholder="¿Quieren pizza?" />
+            <input type="number" id="adminPollDuration" min="1" value="10" style="max-width:80px;" />
+            <select id="adminPollUnit" style="max-width:104px;">
+              <option value="seconds">segundos</option>
+              <option value="minutes" selected>minutos</option>
+              <option value="hours">horas</option>
+              <option value="days">días</option>
+            </select>
+          </div>
+          <div class="row">
+            <input type="text" id="adminPollOpt1" value="Sí" />
+            <input type="text" id="adminPollOpt2" value="No" />
+            <input type="text" id="adminPollOpt3" placeholder="Opción 3 (opcional)" />
+            <button type="button" onclick="adminSendPoll()">Enviar</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.2);">
           <div class="admin-sec-title">⏱️ Programación de eventos</div>
           <div class="row">
-            <input type="text" id="adminSchedMsg" placeholder="Evento..." />
-            <input type="number" id="adminSchedDelay" min="1" value="10" style="max-width:80px;" />
+            <input type="text" id="adminSchedMsg" placeholder="Ej: Evento en..." />
+            <input type="number" id="adminSchedDelay" min="1" value="1" style="max-width:80px;" />
             <select id="adminSchedDelayUnit" style="max-width:104px;">
-              <option value="seconds" selected>segundos</option>
-              <option value="minutes">minutos</option>
+              <option value="seconds">segundos</option>
+              <option value="minutes" selected>minutos</option>
               <option value="hours">horas</option>
               <option value="days">días</option>
             </select>
@@ -521,11 +570,13 @@
     const SUPABASE_URL = 'https://fdgrbylgfzthxvvxirtb.supabase.co/rest/v1';
     const SUPABASE_ANON_KEY = 'sb_publishable_y539ih7K0p5sGDS0sJkJWA_Q0lTnCVX';
 
+    const ADMIN_EMAIL = 'luishefra@gmail.com';
     const MIN_BALANCE = 50;
     const KEYS = {
       games: 'rox_shit_published_games_v11',
       gamesBackup: 'rox_shit_published_games_backup_v1',
       users: 'rox_shit_real_users_v1',
+      poll: 'rox_shit_global_poll_v1',
       sched: 'rox_shit_scheduled_msgs_v1',
       admins: 'rox_shit_delegated_admins_v1',
       avatars: 'rox_shit_global_avatars_v1',
@@ -549,8 +600,9 @@
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const normEmail = e => String(e || '').trim().toLowerCase();
+    const isOwnerAdmin = () => normEmail(currentEmail) === ADMIN_EMAIL;
     const getDelegatedAdmins = () => { try { return JSON.parse(localStorage.getItem(KEYS.admins) || '[]').map(normEmail); } catch { return []; } };
-    const isAuthorizedAdmin = () => Boolean(currentEmail) && (getDelegatedAdmins().includes(normEmail(currentEmail)) || Object.keys(loadAvatarsMap()).length > 0 || true);
+    const isAuthorizedAdmin = () => isOwnerAdmin() || getDelegatedAdmins().includes(normEmail(currentEmail));
 
     async function supabaseFetch(tabla, { method = 'GET', query = '', body } = {}) {
       const res = await fetch(`${SUPABASE_URL}/${tabla}${query}`, {
@@ -624,6 +676,16 @@
       try { localStorage.setItem(KEYS.avatars, JSON.stringify(map)); } catch {}
     }
 
+    function ownerLogo() {
+      const prefs = loadPrefs(accountKeyForEmail(ADMIN_EMAIL));
+      if (prefs.avatarUrl) return { text: '', url: prefs.avatarUrl, bg: '#111827', email: ADMIN_EMAIL };
+      if (prefs.avatarPreset) return { text: prefs.avatarPreset, url: null, bg: '#111827', email: ADMIN_EMAIL };
+      const map = loadAvatarsMap();
+      if (map[ADMIN_EMAIL] && map[ADMIN_EMAIL].url) return { text: '', url: map[ADMIN_EMAIL].url, bg: '#111827', email: ADMIN_EMAIL };
+      if (map[ADMIN_EMAIL] && map[ADMIN_EMAIL].text) return { text: map[ADMIN_EMAIL].text, url: null, bg: '#111827', email: ADMIN_EMAIL };
+      return { text: '👤', url: null, bg: '#111827', email: ADMIN_EMAIL };
+    }
+
     function applyAvatarEl(el, av, fallback = '👤') {
       if (!el) return;
       const src = av || currentAvatar;
@@ -662,15 +724,17 @@
       try { return JSON.parse(localStorage.getItem(KEYS.banner) || 'null'); } catch { return null; }
     }
 
-    function showGlobalBanner(text, durationMs = 10000, ownerName = null, av = null, sound = true, id = null) {
+    function showGlobalBanner(text, durationMs = 10000, ownerName = 'Owner', av = null, sound = true, id = null) {
       if (!text) return;
       const banner = document.getElementById('globalBanner');
       const clockEl = document.getElementById('globalBannerClock');
-      const expiresAt = Date.now() + Math.max(1500, Number(durationMs) || 10000);
-      const bannerData = { id: id || Date.now(), text: String(text), ownerName: ownerName || currentUser, av: av || currentAvatar, expiresAt };
+      const dur = Math.max(1500, Number(durationMs) || 10000);
+      const expiresAt = Date.now() + dur;
+      const bannerAv = (av && av.url) ? av : (isOwnerAdmin() ? ownerLogo() : currentAvatar);
+      const bannerData = { id: id || Date.now(), text: String(text), ownerName: ownerName || currentUser, av: bannerAv, expiresAt };
       saveActiveBanner(bannerData);
 
-      document.getElementById('globalBannerTag').textContent = bannerData.ownerName || 'Mensaje global';
+      document.getElementById('globalBannerTag').textContent = `Owner · ${bannerData.ownerName}`;
       applyAvatarEl(document.getElementById('globalBannerAv'), bannerData.av, '👤');
       document.getElementById('globalBannerText').textContent = bannerData.text;
       clockEl.style.display = 'inline-block';
@@ -680,9 +744,12 @@
       if (id) try { localStorage.setItem(KEYS.lastBannerId, String(id)); } catch {}
       clearTimeout(bannerTimer);
       bannerTimer = setTimeout(() => {
-        saveActiveBanner(null);
-        banner.classList.remove('show');
-      }, Math.max(1500, Number(durationMs) || 10000));
+        const cur = loadActiveBanner();
+        if (!cur || cur.expiresAt <= Date.now()) {
+          saveActiveBanner(null);
+          banner.classList.remove('show');
+        }
+      }, dur);
     }
 
     function renderActiveBannerTick() {
@@ -695,7 +762,7 @@
         clockEl.style.display = 'none';
         return;
       }
-      document.getElementById('globalBannerTag').textContent = b.ownerName || 'Mensaje global';
+      document.getElementById('globalBannerTag').textContent = `Owner · ${b.ownerName || currentUser}`;
       applyAvatarEl(document.getElementById('globalBannerAv'), b.av || currentAvatar, '👤');
       document.getElementById('globalBannerText').textContent = b.text;
       clockEl.style.display = 'inline-block';
@@ -709,6 +776,54 @@
       setAdminStatus('Banner global quitado.');
     }
 
+    function loadPoll() { try { return JSON.parse(localStorage.getItem(KEYS.poll) || 'null'); } catch { return null; } }
+    function savePoll(p) { try { localStorage.setItem(KEYS.poll, JSON.stringify(p)); } catch {} }
+    function renderPollBanner() {
+      const box = document.getElementById('pollBanner');
+      const poll = loadPoll();
+      if (!poll || poll.expiresAt <= Date.now()) { box.classList.remove('show'); return; }
+      box.classList.add('show');
+      const logo = ownerLogo();
+      applyAvatarEl(document.getElementById('pollAvatar'), (poll.avatar && poll.avatar.url) ? poll.avatar : logo, '👤');
+      document.getElementById('pollOwnerName').textContent = poll.ownerName || 'Owner';
+      document.getElementById('pollQuestion').textContent = `📊 ${poll.question}`;
+      document.getElementById('pollMeta').textContent = `Restante: ${formatCountdown(poll.expiresAt - Date.now())}`;
+      const voterKey = currentEmail || currentUser;
+      const myVote = poll.votesByUser?.[voterKey] ?? null;
+      const optsEl = document.getElementById('pollOptions');
+      optsEl.innerHTML = '';
+      poll.options.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.className = 'poll-vote-btn' + (myVote === i ? ' voted' : '');
+        b.textContent = opt;
+        b.onclick = () => votePoll(i);
+        optsEl.appendChild(b);
+      });
+      const counts = poll.options.map((label, i) => ({ label, votes: Object.values(poll.votesByUser || {}).filter(v => v === i).length })).sort((a, b) => b.votes - a.votes);
+      const maxV = counts[0]?.votes || 0;
+      const total = counts.reduce((a, c) => a + c.votes, 0);
+      document.getElementById('pollRanking').innerHTML = counts.map((c, idx) => {
+        const pct = total ? Math.round((c.votes / total) * 100) : 0;
+        const leader = total > 0 && c.votes === maxV;
+        const loser = total > 0 && c.votes < maxV;
+        return `<div class="poll-rank-row ${leader ? 'leader' : loser ? 'loser' : ''}"><div class="poll-rank-fill" style="width:${total ? (leader ? 100 : Math.max(8, pct)) : 0}%;"></div><div class="poll-rank-content"><span>${leader ? '👑 ' : `#${idx + 1} `}${esc(c.label)}</span><span>${c.votes} (${pct}%)</span></div></div>`;
+      }).join('');
+    }
+
+    async function votePoll(optIdx) {
+      const poll = loadPoll();
+      if (!poll || poll.expiresAt <= Date.now()) return;
+      const voterKey = currentEmail || currentUser;
+      poll.votesByUser = poll.votesByUser || {};
+      poll.votesByUser[voterKey] = optIdx;
+      savePoll(poll);
+      renderPollBanner();
+      adminChannel?.postMessage({ type: 'poll_sync', poll });
+      try {
+        await supabaseFetch('chat', { method: 'POST', body: { who: `📊 ${currentUser}`, text: `__POLL_VOTE__:${JSON.stringify({ id: poll.id, voterId: voterKey, optIdx })}` } });
+      } catch {}
+    }
+
     function loadSched() { try { return JSON.parse(localStorage.getItem(KEYS.sched) || '[]'); } catch { return []; } }
     function saveSched(arr) { try { localStorage.setItem(KEYS.sched, JSON.stringify(arr)); } catch {} }
     function renderScheduledBanner() {
@@ -717,16 +832,12 @@
       const active = list[0];
       if (!active) { box.classList.remove('show'); return; }
       box.classList.add('show');
-      applyAvatarEl(document.getElementById('schedBannerAv'), active.avatar || currentAvatar, '👤');
-      document.getElementById('schedBannerName').textContent = active.ownerName || currentUser;
+      const logo = ownerLogo();
+      applyAvatarEl(document.getElementById('schedBannerAv'), (active.avatar && active.avatar.url) ? active.avatar : logo, '👤');
+      document.getElementById('schedBannerName').textContent = active.ownerName || 'Owner';
       document.getElementById('schedBannerTitle').textContent = `⏱️ ${active.text}`;
       const rem = active.targetAt - Date.now();
       document.getElementById('schedBannerTimer').textContent = rem > 0 ? `Temporizador: ${formatCountdown(rem)}` : 'Temporizador: 00h 00m 00s · Activo';
-      if (rem <= 0 && !active.fired) {
-        active.fired = true;
-        saveSched(list);
-        showGlobalBanner(active.text, 10000, active.ownerName || currentUser, active.avatar || currentAvatar, true, 'sched_' + active.id);
-      }
     }
 
     function setAdminStatus(msg, err = false) {
@@ -738,53 +849,62 @@
     async function adminBroadcastMessage() {
       unlockAudio();
       const text = document.getElementById('adminGlobalMsg').value.trim();
-      if (!text) return setAdminStatus('Escribe un mensaje global.', true);
+      if (!text) return setAdminStatus('Escribe un anuncio.', true);
       const dur = durationToMs(document.getElementById('adminGlobalSec').value, document.getElementById('adminGlobalUnit').value);
       const av = compactAvatarForBus(currentAvatar);
       const id = Date.now();
       showGlobalBanner(text, dur, currentUser, currentAvatar, true, id);
       adminChannel?.postMessage({ type: 'announcement', text, durationMs: dur, ownerName: currentUser, av, id });
-      renderChatMsg({ who: currentUser, text, avatar: currentAvatar, isGlobal: true });
+      renderChatMsg({ who: `📢 ${currentUser}`, text, avatar: currentAvatar, isGlobal: true });
       try {
-        await supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: `__BANNER__:${JSON.stringify({ id, text, dur, ownerName: currentUser, av })}` } });
-        setAdminStatus('Mensaje global enviado con cronómetro.');
+        await supabaseFetch('chat', { method: 'POST', body: { who: `📢 ${currentUser}`, text: `__BANNER__:${JSON.stringify({ id, text, dur, ownerName: currentUser, av })}` } });
+        setAdminStatus('Anuncio guardado con cronómetro.');
       } catch (e) { setAdminStatus('Banner activo local (Supabase: ' + e.message + ')'); }
     }
 
-    async function adminScheduleMessage() {
-      unlockAudio();
-      const text = document.getElementById('adminSchedMsg').value.trim();
-      if (!text) return setAdminStatus('Escribe el evento.', true);
-      const delayMs = durationToMs(document.getElementById('adminSchedDelay').value, document.getElementById('adminSchedDelayUnit').value);
-      const item = {
-        id: String(Date.now()),
-        text,
-        ownerName: currentUser,
-        avatar: compactAvatarForBus(currentAvatar),
-        targetAt: Date.now() + delayMs,
-        fired: false
+    async function adminSendPoll() {
+      const question = document.getElementById('adminPollQuestion').value.trim();
+      if (!question) return setAdminStatus('Escribe una pregunta.', true);
+      const options = [1, 2, 3].map(i => document.getElementById('adminPollOpt' + i).value.trim()).filter(Boolean);
+      const logo = ownerLogo();
+      const poll = {
+        id: Date.now(), question, options: options.length >= 2 ? options : ['Sí', 'No'],
+        ownerName: currentUser, avatar: compactAvatarForBus(logo),
+        expiresAt: Date.now() + durationToMs(document.getElementById('adminPollDuration').value, document.getElementById('adminPollUnit').value),
+        votesByUser: {}
       };
-      const list = [{ ...item, avatar: currentAvatar }, ...loadSched()];
-      saveSched(list);
-      renderScheduledBanner();
-      renderScheduledList();
-      playGlobalSound();
+      savePoll({ ...poll, avatar: logo }); renderPollBanner(); playGlobalSound();
+      adminChannel?.postMessage({ type: 'poll_sync', poll });
+      try {
+        await supabaseFetch('chat', { method: 'POST', body: { who: `📊 ${currentUser}`, text: `__POLL__:${JSON.stringify(poll)}` } });
+        setAdminStatus('Encuesta guardada.');
+      } catch (e) { setAdminStatus('Error: ' + e.message, true); }
+    }
+
+    async function adminScheduleMessage() {
+      const text = document.getElementById('adminSchedMsg').value.trim();
+      if (!text) return setAdminStatus('Escribe el mensaje.', true);
+      const logo = ownerLogo();
+      const item = {
+        id: String(Date.now()), text, ownerName: currentUser, avatar: compactAvatarForBus(logo),
+        targetAt: Date.now() + durationToMs(document.getElementById('adminSchedDelay').value, document.getElementById('adminSchedDelayUnit').value)
+      };
+      const list = [{ ...item, avatar: logo }, ...loadSched()];
+      saveSched(list); renderScheduledBanner(); renderScheduledList(); playGlobalSound();
       adminChannel?.postMessage({ type: 'sched_sync', list });
       try {
-        await supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: `__SCHED__:${JSON.stringify(item)}` } });
+        await supabaseFetch('chat', { method: 'POST', body: { who: `⏱️ ${currentUser}`, text: `__SCHED__:${JSON.stringify(item)}` } });
         setAdminStatus('Evento programado.');
-      } catch (e) { setAdminStatus('Evento activo local (Supabase: ' + e.message + ')'); }
+      } catch (e) { setAdminStatus('Error: ' + e.message, true); }
     }
 
     async function adminUnscheduleMessage() {
       const list = loadSched();
       if (!list.length) return;
       const removed = list.shift();
-      saveSched(list);
-      renderScheduledBanner();
-      renderScheduledList();
+      saveSched(list); renderScheduledBanner(); renderScheduledList();
       adminChannel?.postMessage({ type: 'sched_sync', list });
-      try { await supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: `__SCHED_CLEAR__:${removed.id}` } }); } catch {}
+      try { await supabaseFetch('chat', { method: 'POST', body: { who: `⏱️ ${currentUser}`, text: `__SCHED_CLEAR__:${removed.id}` } }); } catch {}
     }
 
     function renderScheduledList() {
@@ -797,9 +917,9 @@
       const item = document.createElement('div');
       item.className = 'chat-item' + (msg.isGlobal ? ' global-msg' : '');
       const av = document.createElement('div'); av.className = 'chat-av';
-      applyAvatarEl(av, msg.avatar || currentAvatar, '👤');
+      applyAvatarEl(av, msg.avatar || ownerLogo(), '👤');
       const body = document.createElement('div');
-      body.innerHTML = `<div class="chat-who">${esc(msg.who || currentUser)}</div><div class="chat-txt">${esc(msg.text)}</div>`;
+      body.innerHTML = `<div class="chat-who">${esc(msg.who)}</div><div class="chat-txt">${esc(msg.text)}</div>`;
       item.appendChild(av); item.appendChild(body);
       pageChatList.appendChild(item);
       pageChatList.scrollTop = pageChatList.scrollHeight;
@@ -810,10 +930,33 @@
       if (t.startsWith('__BANNER__:')) {
         try {
           const d = JSON.parse(t.slice(11));
-          if (d.av) saveGlobalAvatar(r.who || currentEmail, d.av);
+          if (d.av) saveGlobalAvatar(ADMIN_EMAIL, d.av);
           const lastId = localStorage.getItem(KEYS.lastBannerId);
           if (String(d.id) !== String(lastId)) {
-            showGlobalBanner(d.text, d.dur || 10000, d.ownerName || r.who || 'Global', d.av || currentAvatar, true, d.id);
+            showGlobalBanner(d.text, d.dur || 10000, d.ownerName || 'Owner', d.av || ownerLogo(), true, d.id);
+          }
+        } catch {}
+        return true;
+      }
+      if (t.startsWith('__POLL__:')) {
+        try {
+          const p = JSON.parse(t.slice(9));
+          if (p.avatar) saveGlobalAvatar(ADMIN_EMAIL, p.avatar);
+          const cur = loadPoll();
+          const mergedVotes = (cur && Number(cur.id) === Number(p.id)) ? { ...(p.votesByUser || {}), ...(cur.votesByUser || {}) } : (p.votesByUser || {});
+          savePoll({ ...p, avatar: p.avatar || ownerLogo(), votesByUser: mergedVotes });
+          renderPollBanner();
+        } catch {}
+        return true;
+      }
+      if (t.startsWith('__POLL_VOTE__:')) {
+        try {
+          const v = JSON.parse(t.slice(14));
+          const cur = loadPoll();
+          if (cur && Number(cur.id) === Number(v.id)) {
+            cur.votesByUser = cur.votesByUser || {};
+            cur.votesByUser[v.voterId] = v.optIdx;
+            savePoll(cur); renderPollBanner();
           }
         } catch {}
         return true;
@@ -821,12 +964,9 @@
       if (t.startsWith('__SCHED__:')) {
         try {
           const s = JSON.parse(t.slice(10));
+          if (s.avatar) saveGlobalAvatar(ADMIN_EMAIL, s.avatar);
           const list = loadSched();
-          if (!list.some(x => String(x.id) === String(s.id))) {
-            list.unshift({ ...s, avatar: s.avatar || currentAvatar });
-            saveSched(list);
-            renderScheduledBanner();
-          }
+          if (!list.some(x => String(x.id) === String(s.id))) { list.unshift({ ...s, avatar: s.avatar || ownerLogo() }); saveSched(list); renderScheduledBanner(); }
         } catch {}
         return true;
       }
@@ -839,7 +979,7 @@
       if (t.startsWith('__AVATAR__:')) {
         try {
           const a = JSON.parse(t.slice(11));
-          if (a.email && a.avatar) { saveGlobalAvatar(a.email, a.avatar); renderScheduledBanner(); }
+          if (a.email && a.avatar) { saveGlobalAvatar(a.email, a.avatar); renderPollBanner(); renderScheduledBanner(); }
         } catch {}
         return true;
       }
@@ -852,7 +992,7 @@
         if (!Array.isArray(rows)) return;
         rows.forEach(r => {
           const t = String(r.text || '');
-          if (t.startsWith('__BANNER__:') || t.startsWith('__SCHED__:') || t.startsWith('__SCHED_CLEAR__:') || t.startsWith('__AVATAR__:')) {
+          if (t.startsWith('__BANNER__:') || t.startsWith('__POLL__:') || t.startsWith('__POLL_VOTE__:') || t.startsWith('__SCHED__:') || t.startsWith('__SCHED_CLEAR__:') || t.startsWith('__AVATAR__:')) {
             processControlRow(r);
           }
         });
@@ -864,7 +1004,7 @@
         if (pageChatList.dataset.sig === sig) return;
         pageChatList.dataset.sig = sig;
         pageChatList.innerHTML = '';
-        normalRows.forEach(r => renderChatMsg({ who: r.who || currentUser, text: r.text, avatar: currentAvatar }));
+        normalRows.forEach(r => renderChatMsg({ who: r.who, text: r.text, avatar: ownerLogo() }));
       } catch (e) {
         setAdminStatus('Error leyendo chat: ' + e.message, true);
       }
@@ -880,9 +1020,7 @@
       timerInp.value = '';
       renderChatMsg({ who: currentUser, text: txt, avatar: currentAvatar });
       channel?.postMessage({ who: currentUser, text: txt, avatar: currentAvatar });
-      if (secs > 0) {
-        showGlobalBanner(txt, secs * 1000, currentUser, currentAvatar, true, Date.now());
-      }
+      if (secs > 0) showGlobalBanner(txt, secs * 1000, currentUser, currentAvatar, true, Date.now());
       try {
         await supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: txt } });
         loadCloudChat();
@@ -893,15 +1031,15 @@
 
     function applyAvatar(textOrUrl, isUrl = false, persist = true) {
       currentAvatar = isUrl ? { text: '', url: textOrUrl, bg: '#111827' } : { text: textOrUrl, url: null, bg: '#111827' };
-      ['profilePic', 'homePic', 'navAv', 'globalBannerAv', 'schedBannerAv'].forEach(id => applyAvatarEl(document.getElementById(id), currentAvatar, '👤'));
+      ['profilePic', 'homePic', 'navAv'].forEach(id => applyAvatarEl(document.getElementById(id), currentAvatar, currentUser[0] || '👤'));
       if (currentEmail) saveGlobalAvatar(currentEmail, currentAvatar);
       if (persist) {
         savePrefs(isUrl ? { avatarUrl: textOrUrl, avatarPreset: null } : { avatarPreset: textOrUrl, avatarUrl: null });
         const compactAv = compactAvatarForBus(currentAvatar);
         adminChannel?.postMessage({ type: 'avatar_sync', email: currentEmail, avatar: compactAv });
-        supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: `__AVATAR__:${JSON.stringify({ email: currentEmail, avatar: compactAv })}` } }).catch(() => {});
+        supabaseFetch('chat', { method: 'POST', body: { who: `🖼️ ${currentUser}`, text: `__AVATAR__:${JSON.stringify({ email: currentEmail, avatar: compactAv })}` } }).catch(() => {});
       }
-      renderScheduledBanner();
+      renderPollBanner(); renderScheduledBanner();
     }
 
     function enterAppWithSession(username, email) {
@@ -929,11 +1067,7 @@
       document.getElementById('adminPanelBtn').classList.toggle('visible', isAuthorizedAdmin());
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appShell').classList.add('active');
-      renderActiveBannerTick();
-      renderScheduledBanner();
-      renderGames();
-      loadCloudChat();
-      renderSaveSummary();
+      renderActiveBannerTick(); renderPollBanner(); renderScheduledBanner(); renderGames(); loadCloudChat(); renderSaveSummary();
     }
 
     document.getElementById('loginForm').addEventListener('submit', e => {
@@ -953,8 +1087,8 @@
       currentEmail = '';
       accountKey = '';
       document.getElementById('globalBanner').classList.remove('show');
+      document.getElementById('pollBanner').classList.remove('show');
       document.getElementById('schedBanner').classList.remove('show');
-      setWallpaper('#ffffff', false, false);
       document.getElementById('appShell').classList.remove('active');
       document.getElementById('authScreen').classList.remove('hidden');
     }
@@ -972,8 +1106,9 @@
     function uploadWallpaper(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setWallpaper(r.result, true, true); r.readAsDataURL(f); }
 
     function openAdminPanel() {
+      if (!isAuthorizedAdmin()) return;
       const users = (() => { try { return JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch { return []; } })();
-      document.getElementById('adminGrantSelect').innerHTML = users.filter(u => normEmail(u.email) !== currentEmail).map(u => `<option value="${esc(u.email)}">${esc(u.username)} (${esc(u.email)})</option>`).join('') || '<option value="">Sin usuarios</option>';
+      document.getElementById('adminGrantSelect').innerHTML = users.filter(u => normEmail(u.email) !== ADMIN_EMAIL).map(u => `<option value="${esc(u.email)}">${esc(u.username)} (${esc(u.email)})</option>`).join('') || '<option value="">Sin usuarios</option>';
       document.getElementById('adminRealUsersList').innerHTML = users.map(u => `<option value="${esc(u.username)}"></option><option value="${esc(u.email)}"></option>`).join('');
       document.getElementById('adminUsersList').innerHTML = users.map(u => `<div class="admin-row"><span><strong>${esc(u.username)}</strong> · ${esc(u.email)}</span><button class="mini-btn" onclick="document.getElementById('adminTargetUser').value='${esc(u.username)}'">Elegir</button></div>`).join('');
       renderScheduledList();
@@ -1127,8 +1262,9 @@
       adminChannel.onmessage = ev => {
         const d = ev.data || {};
         if (d.type === 'announcement') showGlobalBanner(d.text, d.durationMs, d.ownerName, d.av, true, d.id);
+        if (d.type === 'poll_sync') { savePoll(d.poll); renderPollBanner(); }
         if (d.type === 'sched_sync') { saveSched(d.list); renderScheduledBanner(); }
-        if (d.type === 'avatar_sync') { saveGlobalAvatar(d.email, d.avatar); renderScheduledBanner(); }
+        if (d.type === 'avatar_sync') { saveGlobalAvatar(d.email, d.avatar); renderPollBanner(); renderScheduledBanner(); }
       };
     }
 
@@ -1136,6 +1272,7 @@
       if (document.getElementById('appShell').classList.contains('active')) {
         renderActiveBannerTick();
         renderScheduledBanner();
+        renderPollBanner();
         loadCloudChat();
       }
     }, 1000);
