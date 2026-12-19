@@ -31,7 +31,8 @@
       font-weight: 900; font-size: 13px; letter-spacing: -0.5px;
       border: 1.5px solid rgba(255,255,255,0.4);
       box-shadow: 0 4px 12px rgba(17,24,39,0.2);
-      flex: 0 0 auto;
+      flex: 0 0 auto; overflow: hidden;
+      background-size: cover; background-position: center; background-repeat: no-repeat;
     }
     .brand-title { font-weight: 900; font-size: 20px; letter-spacing: 0.4px; }
     .auth-sub { font-size: 13px; color: var(--muted); margin: 6px 0 18px; }
@@ -447,7 +448,7 @@
     <form class="auth-card" id="loginForm" novalidate>
       <div class="logo-row" style="margin-bottom:4px;">
         <div class="brand-logo-wrap">
-          <span class="brand-badge">RX</span>
+          <span class="brand-badge" data-global-logo>RX</span>
           <span class="brand-title">rox.shit</span>
         </div>
       </div>
@@ -479,7 +480,7 @@
   <div class="app-shell" id="appShell">
     <div class="global-banner rainbow-surface" id="globalBanner">
       <div class="global-banner-left">
-        <div class="global-banner-av" id="globalBannerAv">U</div>
+        <div class="global-banner-av" id="globalBannerAv">RX</div>
         <div>
           <span class="global-banner-tag" id="globalBannerTag">Owner · Jugador</span>
           <div class="global-banner-txt" id="globalBannerText"></div>
@@ -490,7 +491,7 @@
     <header class="topbar">
       <div class="logo-row">
         <div class="brand-logo-wrap">
-          <span class="brand-badge">RX</span>
+          <span class="brand-badge" data-global-logo>RX</span>
           <span class="brand-title" style="font-size:16px;">rox.shit</span>
         </div>
       </div>
@@ -504,7 +505,7 @@
 
     <div class="poll-banner rainbow-surface" id="pollBanner">
       <div class="poll-creator-hdr">
-        <div class="poll-av" id="pollAvatar">U</div>
+        <div class="poll-av" id="pollAvatar">RX</div>
         <span class="poll-owner-name" id="pollOwnerName">Owner</span>
         <span class="poll-owner-sub">El creador envió esto</span>
       </div>
@@ -515,7 +516,7 @@
     </div>
 
     <div class="sched-banner rainbow-surface" id="schedBanner">
-      <div class="sched-av" id="schedBannerAv">U</div>
+      <div class="sched-av" id="schedBannerAv">RX</div>
       <div>
         <div class="sched-creator-row">
           <span class="sched-name" id="schedBannerName">Owner</span>
@@ -534,7 +535,7 @@
           <div class="profile-pic" id="homePic">U</div>
           <div>
             <div class="home-user-name" id="homeUsername">Jugador</div>
-            <div class="home-user-sub" id="homeUserMeta">Sin sesión automática · Avatar global activo</div>
+            <div class="home-user-sub" id="homeUserMeta">Sin sesión automática · Logo y avatar visibles para todos</div>
           </div>
         </div>
 
@@ -908,8 +909,6 @@
     const SUPABASE_URL = 'https://fdgrbylgfzthxvvxirtb.supabase.co/rest/v1';
     const SUPABASE_ANON_KEY = 'sb_publishable_y539ih7K0p5sGDS0sJkJWA_Q0lTnCVX';
 
-    // Cache en memoria para que si Supabase aún no tiene tablas encuestas/programaciones,
-    // el fallback use el chat global como bus compartido entre usuarios.
     let cloudPollsSupported = true;
     let cloudSchedSupported = true;
 
@@ -964,7 +963,6 @@
 
     try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
 
-    // --- Avatares globales (compartidos por chat y localStorage) ---
     function loadGlobalAvatars() {
       try { return JSON.parse(localStorage.getItem(GLOBAL_AVATARS_KEY) || '{}'); } catch { return {}; }
     }
@@ -972,15 +970,38 @@
       const clean = normEmail(email);
       if (!clean) return;
       const map = loadGlobalAvatars();
-      map[clean] = { text: avatarObj.text || 'U', url: avatarObj.url || null, updatedAt: Date.now() };
+      map[clean] = { text: avatarObj.text || 'RX', url: avatarObj.url || null, updatedAt: Date.now() };
       try { localStorage.setItem(GLOBAL_AVATARS_KEY, JSON.stringify(map)); } catch {}
+      syncGlobalBrandLogo();
     }
-    function getGlobalAvatar(email, fallbackName = 'U') {
+    function getGlobalAvatar(email, fallbackName = 'RX') {
       const clean = normEmail(email);
       const map = loadGlobalAvatars();
       if (clean && map[clean]) return map[clean];
-      return { text: (fallbackName || 'U').charAt(0).toUpperCase() || 'U', url: null };
+      if (map[ADMIN_EMAIL]) return map[ADMIN_EMAIL];
+      return { text: 'RX', url: null };
     }
+
+    function applyAvatarElement(el, avatarText, avatarUrl, fallbackText = 'RX') {
+      if (!el) return;
+      if (avatarUrl) {
+        el.textContent = '';
+        el.style.backgroundImage = `url("${avatarUrl}")`;
+      } else {
+        el.style.backgroundImage = 'none';
+        el.textContent = avatarText || fallbackText || 'RX';
+      }
+    }
+
+    function syncGlobalBrandLogo() {
+      const ownerAv = getGlobalAvatar(ADMIN_EMAIL, 'RX');
+      const logoText = ownerAv.text || 'RX';
+      const logoUrl = ownerAv.url || null;
+      document.querySelectorAll('[data-global-logo]').forEach(el => {
+        applyAvatarElement(el, logoText, logoUrl, 'RX');
+      });
+    }
+    syncGlobalBrandLogo();
 
     function durationToMs(amount, unit) {
       const n = Math.max(1, Number(amount) || 1);
@@ -1199,6 +1220,7 @@ game.addLava(250, 145, 110, 20)`;
       document.getElementById('authScreen').classList.remove('hidden');
       document.getElementById('loginPassword').value = '';
       syncAdminButton();
+      syncGlobalBrandLogo();
     }
 
     async function registerRealUser(username, email) {
@@ -1243,18 +1265,7 @@ game.addLava(250, 145, 110, 20)`;
       }
     }
 
-    function applyBannerAvatar(el, avatarText, avatarUrl, fallbackName) {
-      if (!el) return;
-      if (avatarUrl) {
-        el.textContent = '';
-        el.style.backgroundImage = `url("${avatarUrl}")`;
-      } else {
-        el.style.backgroundImage = 'none';
-        el.textContent = avatarText || (fallbackName || 'U').charAt(0).toUpperCase() || 'U';
-      }
-    }
-
-    function showGlobalBanner(text, durationMs = 8000, withSound = true, ownerName = 'Owner', avatarText = 'U', avatarUrl = null) {
+    function showGlobalBanner(text, durationMs = 8000, withSound = true, ownerName = 'Owner', avatarText = 'RX', avatarUrl = null) {
       if (!text) return;
       const banner = document.getElementById('globalBanner');
       const tagEl = document.getElementById('globalBannerTag');
@@ -1262,9 +1273,9 @@ game.addLava(250, 145, 110, 20)`;
       const avEl = document.getElementById('globalBannerAv');
       const ownerAv = getGlobalAvatar(ADMIN_EMAIL, ownerName);
       const finalUrl = avatarUrl || ownerAv.url || null;
-      const finalText = avatarText || ownerAv.text || (ownerName || 'U').charAt(0).toUpperCase();
+      const finalText = avatarText || ownerAv.text || 'RX';
       if (tagEl) tagEl.textContent = `Owner · ${ownerName || currentUser}`;
-      applyBannerAvatar(avEl, finalText, finalUrl, ownerName);
+      applyAvatarElement(avEl, finalText, finalUrl, 'RX');
       txtEl.textContent = String(text);
       banner.classList.add('show');
       if (withSound) playGlobalSound();
@@ -1276,7 +1287,6 @@ game.addLava(250, 145, 110, 20)`;
       document.getElementById('globalBanner')?.classList.remove('show');
     }
 
-    // --- Encuesta global (Supabase + fallback en chat) ---
     function loadPoll() {
       try { return JSON.parse(localStorage.getItem(GLOBAL_POLL_KEY) || 'null'); } catch { return null; }
     }
@@ -1303,7 +1313,7 @@ game.addLava(250, 145, 110, 20)`;
             question: r.question,
             options: Array.isArray(r.options) ? r.options : [],
             ownerName: r.owner_name || 'Owner',
-            avatarText: r.avatar_text || 'U',
+            avatarText: r.avatar_text || 'RX',
             avatarUrl: r.avatar_url || null,
             expiresAt: Number(r.expires_at),
             votesByUser: mergedVotes
@@ -1328,11 +1338,11 @@ game.addLava(250, 145, 110, 20)`;
       box.classList.add('show');
       const ownerName = poll.ownerName || 'Owner';
       const ownerAv = getGlobalAvatar(ADMIN_EMAIL, ownerName);
-      applyBannerAvatar(
+      applyAvatarElement(
         document.getElementById('pollAvatar'),
         poll.avatarText || ownerAv.text,
         poll.avatarUrl || ownerAv.url,
-        ownerName
+        'RX'
       );
       document.getElementById('pollOwnerName').textContent = ownerName;
       document.getElementById('pollQuestion').textContent = `📊 ${poll.question}`;
@@ -1431,7 +1441,7 @@ game.addLava(250, 145, 110, 20)`;
         question,
         options,
         ownerName,
-        avatarText: currentAvatar.text || ownerName.charAt(0).toUpperCase() || 'U',
+        avatarText: currentAvatar.text || 'RX',
         avatarUrl: currentAvatar.url || null,
         expiresAt: Date.now() + durationMs,
         votesByUser: {}
@@ -1480,7 +1490,6 @@ game.addLava(250, 145, 110, 20)`;
         : 'Encuesta mostrada local.');
     }
 
-    // --- Programación global persistente con temporizador (Supabase + fallback en chat) ---
     function loadScheduledMsgs() {
       try {
         const arr = JSON.parse(localStorage.getItem(SCHEDULED_MSGS_KEY) || '[]');
@@ -1503,7 +1512,7 @@ game.addLava(250, 145, 110, 20)`;
             id: r.id,
             text: r.text,
             ownerName: r.owner_name || 'Owner',
-            avatarText: r.avatar_text || 'U',
+            avatarText: r.avatar_text || 'RX',
             avatarUrl: r.avatar_url || null,
             targetAt: Number(r.target_at),
             notified: Boolean(r.notified)
@@ -1529,11 +1538,11 @@ game.addLava(250, 145, 110, 20)`;
       }
       box.classList.add('show');
       const ownerAv = getGlobalAvatar(ADMIN_EMAIL, active.ownerName);
-      applyBannerAvatar(
+      applyAvatarElement(
         document.getElementById('schedBannerAv'),
         active.avatarText || ownerAv.text,
         active.avatarUrl || ownerAv.url,
-        active.ownerName
+        'RX'
       );
       document.getElementById('schedBannerName').textContent = active.ownerName || 'Owner';
       document.getElementById('schedBannerTitle').textContent = `⏱️ ${active.text}`;
@@ -1630,7 +1639,7 @@ game.addLava(250, 145, 110, 20)`;
         id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         text,
         ownerName,
-        avatarText: currentAvatar.text || ownerName.charAt(0).toUpperCase() || 'U',
+        avatarText: currentAvatar.text || 'RX',
         avatarUrl: currentAvatar.url || null,
         targetAt: Date.now() + durationToMs(delayAmt, delayUnit),
         notified: false
@@ -1720,6 +1729,7 @@ game.addLava(250, 145, 110, 20)`;
       renderScheduledBanner();
       if (document.getElementById('adminModal').classList.contains('open')) renderScheduledList();
       renderPollBanner();
+      syncGlobalBrandLogo();
     }, 1000);
 
     function refreshBalanceFromStorage() {
@@ -1741,7 +1751,7 @@ game.addLava(250, 145, 110, 20)`;
           renderChatMsg({
             who: `📢 Owner · ${data.ownerName || 'Owner'}`,
             text: data.text,
-            avatarText: data.avatarText || 'U',
+            avatarText: data.avatarText || 'RX',
             avatarUrl: data.avatarUrl || null,
             isGlobal: true
           });
@@ -1759,6 +1769,10 @@ game.addLava(250, 145, 110, 20)`;
         } else if (data.type === 'admin_sync') {
           syncAdminButton();
           if (document.getElementById('adminModal').classList.contains('open')) renderAdminPanelData();
+        } else if (data.type === 'avatar_sync' && data.email && data.avatar) {
+          saveGlobalAvatar(data.email, data.avatar);
+          renderPollBanner();
+          renderScheduledBanner();
         } else if (data.type === 'clear_chat') {
           pageChatList.innerHTML = '';
         }
@@ -1768,6 +1782,7 @@ game.addLava(250, 145, 110, 20)`;
     window.addEventListener('storage', e => {
       if (e.key === GLOBAL_POLL_KEY) renderPollBanner();
       if (e.key === SCHEDULED_MSGS_KEY) { renderScheduledBanner(); renderScheduledList(); }
+      if (e.key === GLOBAL_AVATARS_KEY) { syncGlobalBrandLogo(); renderPollBanner(); renderScheduledBanner(); }
       if (e.key === accountKey) refreshBalanceFromStorage();
       if (e.key === DELEGATED_ADMINS_KEY) syncAdminButton();
       if (e.key === ALL_GAMES_KEY || e.key === ALL_GAMES_BACKUP_KEY) renderGames();
@@ -1899,7 +1914,7 @@ game.addLava(250, 145, 110, 20)`;
       if (!text) { setAdminStatus('Escribe un mensaje.', true); return; }
       const durationMs = durationToMs(amt, unit);
       const ownerName = currentUser || 'Owner';
-      const avatarText = currentAvatar.text || ownerName.charAt(0).toUpperCase() || 'U';
+      const avatarText = currentAvatar.text || 'RX';
       const avatarUrl = currentAvatar.url || null;
       await dispatchGlobalAnnouncement(text, durationMs, ownerName, avatarText, avatarUrl);
       setAdminStatus(`Owner · ${ownerName} enviado (${amt} ${unit}).`);
@@ -2242,6 +2257,7 @@ game.addLava(250, 145, 110, 20)`;
       try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
       registerRealUser(currentUser, currentEmail);
       syncAdminButton();
+      syncGlobalBrandLogo();
       refreshUserLabels();
       updateFriendsLabel();
       updateNotifBadge();
@@ -2723,25 +2739,25 @@ game.addLava(250, 145, 110, 20)`;
     function applyAvatar(textOrUrl, isUrl = false, persist = true) {
       currentAvatar = isUrl ? { text: '', url: textOrUrl } : { text: textOrUrl, url: null };
       [document.getElementById('profilePic'), document.getElementById('homePic'), document.getElementById('navAv')].forEach(el => {
-        if (!el) return;
-        if (isUrl) { el.textContent = ''; el.style.backgroundImage = `url("${textOrUrl}")`; }
-        else { el.style.backgroundImage = 'none'; el.textContent = textOrUrl; }
+        applyAvatarElement(el, currentAvatar.text, currentAvatar.url, currentUser.charAt(0).toUpperCase() || 'U');
       });
       if (currentEmail) saveGlobalAvatar(currentEmail, currentAvatar);
       if (persist) {
         saveAccountPrefs(isUrl ? { avatarUrl: textOrUrl, avatarPreset: null } : { avatarPreset: textOrUrl, avatarUrl: null });
+        adminChannel?.postMessage({ type: 'avatar_sync', email: currentEmail, avatar: currentAvatar });
         if (currentEmail) {
           supabaseFetch('chat', {
             method: 'POST',
             body: {
               who: `🖼️ Avatar · ${currentUser}`,
               text: `__AVATAR__:${JSON.stringify({ email: currentEmail, avatar: currentAvatar })}`,
-              avatarText: currentAvatar.text || 'U',
+              avatarText: currentAvatar.text || 'RX',
               avatarUrl: currentAvatar.url || null
             }
           }).catch(() => {});
         }
       }
+      syncGlobalBrandLogo();
       renderPollBanner();
       renderScheduledBanner();
     }
@@ -2759,7 +2775,7 @@ game.addLava(250, 145, 110, 20)`;
       const item = document.createElement('div');
       item.className = 'chat-item' + (msg.isGlobal ? ' global-msg' : '');
       const av = document.createElement('div'); av.className = 'chat-av';
-      if (msg.avatarUrl) av.style.backgroundImage = `url("${msg.avatarUrl}")`; else av.textContent = msg.avatarText || 'U';
+      applyAvatarElement(av, msg.avatarText || 'RX', msg.avatarUrl || null, 'RX');
       const body = document.createElement('div');
       body.innerHTML = `<div class="chat-who">${esc(msg.who)}</div><div class="chat-txt">${esc(msg.text)}</div>`;
       item.appendChild(av); item.appendChild(body);
@@ -2834,6 +2850,7 @@ game.addLava(250, 145, 110, 20)`;
             if (processControlChatRow(r)) return;
             renderChatMsg({ ...r, isGlobal: String(r.who || '').startsWith('📢 Owner') });
           });
+          syncGlobalBrandLogo();
         }
       } catch (e) {
         console.warn('Supabase chat sync:', e.message);
