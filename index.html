@@ -23,6 +23,16 @@
       width: 100%; max-width: 390px; background: #fff; border: 1px solid var(--border);
       border-radius: 18px; padding: 24px; box-shadow: 0 12px 32px rgba(17, 24, 39, 0.08);
     }
+    .brand-logo-wrap { display: inline-flex; align-items: center; gap: 9px; }
+    .brand-badge {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, #111827, #2563eb);
+      color: #fff; display: grid; place-items: center;
+      font-weight: 900; font-size: 13px; letter-spacing: -0.5px;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      box-shadow: 0 4px 12px rgba(17,24,39,0.2);
+      flex: 0 0 auto;
+    }
     .brand-title { font-weight: 900; font-size: 20px; letter-spacing: 0.4px; }
     .auth-sub { font-size: 13px; color: var(--muted); margin: 6px 0 18px; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
@@ -79,7 +89,7 @@
       width: 54px; height: 54px; border-radius: 50%; background: #111827; color: #fff;
       border: 2.5px solid #ffffff; display: grid; place-items: center;
       font-weight: 900; font-size: 20px; overflow: hidden;
-      background-size: cover; background-position: center; flex: 0 0 auto;
+      background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto;
       box-shadow: 0 6px 14px rgba(2, 6, 23, 0.28);
     }
     .global-banner-tag {
@@ -100,7 +110,7 @@
       width: 46px; height: 46px; border-radius: 50%; background: #111827; color: #fff;
       border: 2px solid #ffffff; display: grid; place-items: center;
       font-weight: 900; font-size: 18px; overflow: hidden;
-      background-size: cover; background-position: center; flex: 0 0 auto;
+      background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto;
       box-shadow: 0 5px 12px rgba(2, 6, 23, 0.25);
     }
     .poll-owner-name {
@@ -154,7 +164,7 @@
       width: 48px; height: 48px; border-radius: 50%; background: #111827; color: #fff;
       border: 2px solid #ffffff; display: grid; place-items: center;
       font-weight: 900; font-size: 18px; overflow: hidden;
-      background-size: cover; background-position: center; flex: 0 0 auto;
+      background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto;
     }
     .sched-creator-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 3px; }
     .sched-name { font-size: 13px; font-weight: 900; color: #fff; background: rgba(9, 13, 22, 0.88); padding: 2px 8px; border-radius: 999px; }
@@ -251,7 +261,7 @@
     .chat-av {
       width: 34px; height: 34px; border-radius: 50%; background: #111827; color: #fff;
       display: grid; place-items: center; font-size: 13px; font-weight: 900;
-      overflow: hidden; background-size: cover; background-position: center; flex: 0 0 auto;
+      overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto;
     }
     .chat-who { font-size: 12.5px; font-weight: 800; }
     .chat-txt { font-size: 13px; color: var(--text); word-break: break-word; }
@@ -264,7 +274,7 @@
     .profile-pic {
       width: 54px; height: 54px; border-radius: 50%; background: #111827; color: #fff;
       display: grid; place-items: center; font-weight: 900; font-size: 20px;
-      overflow: hidden; background-size: cover; background-position: center; flex: 0 0 auto;
+      overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto;
     }
 
     .editor-box {
@@ -428,7 +438,7 @@
     .mini-av {
       width: 20px; height: 20px; border-radius: 50%; background: #111827;
       display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 800;
-      overflow: hidden; background-size: cover; background-position: center;
+      overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat;
     }
   </style>
 </head>
@@ -436,7 +446,10 @@
   <section class="auth-screen" id="authScreen">
     <form class="auth-card" id="loginForm" novalidate>
       <div class="logo-row" style="margin-bottom:4px;">
-        <span class="brand-title">rox.shit</span>
+        <div class="brand-logo-wrap">
+          <span class="brand-badge">RX</span>
+          <span class="brand-title">rox.shit</span>
+        </div>
       </div>
       <div class="auth-sub">Iniciar sesión (siempre reinicia al salir)</div>
 
@@ -476,7 +489,10 @@
 
     <header class="topbar">
       <div class="logo-row">
-        <span class="brand-title" style="font-size:16px;">rox.shit</span>
+        <div class="brand-logo-wrap">
+          <span class="brand-badge">RX</span>
+          <span class="brand-title" style="font-size:16px;">rox.shit</span>
+        </div>
       </div>
       <div class="top-actions">
         <button class="admin-pill-btn" id="adminPanelBtn" type="button" onclick="openAdminPanel()">🛡️ Panel</button>
@@ -518,7 +534,7 @@
           <div class="profile-pic" id="homePic">U</div>
           <div>
             <div class="home-user-name" id="homeUsername">Jugador</div>
-            <div class="home-user-sub" id="homeUserMeta">Sin sesión automática · Fondo privado</div>
+            <div class="home-user-sub" id="homeUserMeta">Sin sesión automática · Avatar global activo</div>
           </div>
         </div>
 
@@ -566,7 +582,7 @@
           </div>
 
           <div>
-            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Cambiar perfil</div>
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Cambiar perfil (visible para todos)</div>
             <div class="preset-row">
               <button class="mini-btn" onclick="setAvatarPreset('U')">U</button>
               <button class="mini-btn" onclick="setAvatarPreset('😎')">😎</button>
@@ -892,6 +908,11 @@
     const SUPABASE_URL = 'https://fdgrbylgfzthxvvxirtb.supabase.co/rest/v1';
     const SUPABASE_ANON_KEY = 'sb_publishable_y539ih7K0p5sGDS0sJkJWA_Q0lTnCVX';
 
+    // Cache en memoria para que si Supabase aún no tiene tablas encuestas/programaciones,
+    // el fallback use el chat global como bus compartido entre usuarios.
+    let cloudPollsSupported = true;
+    let cloudSchedSupported = true;
+
     async function supabaseFetch(tabla, { method = 'GET', query = '', body } = {}) {
       const res = await fetch(`${SUPABASE_URL}/${tabla}${query}`, {
         method,
@@ -903,7 +924,11 @@
         },
         body: body ? JSON.stringify(body) : undefined
       });
-      if (!res.ok) throw new Error(`Supabase error ${res.status}: ${await res.text()}`);
+      if (!res.ok) {
+        const err = new Error(`Supabase error ${res.status}: ${await res.text()}`);
+        err.status = res.status;
+        throw err;
+      }
       return res.json();
     }
 
@@ -917,6 +942,7 @@
     const GLOBAL_POLL_KEY = 'rox_shit_global_poll_v1';
     const SCHEDULED_MSGS_KEY = 'rox_shit_scheduled_msgs_v1';
     const DELEGATED_ADMINS_KEY = 'rox_shit_delegated_admins_v1';
+    const GLOBAL_AVATARS_KEY = 'rox_shit_global_avatars_v1';
 
     let balance = MIN_BALANCE;
     let currentUser = 'Jugador';
@@ -937,6 +963,24 @@
     const isOwnerAdmin = () => normEmail(currentEmail) === ADMIN_EMAIL;
 
     try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
+
+    // --- Avatares globales (compartidos por chat y localStorage) ---
+    function loadGlobalAvatars() {
+      try { return JSON.parse(localStorage.getItem(GLOBAL_AVATARS_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveGlobalAvatar(email, avatarObj) {
+      const clean = normEmail(email);
+      if (!clean) return;
+      const map = loadGlobalAvatars();
+      map[clean] = { text: avatarObj.text || 'U', url: avatarObj.url || null, updatedAt: Date.now() };
+      try { localStorage.setItem(GLOBAL_AVATARS_KEY, JSON.stringify(map)); } catch {}
+    }
+    function getGlobalAvatar(email, fallbackName = 'U') {
+      const clean = normEmail(email);
+      const map = loadGlobalAvatars();
+      if (clean && map[clean]) return map[clean];
+      return { text: (fallbackName || 'U').charAt(0).toUpperCase() || 'U', url: null };
+    }
 
     function durationToMs(amount, unit) {
       const n = Math.max(1, Number(amount) || 1);
@@ -1216,8 +1260,11 @@ game.addLava(250, 145, 110, 20)`;
       const tagEl = document.getElementById('globalBannerTag');
       const txtEl = document.getElementById('globalBannerText');
       const avEl = document.getElementById('globalBannerAv');
+      const ownerAv = getGlobalAvatar(ADMIN_EMAIL, ownerName);
+      const finalUrl = avatarUrl || ownerAv.url || null;
+      const finalText = avatarText || ownerAv.text || (ownerName || 'U').charAt(0).toUpperCase();
       if (tagEl) tagEl.textContent = `Owner · ${ownerName || currentUser}`;
-      applyBannerAvatar(avEl, avatarText, avatarUrl, ownerName);
+      applyBannerAvatar(avEl, finalText, finalUrl, ownerName);
       txtEl.textContent = String(text);
       banner.classList.add('show');
       if (withSound) playGlobalSound();
@@ -1229,13 +1276,47 @@ game.addLava(250, 145, 110, 20)`;
       document.getElementById('globalBanner')?.classList.remove('show');
     }
 
-    // --- Encuesta global ---
+    // --- Encuesta global (Supabase + fallback en chat) ---
     function loadPoll() {
       try { return JSON.parse(localStorage.getItem(GLOBAL_POLL_KEY) || 'null'); } catch { return null; }
     }
     function savePoll(poll) {
       try { localStorage.setItem(GLOBAL_POLL_KEY, JSON.stringify(poll)); } catch {}
     }
+
+    async function syncPollFromCloud() {
+      if (!cloudPollsSupported) {
+        renderPollBanner();
+        return;
+      }
+      try {
+        const rows = await supabaseFetch('encuestas', { query: '?select=*&order=id.desc&limit=1' });
+        if (Array.isArray(rows) && rows.length) {
+          const r = rows[0];
+          const localPoll = loadPoll();
+          const cloudVotes = r.votes_by_user || {};
+          const mergedVotes = (localPoll && Number(localPoll.id) === Number(r.id))
+            ? { ...cloudVotes, ...(localPoll.votesByUser || {}) }
+            : cloudVotes;
+          const poll = {
+            id: Number(r.id),
+            question: r.question,
+            options: Array.isArray(r.options) ? r.options : [],
+            ownerName: r.owner_name || 'Owner',
+            avatarText: r.avatar_text || 'U',
+            avatarUrl: r.avatar_url || null,
+            expiresAt: Number(r.expires_at),
+            votesByUser: mergedVotes
+          };
+          savePoll(poll);
+        }
+        renderPollBanner();
+      } catch (e) {
+        if (e.status === 404 || e.status === 400) cloudPollsSupported = false;
+        renderPollBanner();
+      }
+    }
+
     function renderPollBanner() {
       const box = document.getElementById('pollBanner');
       if (!box) return;
@@ -1246,7 +1327,13 @@ game.addLava(250, 145, 110, 20)`;
       }
       box.classList.add('show');
       const ownerName = poll.ownerName || 'Owner';
-      applyBannerAvatar(document.getElementById('pollAvatar'), poll.avatarText, poll.avatarUrl, ownerName);
+      const ownerAv = getGlobalAvatar(ADMIN_EMAIL, ownerName);
+      applyBannerAvatar(
+        document.getElementById('pollAvatar'),
+        poll.avatarText || ownerAv.text,
+        poll.avatarUrl || ownerAv.url,
+        ownerName
+      );
       document.getElementById('pollOwnerName').textContent = ownerName;
       document.getElementById('pollQuestion').textContent = `📊 ${poll.question}`;
       document.getElementById('pollMeta').textContent = `Restante: ${formatCountdown(poll.expiresAt - Date.now())}`;
@@ -1290,7 +1377,8 @@ game.addLava(250, 145, 110, 20)`;
           </div>`;
       }).join('');
     }
-    function votePoll(optIdx) {
+
+    async function votePoll(optIdx) {
       const poll = loadPoll();
       if (!poll || poll.expiresAt <= Date.now()) return;
       const voterId = normEmail(currentEmail) || 'anon';
@@ -1299,8 +1387,32 @@ game.addLava(250, 145, 110, 20)`;
       savePoll(poll);
       adminChannel?.postMessage({ type: 'poll_sync', poll });
       renderPollBanner();
+
+      if (cloudPollsSupported) {
+        try {
+          await supabaseFetch('encuestas', {
+            method: 'PATCH',
+            query: `?id=eq.${encodeURIComponent(poll.id)}`,
+            body: { votes_by_user: poll.votesByUser }
+          });
+        } catch (e) {
+          if (e.status === 404 || e.status === 400) cloudPollsSupported = false;
+        }
+      }
+      try {
+        await supabaseFetch('chat', {
+          method: 'POST',
+          body: {
+            who: `📊 Voto · ${currentUser}`,
+            text: `__POLL_VOTE__:${JSON.stringify({ id: poll.id, voterId, optIdx })}`,
+            avatarText: currentAvatar.text || '📊',
+            avatarUrl: currentAvatar.url || null
+          }
+        });
+      } catch {}
     }
-    function adminSendPoll() {
+
+    async function adminSendPoll() {
       if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede enviar encuestas globales.', true); return; }
       const question = document.getElementById('adminPollQuestion').value.trim();
       if (!question) { setAdminStatus('Escribe la pregunta de la encuesta.', true); return; }
@@ -1328,10 +1440,47 @@ game.addLava(250, 145, 110, 20)`;
       playGlobalSound();
       adminChannel?.postMessage({ type: 'poll_sync', poll });
       renderPollBanner();
-      setAdminStatus(`Encuesta global enviada (${amt} ${unit}).`);
+
+      let cloudOk = false;
+      if (cloudPollsSupported) {
+        try {
+          await supabaseFetch('encuestas', {
+            method: 'POST',
+            body: {
+              id: poll.id,
+              question: poll.question,
+              options: poll.options,
+              owner_name: poll.ownerName,
+              avatar_text: poll.avatarText,
+              avatar_url: poll.avatarUrl,
+              expires_at: poll.expiresAt,
+              votes_by_user: poll.votesByUser
+            }
+          });
+          cloudOk = true;
+        } catch (e) {
+          if (e.status === 404 || e.status === 400) cloudPollsSupported = false;
+        }
+      }
+      try {
+        await supabaseFetch('chat', {
+          method: 'POST',
+          body: {
+            who: `📊 Owner · ${ownerName}`,
+            text: `__POLL__:${JSON.stringify(poll)}`,
+            avatarText: poll.avatarText,
+            avatarUrl: poll.avatarUrl
+          }
+        });
+        cloudOk = true;
+      } catch {}
+
+      setAdminStatus(cloudOk
+        ? `Encuesta global enviada y visible para todos (${amt} ${unit}).`
+        : 'Encuesta mostrada local.');
     }
 
-    // --- Programación global persistente con temporizador ---
+    // --- Programación global persistente con temporizador (Supabase + fallback en chat) ---
     function loadScheduledMsgs() {
       try {
         const arr = JSON.parse(localStorage.getItem(SCHEDULED_MSGS_KEY) || '[]');
@@ -1341,6 +1490,34 @@ game.addLava(250, 145, 110, 20)`;
     function saveScheduledMsgs(arr) {
       try { localStorage.setItem(SCHEDULED_MSGS_KEY, JSON.stringify(arr)); } catch {}
     }
+
+    async function syncScheduledFromCloud() {
+      if (!cloudSchedSupported) {
+        renderScheduledBanner();
+        return;
+      }
+      try {
+        const rows = await supabaseFetch('programaciones', { query: '?select=*&order=target_at.asc' });
+        if (Array.isArray(rows) && rows.length) {
+          const list = rows.map(r => ({
+            id: r.id,
+            text: r.text,
+            ownerName: r.owner_name || 'Owner',
+            avatarText: r.avatar_text || 'U',
+            avatarUrl: r.avatar_url || null,
+            targetAt: Number(r.target_at),
+            notified: Boolean(r.notified)
+          }));
+          saveScheduledMsgs(list);
+          renderScheduledBanner();
+          if (document.getElementById('adminModal').classList.contains('open')) renderScheduledList();
+        }
+      } catch (e) {
+        if (e.status === 404 || e.status === 400) cloudSchedSupported = false;
+        renderScheduledBanner();
+      }
+    }
+
     function renderScheduledBanner() {
       const box = document.getElementById('schedBanner');
       if (!box) return;
@@ -1351,24 +1528,51 @@ game.addLava(250, 145, 110, 20)`;
         return;
       }
       box.classList.add('show');
-      applyBannerAvatar(document.getElementById('schedBannerAv'), active.avatarText, active.avatarUrl, active.ownerName);
+      const ownerAv = getGlobalAvatar(ADMIN_EMAIL, active.ownerName);
+      applyBannerAvatar(
+        document.getElementById('schedBannerAv'),
+        active.avatarText || ownerAv.text,
+        active.avatarUrl || ownerAv.url,
+        active.ownerName
+      );
       document.getElementById('schedBannerName').textContent = active.ownerName || 'Owner';
       document.getElementById('schedBannerTitle').textContent = `⏱️ ${active.text}`;
       const rem = active.targetAt - Date.now();
       document.getElementById('schedBannerTimer').textContent =
         rem > 0 ? `Temporizador: ${formatCountdown(rem)}` : 'Temporizador: 00h 00m 00s · Activo';
     }
-    function adminUnscheduleMessage() {
+
+    async function adminUnscheduleMessage() {
       if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede desprogramar.', true); return; }
       const list = loadScheduledMsgs();
       if (!list.length) { setAdminStatus('No hay programación activa para quitar.', true); return; }
-      list.shift();
+      const removed = list.shift();
       saveScheduledMsgs(list);
       adminChannel?.postMessage({ type: 'sched_sync', list });
       renderScheduledBanner();
       renderScheduledList();
-      setAdminStatus('Programación quitada.');
+
+      if (cloudSchedSupported) {
+        try {
+          await supabaseFetch('programaciones', { method: 'DELETE', query: `?id=eq.${encodeURIComponent(removed.id)}` });
+        } catch (e) {
+          if (e.status === 404 || e.status === 400) cloudSchedSupported = false;
+        }
+      }
+      try {
+        await supabaseFetch('chat', {
+          method: 'POST',
+          body: {
+            who: `⏱️ Owner · ${currentUser}`,
+            text: `__SCHED_CLEAR__:${removed.id}`,
+            avatarText: currentAvatar.text || '⏱️',
+            avatarUrl: currentAvatar.url || null
+          }
+        });
+      } catch {}
+      setAdminStatus('Programación quitada globalmente.');
     }
+
     function renderScheduledList() {
       const box = document.getElementById('adminScheduledList');
       if (!box) return;
@@ -1389,18 +1593,33 @@ game.addLava(250, 145, 110, 20)`;
         const btn = document.createElement('button');
         btn.className = 'mini-btn';
         btn.textContent = 'Desprogramar';
-        btn.onclick = () => {
+        btn.onclick = async () => {
           const next = loadScheduledMsgs().filter(x => x.id !== item.id);
           saveScheduledMsgs(next);
           adminChannel?.postMessage({ type: 'sched_sync', list: next });
           renderScheduledBanner();
           renderScheduledList();
+          if (cloudSchedSupported) {
+            try { await supabaseFetch('programaciones', { method: 'DELETE', query: `?id=eq.${encodeURIComponent(item.id)}` }); } catch {}
+          }
+          try {
+            await supabaseFetch('chat', {
+              method: 'POST',
+              body: {
+                who: `⏱️ Owner · ${currentUser}`,
+                text: `__SCHED_CLEAR__:${item.id}`,
+                avatarText: currentAvatar.text || '⏱️',
+                avatarUrl: currentAvatar.url || null
+              }
+            });
+          } catch {}
         };
         row.appendChild(btn);
         box.appendChild(row);
       });
     }
-    function adminScheduleMessage() {
+
+    async function adminScheduleMessage() {
       if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede programar mensajes globales.', true); return; }
       const text = document.getElementById('adminSchedMsg').value.trim();
       if (!text) { setAdminStatus('Escribe el mensaje de la programación.', true); return; }
@@ -1424,7 +1643,43 @@ game.addLava(250, 145, 110, 20)`;
       adminChannel?.postMessage({ type: 'sched_sync', list });
       renderScheduledBanner();
       renderScheduledList();
-      setAdminStatus(`Programación enviada (${delayAmt} ${delayUnit}). Usa "Desprogramar" para quitarla.`);
+
+      let cloudOk = false;
+      if (cloudSchedSupported) {
+        try {
+          await supabaseFetch('programaciones', {
+            method: 'POST',
+            body: {
+              id: item.id,
+              text: item.text,
+              owner_name: item.ownerName,
+              avatar_text: item.avatarText,
+              avatar_url: item.avatarUrl,
+              target_at: item.targetAt,
+              notified: false
+            }
+          });
+          cloudOk = true;
+        } catch (e) {
+          if (e.status === 404 || e.status === 400) cloudSchedSupported = false;
+        }
+      }
+      try {
+        await supabaseFetch('chat', {
+          method: 'POST',
+          body: {
+            who: `⏱️ Owner · ${ownerName}`,
+            text: `__SCHED__:${JSON.stringify(item)}`,
+            avatarText: item.avatarText,
+            avatarUrl: item.avatarUrl
+          }
+        });
+        cloudOk = true;
+      } catch {}
+
+      setAdminStatus(cloudOk
+        ? `Programación global enviada y visible para todos (${delayAmt} ${delayUnit}).`
+        : 'Programación local lista.');
     }
 
     async function dispatchGlobalAnnouncement(text, durationMs, ownerName, avatarText, avatarUrl) {
@@ -2001,6 +2256,8 @@ game.addLava(250, 145, 110, 20)`;
       document.getElementById('appShell').classList.add('active');
       renderPollBanner();
       renderScheduledBanner();
+      syncPollFromCloud();
+      syncScheduledFromCloud();
       renderGames();
       loadCloudChat();
     }
@@ -2470,7 +2727,23 @@ game.addLava(250, 145, 110, 20)`;
         if (isUrl) { el.textContent = ''; el.style.backgroundImage = `url("${textOrUrl}")`; }
         else { el.style.backgroundImage = 'none'; el.textContent = textOrUrl; }
       });
-      if (persist) saveAccountPrefs(isUrl ? { avatarUrl: textOrUrl, avatarPreset: null } : { avatarPreset: textOrUrl, avatarUrl: null });
+      if (currentEmail) saveGlobalAvatar(currentEmail, currentAvatar);
+      if (persist) {
+        saveAccountPrefs(isUrl ? { avatarUrl: textOrUrl, avatarPreset: null } : { avatarPreset: textOrUrl, avatarUrl: null });
+        if (currentEmail) {
+          supabaseFetch('chat', {
+            method: 'POST',
+            body: {
+              who: `🖼️ Avatar · ${currentUser}`,
+              text: `__AVATAR__:${JSON.stringify({ email: currentEmail, avatar: currentAvatar })}`,
+              avatarText: currentAvatar.text || 'U',
+              avatarUrl: currentAvatar.url || null
+            }
+          }).catch(() => {});
+        }
+      }
+      renderPollBanner();
+      renderScheduledBanner();
     }
     function setAvatarPreset(val) { applyAvatar(val, false, true); }
     function uploadAvatar(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => applyAvatar(r.result, true, true); r.readAsDataURL(f); }
@@ -2493,12 +2766,74 @@ game.addLava(250, 145, 110, 20)`;
       pageChatList.appendChild(item); pageChatList.scrollTop = pageChatList.scrollHeight;
     }
 
+    function processControlChatRow(r) {
+      const txt = String(r.text || '');
+      if (txt.startsWith('__POLL__:')) {
+        try {
+          const p = JSON.parse(txt.slice(9));
+          const cur = loadPoll();
+          if (!cur || Number(p.id) >= Number(cur.id)) {
+            savePoll({ ...p, votesByUser: { ...(p.votesByUser || {}), ...(cur && Number(cur.id) === Number(p.id) ? cur.votesByUser : {}) } });
+            renderPollBanner();
+          }
+        } catch {}
+        return true;
+      }
+      if (txt.startsWith('__POLL_VOTE__:')) {
+        try {
+          const v = JSON.parse(txt.slice(14));
+          const cur = loadPoll();
+          if (cur && Number(cur.id) === Number(v.id)) {
+            cur.votesByUser = cur.votesByUser || {};
+            cur.votesByUser[v.voterId] = v.optIdx;
+            savePoll(cur);
+            renderPollBanner();
+          }
+        } catch {}
+        return true;
+      }
+      if (txt.startsWith('__SCHED__:')) {
+        try {
+          const s = JSON.parse(txt.slice(10));
+          const list = loadScheduledMsgs();
+          if (!list.some(x => String(x.id) === String(s.id))) {
+            list.unshift(s);
+            saveScheduledMsgs(list);
+            renderScheduledBanner();
+          }
+        } catch {}
+        return true;
+      }
+      if (txt.startsWith('__SCHED_CLEAR__:')) {
+        const id = txt.slice(16).trim();
+        const next = loadScheduledMsgs().filter(x => String(x.id) !== id);
+        saveScheduledMsgs(next);
+        renderScheduledBanner();
+        return true;
+      }
+      if (txt.startsWith('__AVATAR__:')) {
+        try {
+          const a = JSON.parse(txt.slice(11));
+          if (a.email && a.avatar) {
+            saveGlobalAvatar(a.email, a.avatar);
+            renderPollBanner();
+            renderScheduledBanner();
+          }
+        } catch {}
+        return true;
+      }
+      return false;
+    }
+
     async function loadCloudChat() {
       try {
-        const rows = await supabaseFetch('chat', { query: '?select=*&order=id.asc&limit=50' });
+        const rows = await supabaseFetch('chat', { query: '?select=*&order=id.asc&limit=100' });
         if (Array.isArray(rows) && rows.length) {
           pageChatList.innerHTML = '';
-          rows.forEach(r => renderChatMsg({ ...r, isGlobal: String(r.who || '').startsWith('📢 Owner') }));
+          rows.forEach(r => {
+            if (processControlChatRow(r)) return;
+            renderChatMsg({ ...r, isGlobal: String(r.who || '').startsWith('📢 Owner') });
+          });
         }
       } catch (e) {
         console.warn('Supabase chat sync:', e.message);
@@ -2677,6 +3012,14 @@ game.addLava(250, 145, 110, 20)`;
         if (target === 'chat') { loadCloudChat(); }
       };
     });
+
+    setInterval(() => {
+      if (document.getElementById('appShell').classList.contains('active')) {
+        syncPollFromCloud();
+        syncScheduledFromCloud();
+        loadCloudChat();
+      }
+    }, 5000);
   </script>
 </body>
 </html>
