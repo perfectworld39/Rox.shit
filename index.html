@@ -37,16 +37,6 @@
       position: absolute; right: 8px; background: none; border: none; cursor: pointer;
       font-size: 16px; padding: 4px 6px; color: var(--muted);
     }
-    .key-hint-bar {
-      display: none; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px; padding: 8px 10px; border-radius: 10px;
-      border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a; font-size: 12px; font-weight: 700;
-    }
-    .key-hint-bar.show { display: flex; }
-    .key-use-btn {
-      padding: 5px 10px; border-radius: 8px; border: none; background: #1d4ed8;
-      color: #fff; font-weight: 800; font-size: 11.5px; cursor: pointer; white-space: nowrap;
-    }
     .auth-error { color: #dc2626; font-size: 12px; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
     .auth-submit {
       width: 100%; padding: 12px; border-radius: 11px; border: none;
@@ -65,14 +55,18 @@
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
-    .global-banner {
-      position: fixed; top: 58px; left: 50%; transform: translateX(-50%) translateY(-140%);
-      z-index: 95; width: min(94vw, 720px);
+    .rainbow-surface {
       background: linear-gradient(90deg, #ff2a5f, #ff9900, #ffee00, #00e676, #00b0ff, #7c4dff, #ff2a5f);
       background-size: 320% 320%;
       animation: ownerRainbowShift 3.6s ease infinite;
-      color: #090d16; border: 2px solid #ffffff; border-radius: 14px;
-      padding: 13px 16px; box-shadow: 0 16px 38px rgba(2, 6, 23, 0.48);
+      border: 2px solid #ffffff;
+      box-shadow: 0 16px 38px rgba(2, 6, 23, 0.35);
+    }
+    .global-banner {
+      position: fixed; top: 58px; left: 50%; transform: translateX(-50%) translateY(-140%);
+      z-index: 95; width: min(94vw, 720px);
+      color: #090d16; border-radius: 14px;
+      padding: 13px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       opacity: 0; pointer-events: none; transition: transform 0.28s ease, opacity 0.28s ease;
     }
@@ -93,6 +87,84 @@
       background: rgba(9, 13, 22, 0.85); color: #fff; padding: 2px 8px; border-radius: 999px; display: inline-block; margin-bottom: 4px;
     }
     .global-banner-txt { font-size: 18px; font-weight: 900; line-height: 1.25; word-break: break-word; text-shadow: 0 1px 0 rgba(255,255,255,0.65); }
+
+    .poll-banner {
+      display: none; margin: 12px auto 0; width: min(94vw, 760px);
+      border-radius: 16px; padding: 14px 16px; color: #090d16;
+    }
+    .poll-banner.show { display: block; }
+    .poll-creator-hdr {
+      display: flex; align-items: center; gap: 11px; margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .poll-av {
+      width: 46px; height: 46px; border-radius: 50%; background: #111827; color: #fff;
+      border: 2px solid #ffffff; display: grid; place-items: center;
+      font-weight: 900; font-size: 18px; overflow: hidden;
+      background-size: cover; background-position: center; flex: 0 0 auto;
+      box-shadow: 0 5px 12px rgba(2, 6, 23, 0.25);
+    }
+    .poll-owner-name {
+      font-size: 13px; font-weight: 900; color: #fff;
+      background: rgba(9, 13, 22, 0.88); padding: 2px 9px; border-radius: 999px;
+    }
+    .poll-owner-sub {
+      font-size: 11px; font-weight: 700; color: #090d16; opacity: 0.92;
+    }
+    .poll-q { font-size: 17px; font-weight: 900; margin-bottom: 4px; text-shadow: 0 1px 0 rgba(255,255,255,0.65); }
+    .poll-meta {
+      font-size: 11.5px; font-weight: 800; color: #fff;
+      background: rgba(9, 13, 22, 0.82); display: inline-block;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .poll-opts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .poll-vote-btn {
+      padding: 9px 14px; border-radius: 10px; border: 2px solid #ffffff;
+      background: rgba(9, 13, 22, 0.9); color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .poll-vote-btn.voted { background: #15803d; }
+    .poll-rank { display: flex; flex-direction: column; gap: 6px; }
+    .poll-rank-row {
+      position: relative; overflow: hidden;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; font-weight: 900; padding: 8px 11px;
+      border-radius: 10px; background: rgba(255, 255, 255, 0.92); border: 1.5px solid #ffffff;
+      color: #090d16;
+    }
+    .poll-rank-fill {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+      transition: width 0.25s ease; z-index: 0;
+    }
+    .poll-rank-row.leader .poll-rank-fill {
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+    }
+    .poll-rank-row.loser .poll-rank-fill {
+      background: linear-gradient(90deg, #dc2626, #f87171);
+    }
+    .poll-rank-content {
+      position: relative; z-index: 1; width: 100%;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+
+    .sched-banner {
+      display: none; margin: 10px auto 0; width: min(94vw, 760px);
+      border-radius: 16px; padding: 13px 16px; color: #090d16;
+    }
+    .sched-banner.show { display: flex; align-items: center; gap: 13px; }
+    .sched-av {
+      width: 48px; height: 48px; border-radius: 50%; background: #111827; color: #fff;
+      border: 2px solid #ffffff; display: grid; place-items: center;
+      font-weight: 900; font-size: 18px; overflow: hidden;
+      background-size: cover; background-position: center; flex: 0 0 auto;
+    }
+    .sched-creator-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 3px; }
+    .sched-name { font-size: 13px; font-weight: 900; color: #fff; background: rgba(9, 13, 22, 0.88); padding: 2px 8px; border-radius: 999px; }
+    .sched-sub { font-size: 11px; font-weight: 700; color: #090d16; opacity: 0.9; }
+    .sched-title { font-size: 16px; font-weight: 900; text-shadow: 0 1px 0 rgba(255,255,255,0.65); }
+    .sched-timer {
+      font-size: 12.5px; font-weight: 900; color: #fff;
+      background: rgba(9, 13, 22, 0.88); padding: 3px 10px; border-radius: 999px;
+      margin-top: 5px; display: inline-block; font-variant-numeric: tabular-nums;
+    }
 
     .topbar {
       position: sticky; top: 0; z-index: 30;
@@ -316,9 +388,9 @@
       background: #f9fafb; margin-top: 8px; flex-wrap: wrap;
     }
 
-    .row { display: flex; gap: 6px; }
-    .row input {
-      flex: 1; color: #111827; background: #f9fafb; border: 1px solid #d1d5db;
+    .row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .row input, .row select {
+      flex: 1; min-width: 90px; color: #111827; background: #f9fafb; border: 1px solid #d1d5db;
       border-radius: 8px; padding: 8px 10px; font-size: 12px;
     }
     .row button {
@@ -386,18 +458,13 @@
         </div>
       </div>
 
-      <div class="key-hint-bar" id="keyHintBar">
-        <span id="keyHintText">Llave guardada disponible</span>
-        <button type="button" class="key-use-btn" id="applySavedKeyBtn">🔑 Poner llave</button>
-      </div>
-
       <div class="auth-error" id="authError"></div>
       <button class="auth-submit" type="submit">Iniciar sesión</button>
     </form>
   </section>
 
   <div class="app-shell" id="appShell">
-    <div class="global-banner" id="globalBanner">
+    <div class="global-banner rainbow-surface" id="globalBanner">
       <div class="global-banner-left">
         <div class="global-banner-av" id="globalBannerAv">U</div>
         <div>
@@ -405,7 +472,6 @@
           <div class="global-banner-txt" id="globalBannerText"></div>
         </div>
       </div>
-      <button class="mini-btn" type="button" onclick="hideGlobalBanner()">✕</button>
     </div>
 
     <header class="topbar">
@@ -419,6 +485,30 @@
         <button class="icon-btn" title="Notificaciones" onclick="openNotifications()">🔔<span class="badge-num" id="notifBadge">0</span></button>
       </div>
     </header>
+
+    <div class="poll-banner rainbow-surface" id="pollBanner">
+      <div class="poll-creator-hdr">
+        <div class="poll-av" id="pollAvatar">U</div>
+        <span class="poll-owner-name" id="pollOwnerName">Owner</span>
+        <span class="poll-owner-sub">El creador envió esto</span>
+      </div>
+      <div class="poll-q" id="pollQuestion"></div>
+      <div class="poll-meta" id="pollMeta"></div>
+      <div class="poll-opts" id="pollOptions"></div>
+      <div class="poll-rank" id="pollRanking"></div>
+    </div>
+
+    <div class="sched-banner rainbow-surface" id="schedBanner">
+      <div class="sched-av" id="schedBannerAv">U</div>
+      <div>
+        <div class="sched-creator-row">
+          <span class="sched-name" id="schedBannerName">Owner</span>
+          <span class="sched-sub">El creador programó esto</span>
+        </div>
+        <div class="sched-title" id="schedBannerTitle"></div>
+        <div class="sched-timer" id="schedBannerTimer"></div>
+      </div>
+    </div>
 
     <main class="home-wrap">
       <section class="view-card active" id="view-inicio">
@@ -533,20 +623,6 @@
     </nav>
   </div>
 
-  <div class="overlay-modal" id="keySaveModal">
-    <div class="publish-card">
-      <div style="font-weight:900;font-size:16px;margin-bottom:6px;">🔑 Guardar llave de acceso</div>
-      <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">
-        Al salir se reiniciará la sesión. Si aprietas <strong>Guardar</strong>, la llave guardará tu nombre, correo y contraseña para ponerlos todos de golpe.
-      </div>
-      <div class="save-history-item" id="keyModalPreview" style="margin-bottom:14px;"></div>
-      <div style="display:flex;gap:8px;">
-        <button class="auth-submit" type="button" id="confirmSaveKeyBtn">🔑 Guardar</button>
-        <button class="mini-btn" style="padding:12px 16px;font-size:13px;" type="button" id="skipSaveKeyBtn">No guardar</button>
-      </div>
-    </div>
-  </div>
-
   <div class="overlay-modal admin-floating" id="adminModal">
     <div class="admin-card" id="adminCard">
       <div class="admin-drag-hdr" id="adminDragHeader">
@@ -558,11 +634,57 @@
       </div>
 
       <div class="admin-sec" id="adminGlobalSecBox">
-        <div class="admin-sec-title">📢 Owner (banner + chat global + sonido tuut)</div>
+        <div class="admin-sec-title">📢 Mensaje global (banner + chat global + sonido tuut)</div>
         <div class="row">
           <input type="text" id="adminGlobalMsg" placeholder="Escribe un anuncio para todos..." />
-          <input type="number" id="adminGlobalSec" min="2" max="60" value="8" style="max-width:74px;" title="Segundos" />
+          <input type="number" id="adminGlobalSec" min="1" max="999999" value="8" style="max-width:86px;" title="Duración" />
+          <select id="adminGlobalUnit" style="max-width:106px;">
+            <option value="seconds">segundos</option>
+            <option value="minutes">minutos</option>
+            <option value="hours">horas</option>
+            <option value="days">días</option>
+            <option value="years">años</option>
+          </select>
           <button type="button" onclick="adminBroadcastMessage()">Enviar</button>
+        </div>
+
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.2);">
+          <div class="admin-sec-title">📊 Encuesta global</div>
+          <div class="row" style="margin-bottom:6px;">
+            <input type="text" id="adminPollQuestion" placeholder="Ej: ¿Quieren pizza?" />
+            <input type="number" id="adminPollDuration" min="1" max="999999" value="5" style="max-width:86px;" title="Duración" />
+            <select id="adminPollUnit" style="max-width:106px;">
+              <option value="seconds">segundos</option>
+              <option value="minutes" selected>minutos</option>
+              <option value="hours">horas</option>
+              <option value="days">días</option>
+              <option value="years">años</option>
+            </select>
+          </div>
+          <div class="row" style="margin-bottom:6px;">
+            <input type="text" id="adminPollOpt1" value="Sí" placeholder="Opción 1 (editable)" />
+            <input type="text" id="adminPollOpt2" value="No" placeholder="Opción 2 (editable)" />
+            <input type="text" id="adminPollOpt3" placeholder="Opción 3 (opcional: Tal vez)" />
+            <button type="button" onclick="adminSendPoll()">Enviar encuesta</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.2);">
+          <div class="admin-sec-title">⏱️ Programación global (temporizador persistente)</div>
+          <div class="row" style="margin-bottom:6px;">
+            <input type="text" id="adminSchedMsg" placeholder="Ej: Evento en..." />
+            <input type="number" id="adminSchedDelay" min="1" max="999999" value="10" style="max-width:86px;" title="Tiempo del temporizador" />
+            <select id="adminSchedDelayUnit" style="max-width:106px;">
+              <option value="seconds">segundos</option>
+              <option value="minutes">minutos</option>
+              <option value="hours">horas</option>
+              <option value="days" selected>días</option>
+              <option value="years">años</option>
+            </select>
+            <button type="button" onclick="adminScheduleMessage()">Programar</button>
+            <button type="button" onclick="adminUnscheduleMessage()">Desprogramar</button>
+          </div>
+          <div id="adminScheduledList" style="margin-top:6px;"></div>
         </div>
       </div>
 
@@ -790,9 +912,10 @@
     const ALL_GAMES_KEY = 'rox_shit_published_games_v11';
     const ALL_GAMES_BACKUP_KEY = 'rox_shit_published_games_backup_v1';
     const SAVED_SESSION_KEY = 'rox_shit_saved_session_v1';
-    const KEY_VAULT_KEY = 'rox_shit_keyvault_v1';
     const REAL_USERS_KEY = 'rox_shit_real_users_v1';
     const GLOBAL_ANNOUNCEMENT_KEY = 'rox_shit_global_announcement_v1';
+    const GLOBAL_POLL_KEY = 'rox_shit_global_poll_v1';
+    const SCHEDULED_MSGS_KEY = 'rox_shit_scheduled_msgs_v1';
     const DELEGATED_ADMINS_KEY = 'rox_shit_delegated_admins_v1';
 
     let balance = MIN_BALANCE;
@@ -803,7 +926,6 @@
     let pubImageData = null;
     let activeGameSession = null;
     let pendingBuyGame = null;
-    let pendingKeyPayload = null;
     let bannerTimer = null;
 
     const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('rox_shit_chat_only') : null;
@@ -816,100 +938,34 @@
 
     try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
 
-    function encodeSecret(obj) {
-      const json = JSON.stringify(obj);
-      const bytes = new TextEncoder().encode(json);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i] ^ 0x5A);
-      return btoa(bin);
-    }
-    function decodeSecret(token) {
-      const bin = atob(String(token || ''));
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) ^ 0x5A;
-      return JSON.parse(new TextDecoder().decode(bytes));
-    }
-    function loadKeyVault() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(KEY_VAULT_KEY) || '{}');
-        return raw && typeof raw === 'object' ? raw : {};
-      } catch { return {}; }
-    }
-    function saveKeyToVault(payload) {
-      const vault = loadKeyVault();
-      const email = normEmail(payload.email);
-      if (!email) return;
-      vault[email] = {
-        token: encodeSecret({
-          username: payload.username,
-          email,
-          password: payload.password,
-          savedAt: Date.now()
-        })
+    function durationToMs(amount, unit) {
+      const n = Math.max(1, Number(amount) || 1);
+      const map = {
+        seconds: 1000,
+        minutes: 60 * 1000,
+        hours: 60 * 60 * 1000,
+        days: 24 * 60 * 60 * 1000,
+        years: 365 * 24 * 60 * 60 * 1000
       };
-      try { localStorage.setItem(KEY_VAULT_KEY, JSON.stringify(vault)); } catch {}
-    }
-    function getAllVaultEntries() {
-      const vault = loadKeyVault();
-      return Object.values(vault).map(v => {
-        try { return decodeSecret(v.token); } catch { return null; }
-      }).filter(Boolean).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
-    }
-    function findMatchingKeyEntry(emailInput) {
-      const entries = getAllVaultEntries();
-      if (!entries.length) return null;
-      const e = normEmail(emailInput);
-      if (e) {
-        const byEmail = entries.find(x => normEmail(x.email) === e);
-        if (byEmail) return byEmail;
-      }
-      return entries[0];
+      return n * (map[unit] || 1000);
     }
 
-    function refreshKeyHintBar() {
-      const emailVal = document.getElementById('loginEmail').value;
-      const bar = document.getElementById('keyHintBar');
-      const txt = document.getElementById('keyHintText');
-      const match = findMatchingKeyEntry(emailVal);
-      if (match) {
-        txt.textContent = `Llave: ${match.username} · ${match.email}`;
-        bar.classList.add('show');
-      } else {
-        bar.classList.remove('show');
-      }
+    function formatCountdown(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const years = Math.floor(totalSec / (365 * 86400));
+      const remY = totalSec % (365 * 86400);
+      const days = Math.floor(remY / 86400);
+      const remD = remY % 86400;
+      const hours = Math.floor(remD / 3600);
+      const mins = Math.floor((remD % 3600) / 60);
+      const secs = remD % 60;
+      const pad = n => String(n).padStart(2, '0');
+      const parts = [];
+      if (years > 0) parts.push(`${years}a`);
+      if (days > 0 || years > 0) parts.push(`${days}d`);
+      parts.push(`${pad(hours)}h`, `${pad(mins)}m`, `${pad(secs)}s`);
+      return parts.join(' ');
     }
-
-    document.getElementById('loginEmail').addEventListener('input', refreshKeyHintBar);
-    document.getElementById('loginPassword').addEventListener('input', refreshKeyHintBar);
-    document.getElementById('applySavedKeyBtn').addEventListener('click', () => {
-      const match = findMatchingKeyEntry(document.getElementById('loginEmail').value);
-      if (!match) return;
-      document.getElementById('loginUsername').value = match.username || '';
-      document.getElementById('loginEmail').value = match.email || '';
-      document.getElementById('loginPassword').value = match.password || '';
-      document.getElementById('authError').textContent = 'Nombre, correo y contraseña cargados desde la llave.';
-    });
-    refreshKeyHintBar();
-
-    function promptSaveKeyModal(payload) {
-      pendingKeyPayload = payload;
-      document.getElementById('keyModalPreview').innerHTML =
-        `<strong>Nombre:</strong> ${esc(payload.username)}<br><strong>Correo:</strong> ${esc(payload.email)}<br><strong>Contraseña:</strong> ${'•'.repeat(Math.max(4, payload.password.length))}`;
-      document.getElementById('keySaveModal').classList.add('open');
-    }
-    document.getElementById('confirmSaveKeyBtn').addEventListener('click', () => {
-      if (pendingKeyPayload) {
-        saveKeyToVault(pendingKeyPayload);
-        saveAccountPrefs({ keySaved: true });
-        refreshKeyHintBar();
-      }
-      pendingKeyPayload = null;
-      document.getElementById('keySaveModal').classList.remove('open');
-    });
-    document.getElementById('skipSaveKeyBtn').addEventListener('click', () => {
-      pendingKeyPayload = null;
-      document.getElementById('keySaveModal').classList.remove('open');
-    });
 
     function getDelegatedAdmins() {
       try {
@@ -1098,7 +1154,6 @@ game.addLava(250, 145, 110, 20)`;
       document.getElementById('appShell').classList.remove('active');
       document.getElementById('authScreen').classList.remove('hidden');
       document.getElementById('loginPassword').value = '';
-      refreshKeyHintBar();
       syncAdminButton();
     }
 
@@ -1155,7 +1210,7 @@ game.addLava(250, 145, 110, 20)`;
       }
     }
 
-    function showGlobalBanner(text, seconds = 8, withSound = true, ownerName = 'Owner', avatarText = 'U', avatarUrl = null) {
+    function showGlobalBanner(text, durationMs = 8000, withSound = true, ownerName = 'Owner', avatarText = 'U', avatarUrl = null) {
       if (!text) return;
       const banner = document.getElementById('globalBanner');
       const tagEl = document.getElementById('globalBannerTag');
@@ -1167,20 +1222,250 @@ game.addLava(250, 145, 110, 20)`;
       banner.classList.add('show');
       if (withSound) playGlobalSound();
       clearTimeout(bannerTimer);
-      bannerTimer = setTimeout(() => hideGlobalBanner(), Math.max(2, Number(seconds) || 8) * 1000);
+      const ms = Math.max(1000, Number(durationMs) || 8000);
+      bannerTimer = setTimeout(() => hideGlobalBanner(), Math.min(ms, 2147483647));
     }
     function hideGlobalBanner() {
       document.getElementById('globalBanner')?.classList.remove('show');
     }
-    function checkStoredAnnouncement() {
-      try {
-        const ann = JSON.parse(localStorage.getItem(GLOBAL_ANNOUNCEMENT_KEY) || 'null');
-        if (ann && ann.expiresAt > Date.now() && ann.text) {
-          const left = Math.max(2, Math.ceil((ann.expiresAt - Date.now()) / 1000));
-          showGlobalBanner(ann.text, left, false, ann.ownerName || 'Owner', ann.avatarText, ann.avatarUrl);
-        }
-      } catch {}
+
+    // --- Encuesta global ---
+    function loadPoll() {
+      try { return JSON.parse(localStorage.getItem(GLOBAL_POLL_KEY) || 'null'); } catch { return null; }
     }
+    function savePoll(poll) {
+      try { localStorage.setItem(GLOBAL_POLL_KEY, JSON.stringify(poll)); } catch {}
+    }
+    function renderPollBanner() {
+      const box = document.getElementById('pollBanner');
+      if (!box) return;
+      const poll = loadPoll();
+      if (!poll || poll.expiresAt <= Date.now()) {
+        box.classList.remove('show');
+        return;
+      }
+      box.classList.add('show');
+      const ownerName = poll.ownerName || 'Owner';
+      applyBannerAvatar(document.getElementById('pollAvatar'), poll.avatarText, poll.avatarUrl, ownerName);
+      document.getElementById('pollOwnerName').textContent = ownerName;
+      document.getElementById('pollQuestion').textContent = `📊 ${poll.question}`;
+      document.getElementById('pollMeta').textContent = `Restante: ${formatCountdown(poll.expiresAt - Date.now())}`;
+
+      const voterId = normEmail(currentEmail) || 'anon';
+      const myVote = poll.votesByUser?.[voterId] ?? null;
+
+      const optsEl = document.getElementById('pollOptions');
+      optsEl.innerHTML = '';
+      poll.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'poll-vote-btn' + (myVote === i ? ' voted' : '');
+        btn.textContent = opt;
+        btn.onclick = () => votePoll(i);
+        optsEl.appendChild(btn);
+      });
+
+      const counts = poll.options.map((label, i) => ({
+        label,
+        votes: Object.values(poll.votesByUser || {}).filter(v => v === i).length
+      })).sort((a, b) => b.votes - a.votes);
+
+      const maxVotes = counts.length ? counts[0].votes : 0;
+      const total = counts.reduce((acc, x) => acc + x.votes, 0);
+      const rankEl = document.getElementById('pollRanking');
+      rankEl.innerHTML = counts.map((c, idx) => {
+        const pct = total ? Math.round((c.votes / total) * 100) : 0;
+        const isLeader = total > 0 && c.votes === maxVotes;
+        const isLoser = total > 0 && c.votes < maxVotes;
+        const barPct = total > 0 ? (isLeader ? 100 : Math.max(8, pct)) : 0;
+        const stateClass = isLeader ? 'leader' : (isLoser ? 'loser' : '');
+        const medal = isLeader ? '👑 ' : `#${idx + 1} `;
+        return `
+          <div class="poll-rank-row ${stateClass}">
+            <div class="poll-rank-fill" style="width:${barPct}%;"></div>
+            <div class="poll-rank-content">
+              <span>${medal}${esc(c.label)}</span>
+              <span>${c.votes} voto${c.votes === 1 ? '' : 's'} (${pct}%)</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function votePoll(optIdx) {
+      const poll = loadPoll();
+      if (!poll || poll.expiresAt <= Date.now()) return;
+      const voterId = normEmail(currentEmail) || 'anon';
+      poll.votesByUser = poll.votesByUser || {};
+      poll.votesByUser[voterId] = optIdx;
+      savePoll(poll);
+      adminChannel?.postMessage({ type: 'poll_sync', poll });
+      renderPollBanner();
+    }
+    function adminSendPoll() {
+      if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede enviar encuestas globales.', true); return; }
+      const question = document.getElementById('adminPollQuestion').value.trim();
+      if (!question) { setAdminStatus('Escribe la pregunta de la encuesta.', true); return; }
+      const rawOpts = [
+        document.getElementById('adminPollOpt1').value.trim(),
+        document.getElementById('adminPollOpt2').value.trim(),
+        document.getElementById('adminPollOpt3').value.trim()
+      ].filter(Boolean);
+      const options = rawOpts.length >= 2 ? rawOpts : ['Sí', 'No'];
+      const amt = document.getElementById('adminPollDuration').value;
+      const unit = document.getElementById('adminPollUnit').value;
+      const durationMs = durationToMs(amt, unit);
+      const ownerName = currentUser || 'Owner';
+      const poll = {
+        id: Date.now(),
+        question,
+        options,
+        ownerName,
+        avatarText: currentAvatar.text || ownerName.charAt(0).toUpperCase() || 'U',
+        avatarUrl: currentAvatar.url || null,
+        expiresAt: Date.now() + durationMs,
+        votesByUser: {}
+      };
+      savePoll(poll);
+      playGlobalSound();
+      adminChannel?.postMessage({ type: 'poll_sync', poll });
+      renderPollBanner();
+      setAdminStatus(`Encuesta global enviada (${amt} ${unit}).`);
+    }
+
+    // --- Programación global persistente con temporizador ---
+    function loadScheduledMsgs() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(SCHEDULED_MSGS_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+    function saveScheduledMsgs(arr) {
+      try { localStorage.setItem(SCHEDULED_MSGS_KEY, JSON.stringify(arr)); } catch {}
+    }
+    function renderScheduledBanner() {
+      const box = document.getElementById('schedBanner');
+      if (!box) return;
+      const list = loadScheduledMsgs();
+      const active = list[0];
+      if (!active) {
+        box.classList.remove('show');
+        return;
+      }
+      box.classList.add('show');
+      applyBannerAvatar(document.getElementById('schedBannerAv'), active.avatarText, active.avatarUrl, active.ownerName);
+      document.getElementById('schedBannerName').textContent = active.ownerName || 'Owner';
+      document.getElementById('schedBannerTitle').textContent = `⏱️ ${active.text}`;
+      const rem = active.targetAt - Date.now();
+      document.getElementById('schedBannerTimer').textContent =
+        rem > 0 ? `Temporizador: ${formatCountdown(rem)}` : 'Temporizador: 00h 00m 00s · Activo';
+    }
+    function adminUnscheduleMessage() {
+      if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede desprogramar.', true); return; }
+      const list = loadScheduledMsgs();
+      if (!list.length) { setAdminStatus('No hay programación activa para quitar.', true); return; }
+      list.shift();
+      saveScheduledMsgs(list);
+      adminChannel?.postMessage({ type: 'sched_sync', list });
+      renderScheduledBanner();
+      renderScheduledList();
+      setAdminStatus('Programación quitada.');
+    }
+    function renderScheduledList() {
+      const box = document.getElementById('adminScheduledList');
+      if (!box) return;
+      const list = loadScheduledMsgs();
+      if (!list.length) {
+        box.innerHTML = '<div style="font-size:11.5px;color:#94a3b8;">No hay programaciones activas.</div>';
+        return;
+      }
+      box.innerHTML = '';
+      list.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'admin-row';
+        const rem = item.targetAt - Date.now();
+        row.innerHTML = `
+          <div style="font-size:11.5px;">
+            <strong>${esc(item.text)}</strong> · ${rem > 0 ? formatCountdown(rem) : 'Listo'}
+          </div>`;
+        const btn = document.createElement('button');
+        btn.className = 'mini-btn';
+        btn.textContent = 'Desprogramar';
+        btn.onclick = () => {
+          const next = loadScheduledMsgs().filter(x => x.id !== item.id);
+          saveScheduledMsgs(next);
+          adminChannel?.postMessage({ type: 'sched_sync', list: next });
+          renderScheduledBanner();
+          renderScheduledList();
+        };
+        row.appendChild(btn);
+        box.appendChild(row);
+      });
+    }
+    function adminScheduleMessage() {
+      if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede programar mensajes globales.', true); return; }
+      const text = document.getElementById('adminSchedMsg').value.trim();
+      if (!text) { setAdminStatus('Escribe el mensaje de la programación.', true); return; }
+      const delayAmt = document.getElementById('adminSchedDelay').value;
+      const delayUnit = document.getElementById('adminSchedDelayUnit').value;
+      const ownerName = currentUser || 'Owner';
+      const item = {
+        id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        text,
+        ownerName,
+        avatarText: currentAvatar.text || ownerName.charAt(0).toUpperCase() || 'U',
+        avatarUrl: currentAvatar.url || null,
+        targetAt: Date.now() + durationToMs(delayAmt, delayUnit),
+        notified: false
+      };
+      const list = loadScheduledMsgs();
+      list.unshift(item);
+      saveScheduledMsgs(list);
+      document.getElementById('adminSchedMsg').value = '';
+      playGlobalSound();
+      adminChannel?.postMessage({ type: 'sched_sync', list });
+      renderScheduledBanner();
+      renderScheduledList();
+      setAdminStatus(`Programación enviada (${delayAmt} ${delayUnit}). Usa "Desprogramar" para quitarla.`);
+    }
+
+    async function dispatchGlobalAnnouncement(text, durationMs, ownerName, avatarText, avatarUrl) {
+      const expiresAt = Date.now() + Math.max(1000, Number(durationMs) || 8000);
+      const payload = { text, ownerName, avatarText, avatarUrl, expiresAt };
+      try { localStorage.setItem(GLOBAL_ANNOUNCEMENT_KEY, JSON.stringify(payload)); } catch {}
+      showGlobalBanner(text, durationMs, true, ownerName, avatarText, avatarUrl);
+      adminChannel?.postMessage({ type: 'announcement', text, durationMs, ownerName, avatarText, avatarUrl });
+
+      const chatPayload = {
+        who: `📢 Owner · ${ownerName}`,
+        text,
+        avatarText,
+        avatarUrl,
+        isGlobal: true
+      };
+      renderChatMsg(chatPayload);
+      channel?.postMessage(chatPayload);
+      try {
+        await supabaseFetch('chat', { method: 'POST', body: { who: chatPayload.who, text: chatPayload.text, avatarText, avatarUrl } });
+      } catch (e) {
+        console.warn('No se pudo guardar anuncio en Supabase:', e.message);
+      }
+    }
+
+    setInterval(() => {
+      const now = Date.now();
+      const list = loadScheduledMsgs();
+      let changed = false;
+      list.forEach(item => {
+        if (!item.notified && item.targetAt <= now) {
+          item.notified = true;
+          changed = true;
+          playGlobalSound();
+        }
+      });
+      if (changed) saveScheduledMsgs(list);
+      renderScheduledBanner();
+      if (document.getElementById('adminModal').classList.contains('open')) renderScheduledList();
+      renderPollBanner();
+    }, 1000);
 
     function refreshBalanceFromStorage() {
       if (!accountKey) return;
@@ -1197,7 +1482,7 @@ game.addLava(250, 145, 110, 20)`;
       adminChannel.onmessage = ev => {
         const data = ev.data || {};
         if (data.type === 'announcement' && data.text) {
-          showGlobalBanner(data.text, data.seconds || 8, true, data.ownerName || 'Owner', data.avatarText, data.avatarUrl);
+          showGlobalBanner(data.text, data.durationMs || (data.seconds ? data.seconds * 1000 : 8000), true, data.ownerName || 'Owner', data.avatarText, data.avatarUrl);
           renderChatMsg({
             who: `📢 Owner · ${data.ownerName || 'Owner'}`,
             text: data.text,
@@ -1205,6 +1490,13 @@ game.addLava(250, 145, 110, 20)`;
             avatarUrl: data.avatarUrl || null,
             isGlobal: true
           });
+        } else if (data.type === 'poll_sync' && data.poll) {
+          savePoll(data.poll);
+          renderPollBanner();
+        } else if (data.type === 'sched_sync' && Array.isArray(data.list)) {
+          saveScheduledMsgs(data.list);
+          renderScheduledBanner();
+          if (document.getElementById('adminModal').classList.contains('open')) renderScheduledList();
         } else if (data.type === 'balance_sync') {
           if (!data.targetEmail || normEmail(data.targetEmail) === normEmail(currentEmail)) {
             refreshBalanceFromStorage();
@@ -1219,11 +1511,11 @@ game.addLava(250, 145, 110, 20)`;
     }
 
     window.addEventListener('storage', e => {
-      if (e.key === GLOBAL_ANNOUNCEMENT_KEY) checkStoredAnnouncement();
+      if (e.key === GLOBAL_POLL_KEY) renderPollBanner();
+      if (e.key === SCHEDULED_MSGS_KEY) { renderScheduledBanner(); renderScheduledList(); }
       if (e.key === accountKey) refreshBalanceFromStorage();
       if (e.key === DELEGATED_ADMINS_KEY) syncAdminButton();
       if (e.key === ALL_GAMES_KEY || e.key === ALL_GAMES_BACKUP_KEY) renderGames();
-      if (e.key === KEY_VAULT_KEY) refreshKeyHintBar();
     });
 
     function setAdminStatus(msg, isErr = false) {
@@ -1237,6 +1529,7 @@ game.addLava(250, 145, 110, 20)`;
       if (!isAuthorizedAdmin()) return;
       syncAdminButton();
       renderAdminPanelData();
+      renderScheduledList();
       setAdminStatus('');
       document.getElementById('adminModal').classList.add('open');
     }
@@ -1346,31 +1639,15 @@ game.addLava(250, 145, 110, 20)`;
     async function adminBroadcastMessage() {
       if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede enviar mensajes globales.', true); return; }
       const text = document.getElementById('adminGlobalMsg').value.trim();
-      const seconds = Math.max(2, Math.min(60, Number(document.getElementById('adminGlobalSec').value) || 8));
+      const amt = document.getElementById('adminGlobalSec').value;
+      const unit = document.getElementById('adminGlobalUnit').value;
       if (!text) { setAdminStatus('Escribe un mensaje.', true); return; }
+      const durationMs = durationToMs(amt, unit);
       const ownerName = currentUser || 'Owner';
       const avatarText = currentAvatar.text || ownerName.charAt(0).toUpperCase() || 'U';
       const avatarUrl = currentAvatar.url || null;
-      const payload = { text, ownerName, avatarText, avatarUrl, expiresAt: Date.now() + seconds * 1000 };
-      try { localStorage.setItem(GLOBAL_ANNOUNCEMENT_KEY, JSON.stringify(payload)); } catch {}
-      showGlobalBanner(text, seconds, true, ownerName, avatarText, avatarUrl);
-      adminChannel?.postMessage({ type: 'announcement', text, seconds, ownerName, avatarText, avatarUrl });
-
-      const chatPayload = {
-        who: `📢 Owner · ${ownerName}`,
-        text,
-        avatarText,
-        avatarUrl,
-        isGlobal: true
-      };
-      renderChatMsg(chatPayload);
-      channel?.postMessage(chatPayload);
-      try {
-        await supabaseFetch('chat', { method: 'POST', body: { who: chatPayload.who, text: chatPayload.text, avatarText, avatarUrl } });
-      } catch (e) {
-        console.warn('No se pudo guardar anuncio en Supabase:', e.message);
-      }
-      setAdminStatus(`Owner · ${ownerName} enviado al banner y chat (${seconds}s).`);
+      await dispatchGlobalAnnouncement(text, durationMs, ownerName, avatarText, avatarUrl);
+      setAdminStatus(`Owner · ${ownerName} enviado (${amt} ${unit}).`);
     }
 
     function adminGiveSelfCoins() {
@@ -1698,7 +1975,7 @@ game.addLava(250, 145, 110, 20)`;
       }
     }
 
-    function enterAppWithSession(username, email, password, askSaveKey = false) {
+    function enterAppWithSession(username, email) {
       currentEmail = normEmail(email);
       accountKey = accountKeyForEmail(currentEmail);
       const prefs = loadAccountPrefs(accountKey);
@@ -1722,13 +1999,10 @@ game.addLava(250, 145, 110, 20)`;
       renderSaveSummary();
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appShell').classList.add('active');
-      checkStoredAnnouncement();
+      renderPollBanner();
+      renderScheduledBanner();
       renderGames();
       loadCloudChat();
-
-      if (askSaveKey) {
-        promptSaveKeyModal({ username: currentUser, email: currentEmail, password });
-      }
     }
 
     function getFriends() {
@@ -1854,7 +2128,7 @@ game.addLava(250, 145, 110, 20)`;
       if (!box) return;
 
       let html = `
-        <div class="save-line"><strong>Cuenta:</strong> ${esc(currentUser)} (${esc(currentEmail)}) · <strong>Llave:</strong> ${prefs.keySaved ? '🔑 Guardada' : 'No guardada'}</div>
+        <div class="save-line"><strong>Cuenta:</strong> ${esc(currentUser)} (${esc(currentEmail)})</div>
         <div class="save-line"><strong>Saldo:</strong> 💷 ${balance} · <strong>Amigos:</strong> ${friends.length} · <strong>Comprados:</strong> ${bought.length}</div>
         <div class="save-line"><strong>Partidas guardadas:</strong> ${history.length}</div>
       `;
@@ -2177,7 +2451,7 @@ game.addLava(250, 145, 110, 20)`;
       if (!pass) { err.textContent = 'La contraseña es obligatoria.'; return; }
 
       err.textContent = '';
-      enterAppWithSession(username, email, pass, true);
+      enterAppWithSession(username, email);
     });
 
     function saveUsername() {
