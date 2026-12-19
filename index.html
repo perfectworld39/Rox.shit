@@ -621,9 +621,6 @@
     function loadActiveBanner() {
       try { return JSON.parse(localStorage.getItem(KEYS.banner) || 'null'); } catch { return null; }
     }
-    function getClearedAt() {
-      return Number(localStorage.getItem(KEYS.bannerClearedAt) || 0) || 0;
-    }
 
     function showGlobalBanner(text, durationMs = 10000, ownerName = 'Owner', av = null, sound = true, id = null, expiresAtOverride = null) {
       if (!text) return;
@@ -671,16 +668,15 @@
       banner.classList.add('show');
     }
 
-    async function adminClearBanner() {
+    function adminClearBanner() {
       const clearedAt = Date.now();
       localStorage.setItem(KEYS.bannerClearedAt, String(clearedAt));
+      clearTimeout(bannerTimer);
       saveActiveBanner(null);
       document.getElementById('globalBanner').classList.remove('show');
+      document.getElementById('globalBannerClock').style.display = 'none';
       adminChannel?.postMessage({ type: 'banner_clear', clearedAt });
-      try {
-        await supabaseFetch('chat', { method: 'POST', body: { who: `📢 ${currentUser}`, text: `__BANNER_CLEAR__:${clearedAt}` } });
-      } catch {}
-      setAdminStatus('Banner global quitado.');
+      setAdminStatus('Banner global quitado localmente.');
     }
 
     function setAdminStatus(msg, err = false) {
@@ -689,7 +685,7 @@
       el.textContent = msg;
     }
 
-    async function adminBroadcastMessage() {
+    function adminBroadcastMessage() {
       unlockAudio();
       const text = document.getElementById('adminGlobalMsg').value.trim();
       if (!text) return setAdminStatus('Escribe un anuncio.', true);
@@ -701,10 +697,7 @@
       showGlobalBanner(text, dur, currentUser, currentAvatar, true, id, expiresAt);
       adminChannel?.postMessage({ type: 'announcement', text, durationMs: dur, expiresAt, ownerName: currentUser, av, id });
       renderChatMsg({ who: `📢 ${currentUser}`, text, avatar: currentAvatar, isGlobal: true });
-      try {
-        await supabaseFetch('chat', { method: 'POST', body: { who: `📢 ${currentUser}`, text: `__BANNER__:${JSON.stringify({ id, text, dur, expiresAt, ownerName: currentUser, av })}` } });
-        setAdminStatus('Anuncio enviado con cronómetro.');
-      } catch (e) { setAdminStatus('Banner activo local (Supabase: ' + e.message + ')'); }
+      setAdminStatus('Anuncio activo con cronómetro (local).');
     }
 
     function renderChatMsg(msg) {
@@ -719,58 +712,16 @@
       pageChatList.scrollTop = pageChatList.scrollHeight;
     }
 
-    function processControlRow(r) {
-      const t = String(r.text || '');
-      if (t.startsWith('__BANNER_CLEAR__:')) {
-        const clearedAt = Number(t.slice(17).trim()) || Date.now();
-        if (clearedAt >= getClearedAt()) {
-          localStorage.setItem(KEYS.bannerClearedAt, String(clearedAt));
-          const cur = loadActiveBanner();
-          if (!cur || Number(cur.id) <= clearedAt) {
-            saveActiveBanner(null);
-            document.getElementById('globalBanner').classList.remove('show');
-          }
-        }
-        return true;
-      }
-      if (t.startsWith('__BANNER__:')) {
-        try {
-          const d = JSON.parse(t.slice(11));
-          if (d.av) saveGlobalAvatar(ADMIN_EMAIL, d.av);
-          const id = Number(d.id) || 0;
-          const expiresAt = Number(d.expiresAt) || (id ? id + (Number(d.dur) || 10000) : 0);
-          if (expiresAt > Date.now() && id > getClearedAt()) {
-            const cur = loadActiveBanner();
-            const isNew = !cur || Number(cur.id) !== id;
-            showGlobalBanner(d.text, d.dur || 10000, d.ownerName || 'Owner', d.av || ownerLogo(), isNew, id, expiresAt);
-          }
-        } catch {}
-        return true;
-      }
-      if (t.startsWith('__AVATAR__:')) {
-        try {
-          const a = JSON.parse(t.slice(11));
-          if (a.email && a.avatar) saveGlobalAvatar(a.email, a.avatar);
-        } catch {}
-        return true;
-      }
-      return false;
+    function isControlMessage(text) {
+      const t = String(text || '');
+      return t.startsWith('__BANNER__:') || t.startsWith('__BANNER_CLEAR__:') || t.startsWith('__AVATAR__:');
     }
 
     async function loadCloudChat() {
       try {
         const rows = await supabaseFetch('chat', { query: '?select=*&order=id.asc&limit=120' });
         if (!Array.isArray(rows)) return;
-        rows.forEach(r => {
-          const t = String(r.text || '');
-          if (t.startsWith('__BANNER__:') || t.startsWith('__BANNER_CLEAR__:') || t.startsWith('__AVATAR__:')) {
-            processControlRow(r);
-          }
-        });
-        const normalRows = rows.filter(r => {
-          const t = String(r.text || '');
-          return !t.startsWith('__') && r.id != null;
-        });
+        const normalRows = rows.filter(r => r.id != null && !isControlMessage(r.text));
         const sig = normalRows.map(r => `${r.id}:${r.text}`).join('|');
         if (pageChatList.dataset.sig === sig) return;
         pageChatList.dataset.sig = sig;
@@ -808,7 +759,6 @@
         savePrefs(isUrl ? { avatarUrl: textOrUrl, avatarPreset: null } : { avatarPreset: textOrUrl, avatarUrl: null });
         const compactAv = compactAvatarForBus(currentAvatar);
         adminChannel?.postMessage({ type: 'avatar_sync', email: currentEmail, avatar: compactAv });
-        supabaseFetch('chat', { method: 'POST', body: { who: `🖼️ ${currentUser}`, text: `__AVATAR__:${JSON.stringify({ email: currentEmail, avatar: compactAv })}` } }).catch(() => {});
       }
     }
 
@@ -1032,8 +982,10 @@
         if (d.type === 'banner_clear') {
           const clearedAt = Number(d.clearedAt) || Date.now();
           localStorage.setItem(KEYS.bannerClearedAt, String(clearedAt));
+          clearTimeout(bannerTimer);
           saveActiveBanner(null);
           document.getElementById('globalBanner').classList.remove('show');
+          document.getElementById('globalBannerClock').style.display = 'none';
         }
         if (d.type === 'avatar_sync') saveGlobalAvatar(d.email, d.avatar);
       };
