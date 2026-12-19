@@ -339,7 +339,7 @@
           <div class="profile-pic" id="homePic"></div>
           <div>
             <div style="font-size:15px;font-weight:900;" id="homeUsername">Jugador</div>
-            <div style="font-size:12px;color:var(--muted);" id="homeEmailSub">Logo del correo activo en tu cuenta</div>
+            <div style="font-size:12px;color:var(--muted);" id="homeEmailSub">Logo y avatar sincronizados para todos</div>
           </div>
         </div>
         <div class="add-friend-box" onclick="openFriendSearch()">
@@ -384,7 +384,7 @@
             </div>
           </div>
           <div>
-            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Logo / avatar de tu correo</div>
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Foto de perfil (se usa en todo)</div>
             <div class="preset-row">
               <button class="mini-btn" onclick="setAvatarPreset('👤')">👤</button>
               <button class="mini-btn" onclick="setAvatarPreset('😎')">😎</button>
@@ -597,7 +597,7 @@
     let currentUser = 'Jugador';
     let currentEmail = '';
     let accountKey = '';
-    let currentAvatar = { text: '👤', url: null, bg: '#111827' };
+    let currentAvatar = { text: '@', url: null, bg: '#111827' };
     let pubImageData = null;
     let activeGameSession = null;
     let bannerTimer = null;
@@ -629,12 +629,10 @@
       try { return JSON.parse(raw); } catch { return []; }
     }
 
+    // Conserva SIEMPRE la foto real del usuario (sin borrarla en banners/encuestas)
     function compactAvatarForBus(av) {
-      if (!av) return { text: '👤', url: null, bg: '#111827' };
-      if (av.url && String(av.url).startsWith('data:')) {
-        return { text: av.text || '👤', url: null, bg: av.bg || '#111827' };
-      }
-      return { text: av.text || '👤', url: av.url || null, bg: av.bg || '#111827' };
+      if (!av) return { text: '@', url: null, bg: '#111827' };
+      return { text: av.text || '', url: av.url || null, bg: av.bg || '#111827' };
     }
 
     // --- Audio ---
@@ -669,7 +667,7 @@
       } catch {}
     }
 
-    // --- Logo basado exclusivamente en el correo que inició sesión ---
+    // --- Foto/Logo vinculado SIEMPRE a tu correo ---
     function emailColor(email) {
       const palette = ['#1d4ed8', '#0f766e', '#7c3aed', '#be123c', '#b45309', '#0369a1', '#4338ca'];
       const clean = normEmail(email);
@@ -690,10 +688,11 @@
       const clean = normEmail(email);
       if (!clean) return;
       const map = loadAvatarsMap();
+      const prev = map[clean] || {};
       map[clean] = {
-        text: av.text || emailMonogramLogo(clean).text,
-        url: av.url || null,
-        bg: av.bg || emailColor(clean),
+        text: av.text ?? prev.text ?? emailMonogramLogo(clean).text,
+        url: av.url || prev.url || null,
+        bg: av.bg || prev.bg || emailColor(clean),
         email: clean,
         updatedAt: Date.now()
       };
@@ -708,9 +707,8 @@
       if (prefs.avatarUrl) return { text: '', url: prefs.avatarUrl, bg: emailColor(clean), email: clean };
       if (prefs.avatarPreset) return { text: prefs.avatarPreset, url: null, bg: emailColor(clean), email: clean };
       const map = loadAvatarsMap();
-      if (map[clean] && (map[clean].url || map[clean].text)) {
-        return { text: map[clean].text, url: map[clean].url || null, bg: map[clean].bg || emailColor(clean), email: clean };
-      }
+      if (map[clean] && map[clean].url) return { text: '', url: map[clean].url, bg: map[clean].bg || emailColor(clean), email: clean };
+      if (map[clean] && map[clean].text) return { text: map[clean].text, url: null, bg: map[clean].bg || emailColor(clean), email: clean };
       return emailMonogramLogo(clean);
     }
 
@@ -763,7 +761,8 @@
     // --- Banners Globales ---
     function showGlobalBanner(text, durationMs = 10000, ownerName = 'Owner', av = null, sound = true, id = null, email = ADMIN_EMAIL) {
       if (!text) return;
-      const bannerAv = av || emailLogoFor(email);
+      const ownerLogo = emailLogoFor(email);
+      const bannerAv = (av && av.url) ? av : ownerLogo;
       const banner = document.getElementById('globalBanner');
       document.getElementById('globalBannerTag').textContent = `Owner · ${ownerName}`;
       applyAvatarEl(document.getElementById('globalBannerAv'), bannerAv, '@');
@@ -782,7 +781,8 @@
       const poll = loadPoll();
       if (!poll || poll.expiresAt <= Date.now()) { box.classList.remove('show'); return; }
       box.classList.add('show');
-      const ownerLogo = poll.ownerEmail ? emailLogoFor(poll.ownerEmail) : (poll.avatar || emailLogoFor(ADMIN_EMAIL));
+      const byEmail = poll.ownerEmail ? emailLogoFor(poll.ownerEmail) : emailLogoFor(ADMIN_EMAIL);
+      const ownerLogo = byEmail.url ? byEmail : ((poll.avatar && poll.avatar.url) ? poll.avatar : byEmail);
       applyAvatarEl(document.getElementById('pollAvatar'), ownerLogo, '@');
       document.getElementById('pollOwnerName').textContent = poll.ownerName || 'Owner';
       document.getElementById('pollQuestion').textContent = `📊 ${poll.question}`;
@@ -831,7 +831,8 @@
       const active = list[0];
       if (!active) { box.classList.remove('show'); return; }
       box.classList.add('show');
-      const ownerLogo = active.ownerEmail ? emailLogoFor(active.ownerEmail) : (active.avatar || emailLogoFor(ADMIN_EMAIL));
+      const byEmail = active.ownerEmail ? emailLogoFor(active.ownerEmail) : emailLogoFor(ADMIN_EMAIL);
+      const ownerLogo = byEmail.url ? byEmail : ((active.avatar && active.avatar.url) ? active.avatar : byEmail);
       applyAvatarEl(document.getElementById('schedBannerAv'), ownerLogo, '@');
       document.getElementById('schedBannerName').textContent = active.ownerName || 'Owner';
       document.getElementById('schedBannerTitle').textContent = `⏱️ ${active.text}`;
