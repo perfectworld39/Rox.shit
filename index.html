@@ -225,11 +225,10 @@
     }
     .admin-drag-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: grab; touch-action: none; padding-bottom: 8px; border-bottom: 1px solid rgba(148,163,184,0.16); }
     .admin-sec { border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; background: #111827; padding: 12px; margin-top: 12px; }
-    .admin-sec.hidden-sec { display: none; }
     .admin-sec-title { font-size: 13px; font-weight: 900; color: #93c5fd; margin-bottom: 8px; }
     .admin-card input, .admin-card select { background: #020617; color: #f8fafc; border-color: #334155; }
     .admin-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid rgba(148,163,184,0.2); border-radius: 10px; background: #020617; margin-top: 8px; flex-wrap: wrap; }
-    .admin-status { font-size: 12px; font-weight: 800; color: #4ade80; min-height: 18px; margin-top: 8px; }
+    .admin-status { font-size: 12px; font-weight: 800; color: #4ade80; min-height: 18px; margin-top: 8px; word-break: break-word; }
 
     .row { display: flex; gap: 6px; flex-wrap: wrap; }
     .row input, .row select { flex: 1; min-width: 90px; color: #111827; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
@@ -602,10 +601,8 @@
     let activeGameSession = null;
     let bannerTimer = null;
     let audioCtx = null;
-    let seenChatIds = new Set();
 
     const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('rox_shit_chat_only') : null;
-    const gamesChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('rox_shit_games_feed') : null;
     const adminChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('rox_shit_admin_bus') : null;
     const pageChatList = document.getElementById('pageChatList');
 
@@ -626,11 +623,20 @@
         },
         body: body ? JSON.stringify(body) : undefined
       });
-      if (!res.ok) throw new Error(`Supabase ${res.status}: ${await res.text()}`);
-      return res.json();
+      const raw = await res.text();
+      if (!res.ok) throw new Error(`Supabase ${res.status}: ${raw || 'sin detalle'}`);
+      try { return JSON.parse(raw); } catch { return []; }
     }
 
-    // --- Audio con desbloqueo real ---
+    function compactAvatarForBus(av) {
+      if (!av) return { text: 'RX', url: null };
+      if (av.url && String(av.url).startsWith('data:')) {
+        return { text: av.text || 'RX', url: null };
+      }
+      return { text: av.text || 'RX', url: av.url || null };
+    }
+
+    // --- Audio ---
     function unlockAudio() {
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -796,15 +802,15 @@
       const text = document.getElementById('adminGlobalMsg').value.trim();
       if (!text) return setAdminStatus('Escribe un anuncio.', true);
       const dur = durationToMs(document.getElementById('adminGlobalSec').value, document.getElementById('adminGlobalUnit').value);
-      const av = getOwnerAvatar();
+      const av = compactAvatarForBus(getOwnerAvatar());
       const id = Date.now();
-      showGlobalBanner(text, dur, currentUser, av, true, id);
+      showGlobalBanner(text, dur, currentUser, getOwnerAvatar(), true, id);
       adminChannel?.postMessage({ type: 'announcement', text, durationMs: dur, ownerName: currentUser, av, id });
-      renderChatMsg({ who: `📢 Owner · ${currentUser}`, text, avatar: av, isGlobal: true });
+      renderChatMsg({ who: `📢 Owner · ${currentUser}`, text, avatar: getOwnerAvatar(), isGlobal: true });
       try {
         await supabaseFetch('chat', { method: 'POST', body: { who: `📢 Owner · ${currentUser}`, text: `__BANNER__:${JSON.stringify({ id, text, dur, ownerName: currentUser, av })}` } });
-        setAdminStatus('Anuncio enviado globalmente.');
-      } catch (e) { setAdminStatus('Error Supabase: ' + e.message, true); }
+        setAdminStatus('Anuncio guardado en Supabase (global).');
+      } catch (e) { setAdminStatus('NO SE GUARDÓ EN SUPABASE: ' + e.message, true); }
     }
 
     async function adminSendPoll() {
@@ -814,7 +820,7 @@
       const options = [1, 2, 3].map(i => document.getElementById('adminPollOpt' + i).value.trim()).filter(Boolean);
       const poll = {
         id: Date.now(), question, options: options.length >= 2 ? options : ['Sí', 'No'],
-        ownerName: currentUser, avatar: getOwnerAvatar(),
+        ownerName: currentUser, avatar: compactAvatarForBus(getOwnerAvatar()),
         expiresAt: Date.now() + durationToMs(document.getElementById('adminPollDuration').value, document.getElementById('adminPollUnit').value),
         votesByUser: {}
       };
@@ -822,8 +828,8 @@
       adminChannel?.postMessage({ type: 'poll_sync', poll });
       try {
         await supabaseFetch('chat', { method: 'POST', body: { who: `📊 Owner · ${currentUser}`, text: `__POLL__:${JSON.stringify(poll)}` } });
-        setAdminStatus('Encuesta enviada globalmente.');
-      } catch (e) { setAdminStatus('Error Supabase: ' + e.message, true); }
+        setAdminStatus('Encuesta guardada en Supabase (global).');
+      } catch (e) { setAdminStatus('NO SE GUARDÓ EN SUPABASE: ' + e.message, true); }
     }
 
     async function adminScheduleMessage() {
@@ -831,7 +837,7 @@
       const text = document.getElementById('adminSchedMsg').value.trim();
       if (!text) return setAdminStatus('Escribe el mensaje.', true);
       const item = {
-        id: String(Date.now()), text, ownerName: currentUser, avatar: getOwnerAvatar(),
+        id: String(Date.now()), text, ownerName: currentUser, avatar: compactAvatarForBus(getOwnerAvatar()),
         targetAt: Date.now() + durationToMs(document.getElementById('adminSchedDelay').value, document.getElementById('adminSchedDelayUnit').value)
       };
       const list = [item, ...loadSched()];
@@ -839,8 +845,8 @@
       adminChannel?.postMessage({ type: 'sched_sync', list });
       try {
         await supabaseFetch('chat', { method: 'POST', body: { who: `⏱️ Owner · ${currentUser}`, text: `__SCHED__:${JSON.stringify(item)}` } });
-        setAdminStatus('Programación enviada globalmente.');
-      } catch (e) { setAdminStatus('Error Supabase: ' + e.message, true); }
+        setAdminStatus('Programación guardada en Supabase (global).');
+      } catch (e) { setAdminStatus('NO SE GUARDÓ EN SUPABASE: ' + e.message, true); }
     }
 
     async function adminUnscheduleMessage() {
@@ -878,10 +884,9 @@
           const d = JSON.parse(t.slice(11));
           if (d.av) saveGlobalAvatar(ADMIN_EMAIL, d.av);
           const lastId = localStorage.getItem(KEYS.lastBannerId);
-          if (String(d.id) !== String(lastId) && (Date.now() - Number(d.id)) < Math.max(d.dur || 10000, 15000)) {
+          if (String(d.id) !== String(lastId)) {
             showGlobalBanner(d.text, d.dur || 10000, d.ownerName || 'Owner', d.av, true, d.id);
           }
-          renderChatMsg({ who: `📢 Owner · ${d.ownerName || 'Owner'}`, text: d.text, avatar: d.av, isGlobal: true });
         } catch {}
         return true;
       }
@@ -937,16 +942,35 @@
       try {
         const rows = await supabaseFetch('chat', { query: '?select=*&order=id.asc&limit=120' });
         if (!Array.isArray(rows)) return;
-        const freshRows = rows.filter(r => !seenChatIds.has(r.id));
-        if (!freshRows.length && pageChatList.children.length) return;
-        rows.forEach(r => seenChatIds.add(r.id));
-        pageChatList.innerHTML = '';
+
         rows.forEach(r => {
-          if (processControlRow(r)) return;
-          renderChatMsg({ who: r.who, text: r.text, avatar: { text: r.avatarText || r.avatartext || 'RX', url: r.avatarUrl || r.avatarurl || null } });
+          const t = String(r.text || '');
+          if (t.startsWith('__BANNER__:') || t.startsWith('__POLL__:') || t.startsWith('__POLL_VOTE__:') || t.startsWith('__SCHED__:') || t.startsWith('__SCHED_CLEAR__:') || t.startsWith('__AVATAR__:')) {
+            processControlRow(r);
+          }
+        });
+
+        const normalRows = rows.filter(r => {
+          const t = String(r.text || '');
+          return !t.startsWith('__') && r.id != null;
+        });
+
+        const sig = normalRows.map(r => `${r.id}:${r.text}`).join('|');
+        if (pageChatList.dataset.sig === sig) return;
+        pageChatList.dataset.sig = sig;
+
+        pageChatList.innerHTML = '';
+        normalRows.forEach(r => {
+          renderChatMsg({
+            who: r.who,
+            text: r.text,
+            avatar: { text: r.avatarText || r.avatartext || 'RX', url: r.avatarUrl || r.avatarurl || null }
+          });
         });
         syncGlobalBrandLogo();
-      } catch (e) { console.warn('Chat sync:', e.message); }
+      } catch (e) {
+        setAdminStatus('Error leyendo chat Supabase: ' + e.message, true);
+      }
     }
 
     async function sendPageChat() {
@@ -956,7 +980,12 @@
       inp.value = '';
       renderChatMsg({ who: currentUser, text: txt, avatar: currentAvatar });
       channel?.postMessage({ who: currentUser, text: txt, avatar: currentAvatar });
-      try { await supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: txt } }); } catch {}
+      try {
+        await supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: txt } });
+        loadCloudChat();
+      } catch (e) {
+        setAdminStatus('Error enviando chat: ' + e.message, true);
+      }
     }
 
     // --- Perfil & Auth ---
@@ -970,8 +999,9 @@
       if (currentEmail) saveGlobalAvatar(currentEmail, currentAvatar);
       if (persist) {
         savePrefs(isUrl ? { avatarUrl: textOrUrl, avatarPreset: null } : { avatarPreset: textOrUrl, avatarUrl: null });
-        adminChannel?.postMessage({ type: 'avatar_sync', email: currentEmail, avatar: currentAvatar });
-        supabaseFetch('chat', { method: 'POST', body: { who: `🖼️ ${currentUser}`, text: `__AVATAR__:${JSON.stringify({ email: currentEmail, avatar: currentAvatar })}` } }).catch(() => {});
+        const compactAv = compactAvatarForBus(currentAvatar);
+        adminChannel?.postMessage({ type: 'avatar_sync', email: currentEmail, avatar: compactAv });
+        supabaseFetch('chat', { method: 'POST', body: { who: `🖼️ ${currentUser}`, text: `__AVATAR__:${JSON.stringify({ email: currentEmail, avatar: compactAv })}` } }).catch(() => {});
       }
       renderPollBanner(); renderScheduledBanner();
     }
@@ -1071,12 +1101,10 @@
       if (normEmail(t.email) === currentEmail) { balance += amt; document.getElementById('balanceVal').textContent = balance; }
       setAdminStatus(`Listo: ${t.username} +💷 ${amt}`);
     }
-    function adminClearChat() { pageChatList.innerHTML = ''; seenChatIds.clear(); setAdminStatus('Chat limpiado.'); }
+    function adminClearChat() { pageChatList.innerHTML = ''; pageChatList.dataset.sig = ''; setAdminStatus('Chat limpiado localmente.'); }
 
     // --- Juegos & Studio ---
-    function loadGames() {
-      try { return JSON.parse(localStorage.getItem(KEYS.games) || '[]'); } catch { return []; }
-    }
+    function loadGames() { try { return JSON.parse(localStorage.getItem(KEYS.games) || '[]'); } catch { return []; } }
     function saveGames(list) {
       try { localStorage.setItem(KEYS.games, JSON.stringify(list)); } catch {}
       try { localStorage.setItem(KEYS.gamesBackup, JSON.stringify(list.map(g => ({ ...g, image: null })))); } catch {}
@@ -1158,7 +1186,7 @@
       tick();
     }
     function closePlayModal() { cancelAnimationFrame(playLoop); document.getElementById('playModal').classList.remove('open'); renderSaveSummary(); }
-    function renderSaveSummary() { const p = loadPrefs(); document.getElementById('saveSummary').innerHTML = `<div class="save-line">Cuenta: ${esc(currentUser)} · Saldo: 💷 ${balance}</div>`; }
+    function renderSaveSummary() { document.getElementById('saveSummary').innerHTML = `<div class="save-line">Cuenta: ${esc(currentUser)} · Saldo: 💷 ${balance}</div>`; }
 
     // --- Navegación & Loops ---
     document.querySelectorAll('.p-btn[data-dir]').forEach(b => {
