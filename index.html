@@ -37,6 +37,16 @@
       position: absolute; right: 8px; background: none; border: none; cursor: pointer;
       font-size: 16px; padding: 4px 6px; color: var(--muted);
     }
+    .key-hint-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a; font-size: 12px; font-weight: 700;
+    }
+    .key-hint-bar.show { display: flex; }
+    .key-use-btn {
+      padding: 5px 10px; border-radius: 8px; border: none; background: #1d4ed8;
+      color: #fff; font-weight: 800; font-size: 11.5px; cursor: pointer; white-space: nowrap;
+    }
     .auth-error { color: #dc2626; font-size: 12px; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
     .auth-submit {
       width: 100%; padding: 12px; border-radius: 11px; border: none;
@@ -69,6 +79,13 @@
     .global-banner.show {
       transform: translateX(-50%) translateY(0);
       opacity: 1; pointer-events: auto;
+    }
+    .global-banner-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .global-banner-av {
+      width: 42px; height: 42px; border-radius: 50%; background: #111827; color: #fff;
+      border: 2px solid #ffffff; display: grid; place-items: center;
+      font-weight: 900; font-size: 16px; overflow: hidden;
+      background-size: cover; background-position: center; flex: 0 0 auto;
     }
     .global-banner-tag {
       font-size: 11px; font-weight: 900; letter-spacing: 0.7px; text-transform: uppercase;
@@ -344,7 +361,7 @@
       <div class="logo-row" style="margin-bottom:4px;">
         <span class="brand-title">rox.shit</span>
       </div>
-      <div class="auth-sub">Iniciar sesión</div>
+      <div class="auth-sub">Iniciar sesión (siempre reinicia al salir)</div>
 
       <div class="field">
         <label for="loginUsername">Usuario *</label>
@@ -364,6 +381,11 @@
         </div>
       </div>
 
+      <div class="key-hint-bar" id="keyHintBar">
+        <span id="keyHintText">Llave guardada disponible</span>
+        <button type="button" class="key-use-btn" id="applySavedKeyBtn">🔑 Poner llave</button>
+      </div>
+
       <div class="auth-error" id="authError"></div>
       <button class="auth-submit" type="submit">Iniciar sesión</button>
     </form>
@@ -371,9 +393,12 @@
 
   <div class="app-shell" id="appShell">
     <div class="global-banner" id="globalBanner">
-      <div>
-        <span class="global-banner-tag" id="globalBannerTag">Owner · Jugador</span>
-        <div class="global-banner-txt" id="globalBannerText"></div>
+      <div class="global-banner-left">
+        <div class="global-banner-av" id="globalBannerAv">U</div>
+        <div>
+          <span class="global-banner-tag" id="globalBannerTag">Owner · Jugador</span>
+          <div class="global-banner-txt" id="globalBannerText"></div>
+        </div>
       </div>
       <button class="mini-btn" type="button" onclick="hideGlobalBanner()">✕</button>
     </div>
@@ -398,7 +423,7 @@
           <div class="profile-pic" id="homePic">U</div>
           <div>
             <div class="home-user-name" id="homeUsername">Jugador</div>
-            <div class="home-user-sub" id="homeUserMeta">Sesión guardada · Fondo privado</div>
+            <div class="home-user-sub" id="homeUserMeta">Sin sesión automática · Fondo privado</div>
           </div>
         </div>
 
@@ -503,6 +528,21 @@
     </nav>
   </div>
 
+  <!-- Modal de llave "Guardar" al iniciar sesión -->
+  <div class="overlay-modal" id="keySaveModal">
+    <div class="publish-card">
+      <div style="font-weight:900;font-size:16px;margin-bottom:6px;">🔑 Guardar llave de acceso</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+        Al salir se reiniciará la sesión. Si aprietas <strong>Guardar</strong>, se guardará tu usuario, correo y contraseña para ponerlos con la llave cuando escribas tu contraseña.
+      </div>
+      <div class="save-history-item" id="keyModalPreview" style="margin-bottom:14px;"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="auth-submit" type="button" id="confirmSaveKeyBtn">🔑 Guardar</button>
+        <button class="mini-btn" style="padding:12px 16px;font-size:13px;" type="button" id="skipSaveKeyBtn">No guardar</button>
+      </div>
+    </div>
+  </div>
+
   <div class="overlay-modal admin-floating" id="adminModal">
     <div class="admin-card" id="adminCard">
       <div class="admin-drag-hdr" id="adminDragHeader">
@@ -514,7 +554,7 @@
       </div>
 
       <div class="admin-sec" id="adminGlobalSecBox">
-        <div class="admin-sec-title">📢 Owner (con sonido tuut)</div>
+        <div class="admin-sec-title">📢 Owner (con sonido tuut + tu nombre y logo)</div>
         <div class="row">
           <input type="text" id="adminGlobalMsg" placeholder="Escribe un anuncio para todos..." />
           <input type="number" id="adminGlobalSec" min="2" max="60" value="8" style="max-width:74px;" title="Segundos" />
@@ -723,7 +763,6 @@
   </div>
 
   <script>
-    // Conexión a Supabase REST API
     const SUPABASE_URL = 'https://fdgrbylgfzthxvvxirtb.supabase.co/rest/v1';
     const SUPABASE_ANON_KEY = 'sb_publishable_y539ih7K0p5sGDS0sJkJWA_Q0lTnCVX';
 
@@ -747,6 +786,7 @@
     const ALL_GAMES_KEY = 'rox_shit_published_games_v11';
     const ALL_GAMES_BACKUP_KEY = 'rox_shit_published_games_backup_v1';
     const SAVED_SESSION_KEY = 'rox_shit_saved_session_v1';
+    const KEY_VAULT_KEY = 'rox_shit_keyvault_v1';
     const REAL_USERS_KEY = 'rox_shit_real_users_v1';
     const GLOBAL_ANNOUNCEMENT_KEY = 'rox_shit_global_announcement_v1';
     const DELEGATED_ADMINS_KEY = 'rox_shit_delegated_admins_v1';
@@ -759,6 +799,7 @@
     let pubImageData = null;
     let activeGameSession = null;
     let pendingBuyGame = null;
+    let pendingKeyPayload = null;
     let bannerTimer = null;
 
     const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('rox_shit_chat_only') : null;
@@ -768,6 +809,113 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const normEmail = e => String(e || '').trim().toLowerCase();
     const isOwnerAdmin = () => normEmail(currentEmail) === ADMIN_EMAIL;
+
+    // Siempre reiniciar sesión al salir/recargar
+    try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
+
+    // --- Bóveda de llave ("Guardar" + poner llave al escribir contraseña) ---
+    function encodeSecret(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i] ^ 0x5A);
+      return btoa(bin);
+    }
+    function decodeSecret(token) {
+      const bin = atob(String(token || ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) ^ 0x5A;
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+    function loadKeyVault() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY_VAULT_KEY) || '{}');
+        return raw && typeof raw === 'object' ? raw : {};
+      } catch { return {}; }
+    }
+    function saveKeyToVault(payload) {
+      const vault = loadKeyVault();
+      const email = normEmail(payload.email);
+      if (!email) return;
+      vault[email] = {
+        token: encodeSecret({
+          username: payload.username,
+          email,
+          password: payload.password,
+          savedAt: Date.now()
+        })
+      };
+      try { localStorage.setItem(KEY_VAULT_KEY, JSON.stringify(vault)); } catch {}
+    }
+    function findMatchingKeyEntry(emailInput, passwordInput) {
+      const vault = loadKeyVault();
+      const e = normEmail(emailInput);
+      const p = String(passwordInput || '');
+      const entries = Object.values(vault).map(v => {
+        try { return decodeSecret(v.token); } catch { return null; }
+      }).filter(Boolean);
+
+      if (e) {
+        const byEmail = entries.find(x => normEmail(x.email) === e);
+        if (byEmail) return byEmail;
+      }
+      if (p.length >= 1) {
+        const byPass = entries.find(x => x.password === p);
+        if (byPass) return byPass;
+      }
+      return entries[entries.length - 1] || null;
+    }
+
+    function refreshKeyHintBar() {
+      const emailVal = document.getElementById('loginEmail').value;
+      const passVal = document.getElementById('loginPassword').value;
+      const bar = document.getElementById('keyHintBar');
+      const txt = document.getElementById('keyHintText');
+      if (!passVal) {
+        bar.classList.remove('show');
+        return;
+      }
+      const match = findMatchingKeyEntry(emailVal, passVal);
+      if (match) {
+        txt.textContent = `Llave guardada: ${match.username}`;
+        bar.classList.add('show');
+      } else {
+        bar.classList.remove('show');
+      }
+    }
+
+    document.getElementById('loginEmail').addEventListener('input', refreshKeyHintBar);
+    document.getElementById('loginPassword').addEventListener('input', refreshKeyHintBar);
+    document.getElementById('applySavedKeyBtn').addEventListener('click', () => {
+      const match = findMatchingKeyEntry(
+        document.getElementById('loginEmail').value,
+        document.getElementById('loginPassword').value
+      );
+      if (!match) return;
+      document.getElementById('loginUsername').value = match.username || '';
+      document.getElementById('loginEmail').value = match.email || '';
+      document.getElementById('loginPassword').value = match.password || '';
+      document.getElementById('authError').textContent = 'Llave aplicada.';
+    });
+
+    function promptSaveKeyModal(payload) {
+      pendingKeyPayload = payload;
+      document.getElementById('keyModalPreview').innerHTML =
+        `<strong>Usuario:</strong> ${esc(payload.username)}<br><strong>Correo:</strong> ${esc(payload.email)}<br><strong>Contraseña:</strong> ${'•'.repeat(Math.max(4, payload.password.length))}`;
+      document.getElementById('keySaveModal').classList.add('open');
+    }
+    document.getElementById('confirmSaveKeyBtn').addEventListener('click', () => {
+      if (pendingKeyPayload) {
+        saveKeyToVault(pendingKeyPayload);
+        saveAccountPrefs({ keySaved: true });
+      }
+      pendingKeyPayload = null;
+      document.getElementById('keySaveModal').classList.remove('open');
+    });
+    document.getElementById('skipSaveKeyBtn').addEventListener('click', () => {
+      pendingKeyPayload = null;
+      document.getElementById('keySaveModal').classList.remove('open');
+    });
 
     function getDelegatedAdmins() {
       try {
@@ -933,7 +1081,6 @@ game.addLava(250, 145, 110, 20)`;
       }
     }
 
-    // Sincronización de juegos desde Supabase
     async function syncGamesFromCloud() {
       try {
         const rows = await supabaseFetch('juegos', { query: '?select=*&order=id.desc' });
@@ -946,12 +1093,6 @@ game.addLava(250, 145, 110, 20)`;
       }
     }
 
-    function getSavedSession() {
-      try { return JSON.parse(localStorage.getItem(SAVED_SESSION_KEY) || 'null'); } catch { return null; }
-    }
-    function saveSession(username, email, password) {
-      try { localStorage.setItem(SAVED_SESSION_KEY, JSON.stringify({ username, email, password })); } catch {}
-    }
     function logoutSession() {
       saveAccountPrefs({
         username: currentUser,
@@ -962,6 +1103,8 @@ game.addLava(250, 145, 110, 20)`;
       try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
       document.getElementById('appShell').classList.remove('active');
       document.getElementById('authScreen').classList.remove('hidden');
+      document.getElementById('loginPassword').value = '';
+      refreshKeyHintBar();
       syncAdminButton();
     }
 
@@ -1007,12 +1150,25 @@ game.addLava(250, 145, 110, 20)`;
       }
     }
 
-    function showGlobalBanner(text, seconds = 8, withSound = true, ownerName = 'Owner') {
+    function applyBannerAvatar(el, avatarText, avatarUrl, fallbackName) {
+      if (!el) return;
+      if (avatarUrl) {
+        el.textContent = '';
+        el.style.backgroundImage = `url("${avatarUrl}")`;
+      } else {
+        el.style.backgroundImage = 'none';
+        el.textContent = avatarText || (fallbackName || 'U').charAt(0).toUpperCase() || 'U';
+      }
+    }
+
+    function showGlobalBanner(text, seconds = 8, withSound = true, ownerName = 'Owner', avatarText = 'U', avatarUrl = null) {
       if (!text) return;
       const banner = document.getElementById('globalBanner');
       const tagEl = document.getElementById('globalBannerTag');
       const txtEl = document.getElementById('globalBannerText');
+      const avEl = document.getElementById('globalBannerAv');
       if (tagEl) tagEl.textContent = `Owner · ${ownerName || currentUser}`;
+      applyBannerAvatar(avEl, avatarText, avatarUrl, ownerName);
       txtEl.textContent = String(text);
       banner.classList.add('show');
       if (withSound) playGlobalSound();
@@ -1027,7 +1183,7 @@ game.addLava(250, 145, 110, 20)`;
         const ann = JSON.parse(localStorage.getItem(GLOBAL_ANNOUNCEMENT_KEY) || 'null');
         if (ann && ann.expiresAt > Date.now() && ann.text) {
           const left = Math.max(2, Math.ceil((ann.expiresAt - Date.now()) / 1000));
-          showGlobalBanner(ann.text, left, false, ann.ownerName || 'Owner');
+          showGlobalBanner(ann.text, left, false, ann.ownerName || 'Owner', ann.avatarText, ann.avatarUrl);
         }
       } catch {}
     }
@@ -1047,7 +1203,7 @@ game.addLava(250, 145, 110, 20)`;
       adminChannel.onmessage = ev => {
         const data = ev.data || {};
         if (data.type === 'announcement' && data.text) {
-          showGlobalBanner(data.text, data.seconds || 8, true, data.ownerName || 'Owner');
+          showGlobalBanner(data.text, data.seconds || 8, true, data.ownerName || 'Owner', data.avatarText, data.avatarUrl);
         } else if (data.type === 'balance_sync') {
           if (!data.targetEmail || normEmail(data.targetEmail) === normEmail(currentEmail)) {
             refreshBalanceFromStorage();
@@ -1191,11 +1347,13 @@ game.addLava(250, 145, 110, 20)`;
       const seconds = Math.max(2, Math.min(60, Number(document.getElementById('adminGlobalSec').value) || 8));
       if (!text) { setAdminStatus('Escribe un mensaje.', true); return; }
       const ownerName = currentUser || 'Owner';
-      const payload = { text, ownerName, expiresAt: Date.now() + seconds * 1000 };
+      const avatarText = currentAvatar.text || ownerName.charAt(0).toUpperCase() || 'U';
+      const avatarUrl = currentAvatar.url || null;
+      const payload = { text, ownerName, avatarText, avatarUrl, expiresAt: Date.now() + seconds * 1000 };
       try { localStorage.setItem(GLOBAL_ANNOUNCEMENT_KEY, JSON.stringify(payload)); } catch {}
-      showGlobalBanner(text, seconds, true, ownerName);
-      adminChannel?.postMessage({ type: 'announcement', text, seconds, ownerName });
-      setAdminStatus(`Owner · ${ownerName} enviado (${seconds}s) con tuut.`);
+      showGlobalBanner(text, seconds, true, ownerName, avatarText, avatarUrl);
+      adminChannel?.postMessage({ type: 'announcement', text, seconds, ownerName, avatarText, avatarUrl });
+      setAdminStatus(`Owner · ${ownerName} enviado (${seconds}s) con tu logo y tuut.`);
     }
 
     function adminGiveSelfCoins() {
@@ -1523,7 +1681,7 @@ game.addLava(250, 145, 110, 20)`;
       }
     }
 
-    function enterAppWithSession(username, email, password) {
+    function enterAppWithSession(username, email, password, askSaveKey = false) {
       currentEmail = normEmail(email);
       accountKey = accountKeyForEmail(currentEmail);
       const prefs = loadAccountPrefs(accountKey);
@@ -1532,7 +1690,8 @@ game.addLava(250, 145, 110, 20)`;
       balance = Number.isFinite(savedBal) ? savedBal : MIN_BALANCE;
       document.getElementById('balanceVal').textContent = balance;
 
-      saveSession(currentUser, currentEmail, password);
+      // NO guardamos sesión automática al salir
+      try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
       registerRealUser(currentUser, currentEmail);
       syncAdminButton();
       refreshUserLabels();
@@ -1550,6 +1709,10 @@ game.addLava(250, 145, 110, 20)`;
       checkStoredAnnouncement();
       renderGames();
       loadCloudChat();
+
+      if (askSaveKey) {
+        promptSaveKeyModal({ username: currentUser, email: currentEmail, password });
+      }
     }
 
     function getFriends() {
@@ -1675,7 +1838,7 @@ game.addLava(250, 145, 110, 20)`;
       if (!box) return;
 
       let html = `
-        <div class="save-line"><strong>Cuenta:</strong> ${esc(currentUser)} (${esc(currentEmail)})</div>
+        <div class="save-line"><strong>Cuenta:</strong> ${esc(currentUser)} (${esc(currentEmail)}) · <strong>Llave:</strong> ${prefs.keySaved ? '🔑 Guardada' : 'No guardada'}</div>
         <div class="save-line"><strong>Saldo:</strong> 💷 ${balance} · <strong>Amigos:</strong> ${friends.length} · <strong>Comprados:</strong> ${bought.length}</div>
         <div class="save-line"><strong>Partidas guardadas:</strong> ${history.length}</div>
       `;
@@ -1998,22 +2161,12 @@ game.addLava(250, 145, 110, 20)`;
       if (!pass) { err.textContent = 'La contraseña es obligatoria.'; return; }
 
       err.textContent = '';
-      enterAppWithSession(username, email, pass);
+      enterAppWithSession(username, email, pass, true);
     });
-
-    const saved = getSavedSession();
-    if (saved && saved.email && saved.password) {
-      document.getElementById('loginUsername').value = saved.username || '';
-      document.getElementById('loginEmail').value = saved.email;
-      document.getElementById('loginPassword').value = saved.password;
-      enterAppWithSession(saved.username || 'Jugador', saved.email, saved.password);
-    }
 
     function saveUsername() {
       const val = document.getElementById('editUsername').value.trim(); if (!val) return;
       currentUser = val;
-      const s = getSavedSession();
-      saveSession(currentUser, currentEmail, s?.password || '');
       registerRealUser(currentUser, currentEmail);
       refreshUserLabels();
       saveAccountPrefs({ username: currentUser });
