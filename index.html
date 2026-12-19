@@ -533,7 +533,7 @@
     <div class="publish-card">
       <div style="font-weight:900;font-size:16px;margin-bottom:6px;">🔑 Guardar llave de acceso</div>
       <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">
-        Al salir se reiniciará la sesión. Si aprietas <strong>Guardar</strong>, se guardará tu usuario, correo y contraseña para ponerlos con la llave cuando escribas tu contraseña.
+        Al salir se reiniciará la sesión. Si aprietas <strong>Guardar</strong>, la llave guardará tu nombre, correo y contraseña para ponerlos todos de golpe.
       </div>
       <div class="save-history-item" id="keyModalPreview" style="margin-bottom:14px;"></div>
       <div style="display:flex;gap:8px;">
@@ -813,7 +813,7 @@
     // Siempre reiniciar sesión al salir/recargar
     try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
 
-    // --- Bóveda de llave ("Guardar" + poner llave al escribir contraseña) ---
+    // --- Bóveda de llave: guarda y rellena nombre, correo y contraseña juntos ---
     function encodeSecret(obj) {
       const json = JSON.stringify(obj);
       const bytes = new TextEncoder().encode(json);
@@ -847,37 +847,30 @@
       };
       try { localStorage.setItem(KEY_VAULT_KEY, JSON.stringify(vault)); } catch {}
     }
-    function findMatchingKeyEntry(emailInput, passwordInput) {
+    function getAllVaultEntries() {
       const vault = loadKeyVault();
-      const e = normEmail(emailInput);
-      const p = String(passwordInput || '');
-      const entries = Object.values(vault).map(v => {
+      return Object.values(vault).map(v => {
         try { return decodeSecret(v.token); } catch { return null; }
-      }).filter(Boolean);
-
+      }).filter(Boolean).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+    }
+    function findMatchingKeyEntry(emailInput) {
+      const entries = getAllVaultEntries();
+      if (!entries.length) return null;
+      const e = normEmail(emailInput);
       if (e) {
         const byEmail = entries.find(x => normEmail(x.email) === e);
         if (byEmail) return byEmail;
       }
-      if (p.length >= 1) {
-        const byPass = entries.find(x => x.password === p);
-        if (byPass) return byPass;
-      }
-      return entries[entries.length - 1] || null;
+      return entries[0];
     }
 
     function refreshKeyHintBar() {
       const emailVal = document.getElementById('loginEmail').value;
-      const passVal = document.getElementById('loginPassword').value;
       const bar = document.getElementById('keyHintBar');
       const txt = document.getElementById('keyHintText');
-      if (!passVal) {
-        bar.classList.remove('show');
-        return;
-      }
-      const match = findMatchingKeyEntry(emailVal, passVal);
+      const match = findMatchingKeyEntry(emailVal);
       if (match) {
-        txt.textContent = `Llave guardada: ${match.username}`;
+        txt.textContent = `Llave: ${match.username} · ${match.email}`;
         bar.classList.add('show');
       } else {
         bar.classList.remove('show');
@@ -887,27 +880,26 @@
     document.getElementById('loginEmail').addEventListener('input', refreshKeyHintBar);
     document.getElementById('loginPassword').addEventListener('input', refreshKeyHintBar);
     document.getElementById('applySavedKeyBtn').addEventListener('click', () => {
-      const match = findMatchingKeyEntry(
-        document.getElementById('loginEmail').value,
-        document.getElementById('loginPassword').value
-      );
+      const match = findMatchingKeyEntry(document.getElementById('loginEmail').value);
       if (!match) return;
       document.getElementById('loginUsername').value = match.username || '';
       document.getElementById('loginEmail').value = match.email || '';
       document.getElementById('loginPassword').value = match.password || '';
-      document.getElementById('authError').textContent = 'Llave aplicada.';
+      document.getElementById('authError').textContent = 'Nombre, correo y contraseña cargados desde la llave.';
     });
+    refreshKeyHintBar();
 
     function promptSaveKeyModal(payload) {
       pendingKeyPayload = payload;
       document.getElementById('keyModalPreview').innerHTML =
-        `<strong>Usuario:</strong> ${esc(payload.username)}<br><strong>Correo:</strong> ${esc(payload.email)}<br><strong>Contraseña:</strong> ${'•'.repeat(Math.max(4, payload.password.length))}`;
+        `<strong>Nombre:</strong> ${esc(payload.username)}<br><strong>Correo:</strong> ${esc(payload.email)}<br><strong>Contraseña:</strong> ${'•'.repeat(Math.max(4, payload.password.length))}`;
       document.getElementById('keySaveModal').classList.add('open');
     }
     document.getElementById('confirmSaveKeyBtn').addEventListener('click', () => {
       if (pendingKeyPayload) {
         saveKeyToVault(pendingKeyPayload);
         saveAccountPrefs({ keySaved: true });
+        refreshKeyHintBar();
       }
       pendingKeyPayload = null;
       document.getElementById('keySaveModal').classList.remove('open');
@@ -1222,6 +1214,7 @@ game.addLava(250, 145, 110, 20)`;
       if (e.key === accountKey) refreshBalanceFromStorage();
       if (e.key === DELEGATED_ADMINS_KEY) syncAdminButton();
       if (e.key === ALL_GAMES_KEY || e.key === ALL_GAMES_BACKUP_KEY) renderGames();
+      if (e.key === KEY_VAULT_KEY) refreshKeyHintBar();
     });
 
     function setAdminStatus(msg, isErr = false) {
@@ -1690,7 +1683,6 @@ game.addLava(250, 145, 110, 20)`;
       balance = Number.isFinite(savedBal) ? savedBal : MIN_BALANCE;
       document.getElementById('balanceVal').textContent = balance;
 
-      // NO guardamos sesión automática al salir
       try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
       registerRealUser(currentUser, currentEmail);
       syncAdminButton();
