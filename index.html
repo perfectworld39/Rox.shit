@@ -14,6 +14,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     html, body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
+    /* Auth */
     .auth-screen {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
       padding: 20px; background: #f3f4f6;
@@ -25,11 +26,11 @@
     }
     .brand-logo-wrap { display: inline-flex; align-items: center; gap: 9px; }
     .brand-badge {
-      width: 32px; height: 32px; border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 10px;
       background: linear-gradient(135deg, #111827, #2563eb);
       color: #fff; display: grid; place-items: center;
       font-weight: 900; font-size: 13px; letter-spacing: -0.5px;
-      border: 1.5px solid rgba(255,255,255,0.4);
+      border: 1.5px solid rgba(255,255,255,0.45);
       box-shadow: 0 4px 12px rgba(17,24,39,0.2);
       flex: 0 0 auto; overflow: hidden;
       background-size: cover; background-position: center; background-repeat: no-repeat;
@@ -54,6 +55,7 @@
       background: #111827; color: #fff; font-weight: 800; font-size: 14px; cursor: pointer;
     }
 
+    /* Shell & Rainbow Banners */
     .app-shell {
       display: none; min-height: 100vh;
       background-color: #ffffff;
@@ -76,56 +78,47 @@
     .global-banner {
       position: fixed; top: 58px; left: 50%; transform: translateX(-50%) translateY(-140%);
       z-index: 95; width: min(94vw, 720px);
-      color: #090d16; border-radius: 14px;
-      padding: 13px 16px;
+      color: #090d16; border-radius: 14px; padding: 13px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       opacity: 0; pointer-events: none; transition: transform 0.28s ease, opacity 0.28s ease;
     }
-    .global-banner.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1; pointer-events: auto;
-    }
+    .global-banner.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
     .global-banner-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
     .global-banner-av {
       width: 54px; height: 54px; border-radius: 50%; background: #111827; color: #fff;
       border: 2.5px solid #ffffff; display: grid; place-items: center;
       font-weight: 900; font-size: 20px; overflow: hidden;
       background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto;
-      box-shadow: 0 6px 14px rgba(2, 6, 23, 0.28);
     }
     .global-banner-tag {
       font-size: 11px; font-weight: 900; letter-spacing: 0.7px; text-transform: uppercase;
-      background: rgba(9, 13, 22, 0.85); color: #fff; padding: 2px 8px; border-radius: 999px; display: inline-block; margin-bottom: 4px;
+      background: rgba(9, 13, 22, 0.85); color: #fff; padding: 2px 8px; border-radius: 999px;
+      display: inline-block; margin-bottom: 4px;
     }
-    .global-banner-txt { font-size: 18px; font-weight: 900; line-height: 1.25; word-break: break-word; text-shadow: 0 1px 0 rgba(255,255,255,0.65); }
+    .global-banner-txt { font-size: 18px; font-weight: 900; line-height: 1.25; word-break: break-word; }
 
-    .poll-banner {
+    .poll-banner, .sched-banner {
       display: none; margin: 12px auto 0; width: min(94vw, 760px);
       border-radius: 16px; padding: 14px 16px; color: #090d16;
     }
     .poll-banner.show { display: block; }
-    .poll-creator-hdr {
-      display: flex; align-items: center; gap: 11px; margin-bottom: 8px; flex-wrap: wrap;
-    }
-    .poll-av {
+    .sched-banner.show { display: flex; align-items: center; gap: 13px; }
+    .poll-creator-hdr, .sched-creator-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .poll-av, .sched-av {
       width: 46px; height: 46px; border-radius: 50%; background: #111827; color: #fff;
       border: 2px solid #ffffff; display: grid; place-items: center;
       font-weight: 900; font-size: 18px; overflow: hidden;
       background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto;
-      box-shadow: 0 5px 12px rgba(2, 6, 23, 0.25);
     }
-    .poll-owner-name {
+    .poll-owner-name, .sched-name {
       font-size: 13px; font-weight: 900; color: #fff;
       background: rgba(9, 13, 22, 0.88); padding: 2px 9px; border-radius: 999px;
     }
-    .poll-owner-sub {
-      font-size: 11px; font-weight: 700; color: #090d16; opacity: 0.92;
-    }
-    .poll-q { font-size: 17px; font-weight: 900; margin-bottom: 4px; text-shadow: 0 1px 0 rgba(255,255,255,0.65); }
-    .poll-meta {
+    .poll-q, .sched-title { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
+    .poll-meta, .sched-timer {
       font-size: 11.5px; font-weight: 800; color: #fff;
-      background: rgba(9, 13, 22, 0.82); display: inline-block;
-      padding: 2px 8px; border-radius: 999px; margin-bottom: 10px;
+      background: rgba(9, 13, 22, 0.85); display: inline-block;
+      padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-variant-numeric: tabular-nums;
     }
     .poll-opts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .poll-vote-btn {
@@ -135,57 +128,23 @@
     .poll-vote-btn.voted { background: #15803d; }
     .poll-rank { display: flex; flex-direction: column; gap: 6px; }
     .poll-rank-row {
-      position: relative; overflow: hidden;
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12.5px; font-weight: 900; padding: 8px 11px;
-      border-radius: 10px; background: rgba(255, 255, 255, 0.92); border: 1.5px solid #ffffff;
-      color: #090d16;
+      position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; font-weight: 900; padding: 8px 11px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.92); border: 1.5px solid #ffffff; color: #090d16;
     }
-    .poll-rank-fill {
-      position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
-      transition: width 0.25s ease; z-index: 0;
-    }
-    .poll-rank-row.leader .poll-rank-fill {
-      background: linear-gradient(90deg, #16a34a, #22c55e);
-    }
-    .poll-rank-row.loser .poll-rank-fill {
-      background: linear-gradient(90deg, #dc2626, #f87171);
-    }
-    .poll-rank-content {
-      position: relative; z-index: 1; width: 100%;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
+    .poll-rank-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; transition: width 0.25s ease; z-index: 0; }
+    .poll-rank-row.leader .poll-rank-fill { background: linear-gradient(90deg, #16a34a, #22c55e); }
+    .poll-rank-row.loser .poll-rank-fill { background: linear-gradient(90deg, #dc2626, #f87171); }
+    .poll-rank-content { position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; gap: 8px; }
 
-    .sched-banner {
-      display: none; margin: 10px auto 0; width: min(94vw, 760px);
-      border-radius: 16px; padding: 13px 16px; color: #090d16;
-    }
-    .sched-banner.show { display: flex; align-items: center; gap: 13px; }
-    .sched-av {
-      width: 48px; height: 48px; border-radius: 50%; background: #111827; color: #fff;
-      border: 2px solid #ffffff; display: grid; place-items: center;
-      font-weight: 900; font-size: 18px; overflow: hidden;
-      background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto;
-    }
-    .sched-creator-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 3px; }
-    .sched-name { font-size: 13px; font-weight: 900; color: #fff; background: rgba(9, 13, 22, 0.88); padding: 2px 8px; border-radius: 999px; }
-    .sched-sub { font-size: 11px; font-weight: 700; color: #090d16; opacity: 0.9; }
-    .sched-title { font-size: 16px; font-weight: 900; text-shadow: 0 1px 0 rgba(255,255,255,0.65); }
-    .sched-timer {
-      font-size: 12.5px; font-weight: 900; color: #fff;
-      background: rgba(9, 13, 22, 0.88); padding: 3px 10px; border-radius: 999px;
-      margin-top: 5px; display: inline-block; font-variant-numeric: tabular-nums;
-    }
-
+    /* Topbar & Layout */
     .topbar {
       position: sticky; top: 0; z-index: 30;
       background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;
     }
-    .logo-row { display: flex; align-items: center; gap: 8px; }
-    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .logo-row, .top-actions { display: flex; align-items: center; gap: 10px; }
     .icon-btn { background: none; border: none; cursor: pointer; position: relative; font-size: 19px; color: var(--text); }
     .admin-pill-btn {
       display: none; padding: 6px 10px; border-radius: 999px; border: 1px solid #111827;
@@ -200,250 +159,98 @@
 
     .home-wrap { max-width: 780px; margin: 0 auto; padding: 18px 14px 92px; }
     .section-hdr { font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+    .view-card { display: none; margin-top: 14px; padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: rgba(255, 255, 255, 0.96); }
+    .view-card.active { display: block; }
 
-    .home-user-card {
-      display: flex; align-items: center; gap: 12px;
-      padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px;
-      background: rgba(255, 255, 255, 0.95); margin-bottom: 12px;
+    .home-user-card, .add-friend-box, .profile-trigger {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+      border: 1px solid var(--border); border-radius: 14px; background: rgba(255, 255, 255, 0.95); margin-bottom: 12px;
     }
-    .home-user-name { font-size: 15px; font-weight: 900; }
-    .home-user-sub { font-size: 12px; color: var(--muted); }
-
-    .add-friend-box {
-      display: flex; align-items: center; gap: 12px;
-      padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px;
-      background: rgba(249, 250, 251, 0.95); cursor: pointer; margin-bottom: 14px;
+    .add-friend-box, .profile-trigger { cursor: pointer; justify-content: space-between; }
+    .profile-left { display: flex; align-items: center; gap: 12px; }
+    .profile-pic {
+      width: 54px; height: 54px; border-radius: 50%; background: #111827; color: #fff;
+      display: grid; place-items: center; font-weight: 900; font-size: 20px; overflow: hidden;
+      background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto;
     }
-    .avatar-ring {
-      width: 56px; height: 56px; border-radius: 50%; background: #e5e7eb;
-      display: grid; place-items: center; font-size: 24px; border: 2px solid #d1d5db; flex: 0 0 auto;
-    }
-    .add-title { font-size: 14px; font-weight: 800; }
-    .add-sub { font-size: 12px; color: var(--muted); }
+    .avatar-ring { width: 52px; height: 52px; border-radius: 50%; background: #e5e7eb; display: grid; place-items: center; font-size: 22px; flex: 0 0 auto; }
 
     .games-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .game-card {
-      border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-      background: rgba(255, 255, 255, 0.97); cursor: pointer;
-      box-shadow: 0 6px 16px rgba(17, 24, 39, 0.06);
-    }
-    .game-banner {
-      position: relative; height: 112px; display: flex; align-items: flex-end; justify-content: flex-start;
-      color: #fff; font-weight: 900; font-size: 11px; padding: 8px;
-      background-size: cover; background-position: center; background-repeat: no-repeat;
-    }
-    .game-banner::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(2,6,23,0.72), rgba(2,6,23,0.05));
-      pointer-events: none;
-    }
+    .game-card { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff; cursor: pointer; }
+    .game-banner { position: relative; height: 112px; display: flex; align-items: flex-end; color: #fff; font-weight: 900; font-size: 11px; padding: 8px; background-size: cover; background-position: center; }
+    .game-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(2,6,23,0.72), transparent); }
     .game-banner span { position: relative; z-index: 1; }
     .game-body { padding: 10px 12px; }
     .game-title { font-size: 14px; font-weight: 800; }
     .game-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .creator-link { text-decoration: underline; cursor: pointer; font-weight: 700; color: #1f2937; }
-    .game-desc { font-size: 11.5px; color: #374151; margin-top: 4px; }
 
-    .view-card {
-      display: none; margin-top: 14px; padding: 14px;
-      border: 1px solid var(--border); border-radius: 14px;
-      background: rgba(255, 255, 255, 0.96);
-    }
-    .view-card.active { display: block; }
-
-    .chat-item {
-      display: flex; align-items: center; gap: 10px;
-      padding: 8px 10px; border: 1px solid var(--border); border-radius: 12px; background: #f9fafb;
-    }
-    .chat-item.global-msg {
-      border-color: #f59e0b;
-      background: linear-gradient(90deg, rgba(255,238,0,0.18), rgba(0,176,255,0.14));
-    }
-    .chat-av {
-      width: 34px; height: 34px; border-radius: 50%; background: #111827; color: #fff;
-      display: grid; place-items: center; font-size: 13px; font-weight: 900;
-      overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto;
-    }
+    .chat-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 12px; background: #f9fafb; }
+    .chat-item.global-msg { border-color: #f59e0b; background: linear-gradient(90deg, rgba(255,238,0,0.18), rgba(0,176,255,0.14)); }
+    .chat-av { width: 34px; height: 34px; border-radius: 50%; background: #111827; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 900; overflow: hidden; background-size: cover; background-position: center; flex: 0 0 auto; }
     .chat-who { font-size: 12.5px; font-weight: 800; }
-    .chat-txt { font-size: 13px; color: var(--text); word-break: break-word; }
+    .chat-txt { font-size: 13px; word-break: break-word; }
 
-    .profile-trigger {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #f9fafb; cursor: pointer;
-    }
-    .profile-left { display: flex; align-items: center; gap: 12px; }
-    .profile-pic {
-      width: 54px; height: 54px; border-radius: 50%; background: #111827; color: #fff;
-      display: grid; place-items: center; font-weight: 900; font-size: 20px;
-      overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto;
-    }
-
-    .editor-box {
-      display: none; margin-top: 12px; padding: 12px;
-      border: 1px solid var(--border); border-radius: 12px; background: #f9fafb;
-    }
-    .editor-box.open { display: flex; flex-direction: column; gap: 12px; }
+    .editor-box { display: none; margin-top: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #f9fafb; flex-direction: column; gap: 12px; }
+    .editor-box.open { display: flex; }
     .preset-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .swatch { width: 34px; height: 34px; border-radius: 9px; border: 2px solid #d1d5db; cursor: pointer; }
-    .mini-btn {
-      padding: 7px 11px; border-radius: 9px; border: 1px solid #d1d5db;
-      background: #fff; color: #111827; font-weight: 700; font-size: 12px; cursor: pointer;
-    }
-    .logout-btn {
-      margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px;
-      border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c;
-      font-weight: 800; font-size: 13px; cursor: pointer;
-    }
-
-    .save-box {
-      margin-top: 14px; padding: 12px; border: 1px solid var(--border);
-      border-radius: 12px; background: #f9fafb;
-    }
+    .mini-btn { padding: 7px 11px; border-radius: 9px; border: 1px solid #d1d5db; background: #fff; color: #111827; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .logout-btn { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; font-weight: 800; cursor: pointer; }
+    .save-box { margin-top: 14px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #f9fafb; }
     .save-line { font-size: 12.5px; color: #374151; margin-top: 5px; }
-    .save-history-item {
-      padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px;
-      background: #fff; margin-top: 6px; font-size: 12px;
-    }
+    .save-history-item, .result-row, .my-game-row { padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: #fff; margin-top: 6px; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .create-btn { padding: 12px 18px; border-radius: 11px; border: none; background: #111827; color: #fff; font-weight: 900; cursor: pointer; }
 
-    .my-games-box { margin-top: 14px; }
-    .my-game-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px;
-      background: #f9fafb; margin-top: 8px; flex-wrap: wrap;
-    }
-
-    .create-btn {
-      padding: 12px 18px; border-radius: 11px; border: none;
-      background: #111827; color: #fff; font-weight: 900; font-size: 14px; cursor: pointer;
-    }
-
-    .studio-modal {
-      position: fixed; inset: 0; z-index: 65; background: #0b1120; color: #f8fafc;
-      display: none; flex-direction: column;
-    }
+    /* Modals & Studio */
+    .studio-modal { position: fixed; inset: 0; z-index: 65; background: #0b1120; color: #f8fafc; display: none; flex-direction: column; }
     .studio-modal.open { display: flex; }
-    .studio-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 12px; background: #1e293b; border-bottom: 1px solid rgba(255,255,255,0.12); flex-wrap: wrap;
-    }
-    .s-btn {
-      padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16);
-      background: #334155; color: #fff; font-weight: 800; font-size: 12px; cursor: pointer;
-    }
-    .s-btn.primary { background: #16a34a; border-color: #22c55e; }
-    .s-btn.blue { background: #2563eb; border-color: #60a5fa; }
-    .studio-split { flex: 1; display: flex; flex-direction: column; min-height: 0; }
-    .script-area {
-      flex: 1; width: 100%; min-height: 220px; background: #020617; color: #86efac;
-      border: none; padding: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px; outline: none; resize: none;
-    }
-    .studio-preview {
-      height: 220px; border-top: 1px solid rgba(255,255,255,0.12); background: #070b14;
-      display: flex; flex-direction: column; position: relative;
-    }
-    .studio-preview-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 12px; background: #0f172a; font-size: 12px; color: #93c5fd;
-    }
-    .preview-canvas, .preview-frame { flex: 1; width: 100%; height: 100%; border: none; display: block; }
+    .studio-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #1e293b; flex-wrap: wrap; }
+    .s-btn { padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: #334155; color: #fff; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .s-btn.primary { background: #16a34a; }
+    .s-btn.blue { background: #2563eb; }
+    .script-area { flex: 1; width: 100%; min-height: 200px; background: #020617; color: #86efac; border: none; padding: 14px; font-family: ui-monospace, monospace; font-size: 13px; outline: none; resize: none; }
+    .studio-preview { height: 210px; border-top: 1px solid rgba(255,255,255,0.12); background: #070b14; display: flex; flex-direction: column; }
+    .studio-preview-bar { display: flex; justify-content: space-between; padding: 6px 12px; background: #0f172a; font-size: 12px; color: #93c5fd; }
+    .preview-canvas, .preview-frame { flex: 1; width: 100%; height: 100%; border: none; }
 
-    .publish-modal, .overlay-modal {
-      position: fixed; inset: 0; z-index: 75; background: rgba(2,6,23,0.75);
-      display: none; align-items: center; justify-content: center; padding: 16px;
-    }
+    .publish-modal, .overlay-modal { position: fixed; inset: 0; z-index: 75; background: rgba(2,6,23,0.75); display: none; align-items: center; justify-content: center; padding: 16px; }
     .publish-modal.open, .overlay-modal.open { display: flex; }
     .overlay-modal.admin-floating { background: transparent; pointer-events: none; padding: 0; }
-    .publish-card {
-      width: 100%; max-width: 440px; background: #fff; color: var(--text);
-      border-radius: 16px; padding: 20px; max-height: 90vh; overflow-y: auto;
-    }
+    .publish-card { width: 100%; max-width: 440px; background: #fff; color: var(--text); border-radius: 16px; padding: 20px; max-height: 90vh; overflow-y: auto; }
     .admin-card {
-      position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
-      width: min(94vw, 620px); background: #0b1120; color: #f8fafc;
-      border: 1px solid rgba(148,163,184,0.28); border-radius: 18px; padding: 20px;
-      max-height: 86vh; overflow-y: auto; pointer-events: auto;
-      box-shadow: 0 22px 54px rgba(2, 6, 23, 0.55);
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%); width: min(94vw, 620px);
+      background: #0b1120; color: #f8fafc; border: 1px solid rgba(148,163,184,0.28); border-radius: 18px;
+      padding: 20px; max-height: 86vh; overflow-y: auto; pointer-events: auto;
     }
-    .admin-drag-hdr {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      cursor: grab; touch-action: none; user-select: none; padding-bottom: 6px;
-      border-bottom: 1px solid rgba(148,163,184,0.16);
-    }
-    .admin-drag-hdr:active { cursor: grabbing; }
-    .admin-sec {
-      border: 1px solid rgba(148,163,184,0.2); border-radius: 12px;
-      background: #111827; padding: 12px; margin-top: 12px;
-    }
+    .admin-drag-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: grab; touch-action: none; padding-bottom: 8px; border-bottom: 1px solid rgba(148,163,184,0.16); }
+    .admin-sec { border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; background: #111827; padding: 12px; margin-top: 12px; }
     .admin-sec.hidden-sec { display: none; }
     .admin-sec-title { font-size: 13px; font-weight: 900; color: #93c5fd; margin-bottom: 8px; }
-    .admin-card input, .admin-card select {
-      background: #020617; color: #f8fafc; border-color: #334155;
-    }
-    .admin-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 10px; border: 1px solid rgba(148,163,184,0.2); border-radius: 10px;
-      background: #020617; margin-top: 8px; flex-wrap: wrap;
-    }
+    .admin-card input, .admin-card select { background: #020617; color: #f8fafc; border-color: #334155; }
+    .admin-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid rgba(148,163,184,0.2); border-radius: 10px; background: #020617; margin-top: 8px; flex-wrap: wrap; }
     .admin-status { font-size: 12px; font-weight: 800; color: #4ade80; min-height: 18px; margin-top: 8px; }
 
-    .img-preview {
-      width: 100%; height: 128px; border-radius: 10px; border: 1px dashed #cbd5e1;
-      background: #f8fafc; background-size: cover; background-position: center; background-repeat: no-repeat;
-      display: grid; place-items: center; color: var(--muted); font-size: 12px; margin-bottom: 10px;
-    }
-
-    .result-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px;
-      background: #f9fafb; margin-top: 8px; flex-wrap: wrap;
-    }
-
     .row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .row input, .row select {
-      flex: 1; min-width: 90px; color: #111827; background: #f9fafb; border: 1px solid #d1d5db;
-      border-radius: 8px; padding: 8px 10px; font-size: 12px;
-    }
-    .row button {
-      padding: 8px 12px; border-radius: 8px; border: 1px solid #d1d5db;
-      background: #111827; color: #fff; font-weight: 700; font-size: 12px; cursor: pointer;
-    }
+    .row input, .row select { flex: 1; min-width: 90px; color: #111827; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+    .row button { padding: 8px 12px; border-radius: 8px; border: 1px solid #d1d5db; background: #111827; color: #fff; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .img-preview { width: 100%; height: 120px; border-radius: 10px; border: 1px dashed #cbd5e1; background: #f8fafc; background-size: cover; background-position: center; display: grid; place-items: center; color: var(--muted); font-size: 12px; margin-bottom: 8px; }
 
-    .play-modal {
-      position: fixed; inset: 0; z-index: 80; background: #070b14; color: #fff;
-      display: none; flex-direction: column;
-    }
+    .play-modal { position: fixed; inset: 0; z-index: 80; background: #070b14; color: #fff; display: none; flex-direction: column; }
     .play-modal.open { display: flex; }
-    .play-top {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; background: #111827; border-bottom: 1px solid rgba(255,255,255,0.12);
-    }
+    .play-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #111827; }
     .play-canvas { flex: 1; width: 100%; display: block; touch-action: none; }
     .play-controls { display: flex; justify-content: center; gap: 10px; padding: 12px; background: #111827; }
-    .p-btn {
-      padding: 10px 16px; border-radius: 10px; border: none; background: #1f2937;
-      color: #fff; font-weight: 800; font-size: 14px; cursor: pointer;
-    }
+    .p-btn { padding: 10px 16px; border-radius: 10px; border: none; background: #1f2937; color: #fff; font-weight: 800; cursor: pointer; }
 
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: rgba(255, 255, 255, 0.96); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px 10px;
-    }
-    .nav-item {
-      background: none; border: none; display: flex; flex-direction: column; align-items: center;
-      gap: 2px; font-size: 11px; color: var(--muted); font-weight: 700; cursor: pointer;
-    }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: rgba(255, 255, 255, 0.96); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 4px 10px; }
+    .nav-item { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); font-weight: 700; cursor: pointer; }
     .nav-item.active { color: #111827; }
-    .nav-item span.ico { font-size: 18px; }
-    .mini-av {
-      width: 20px; height: 20px; border-radius: 50%; background: #111827;
-      display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 800;
-      overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat;
-    }
+    .mini-av { width: 20px; height: 20px; border-radius: 50%; background: #111827; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 800; overflow: hidden; background-size: cover; background-position: center; }
   </style>
 </head>
 <body>
+  <!-- LOGIN -->
   <section class="auth-screen" id="authScreen">
     <form class="auth-card" id="loginForm" novalidate>
       <div class="logo-row" style="margin-bottom:4px;">
@@ -458,25 +265,23 @@
         <label for="loginUsername">Usuario *</label>
         <input type="text" id="loginUsername" placeholder="Ej: TuNombre1234" required />
       </div>
-
       <div class="field">
         <label for="loginEmail">Correo electrónico *</label>
         <input type="email" id="loginEmail" placeholder="tu@correo.com" required />
       </div>
-
       <div class="field">
         <label for="loginPassword">Contraseña *</label>
         <div class="pass-wrap">
           <input type="password" id="loginPassword" placeholder="Escribe tu contraseña" required />
-          <button type="button" class="eye-btn" id="toggleEye" title="Mostrar/ocultar contraseña">👁️</button>
+          <button type="button" class="eye-btn" id="toggleEye">👁️</button>
         </div>
       </div>
-
       <div class="auth-error" id="authError"></div>
       <button class="auth-submit" type="submit">Iniciar sesión</button>
     </form>
   </section>
 
+  <!-- APP -->
   <div class="app-shell" id="appShell">
     <div class="global-banner rainbow-surface" id="globalBanner">
       <div class="global-banner-left">
@@ -497,9 +302,9 @@
       </div>
       <div class="top-actions">
         <button class="admin-pill-btn" id="adminPanelBtn" type="button" onclick="openAdminPanel()">🛡️ Panel</button>
-        <button class="icon-btn" title="Buscar usuarios o juegos" onclick="openGlobalSearch()">🔍</button>
-        <div class="balance-pill" title="Saldo">💷 <span id="balanceVal">50</span></div>
-        <button class="icon-btn" title="Notificaciones" onclick="openNotifications()">🔔<span class="badge-num" id="notifBadge">0</span></button>
+        <button class="icon-btn" onclick="openGlobalSearch()">🔍</button>
+        <div class="balance-pill">💷 <span id="balanceVal">50</span></div>
+        <button class="icon-btn" onclick="openNotifications()">🔔<span class="badge-num" id="notifBadge">0</span></button>
       </div>
     </header>
 
@@ -507,7 +312,7 @@
       <div class="poll-creator-hdr">
         <div class="poll-av" id="pollAvatar">RX</div>
         <span class="poll-owner-name" id="pollOwnerName">Owner</span>
-        <span class="poll-owner-sub">El creador envió esto</span>
+        <span style="font-size:11px;font-weight:700;">Encuesta global</span>
       </div>
       <div class="poll-q" id="pollQuestion"></div>
       <div class="poll-meta" id="pollMeta"></div>
@@ -520,7 +325,7 @@
       <div>
         <div class="sched-creator-row">
           <span class="sched-name" id="schedBannerName">Owner</span>
-          <span class="sched-sub">El creador programó esto</span>
+          <span style="font-size:11px;font-weight:700;">Programación global</span>
         </div>
         <div class="sched-title" id="schedBannerTitle"></div>
         <div class="sched-timer" id="schedBannerTimer"></div>
@@ -530,23 +335,20 @@
     <main class="home-wrap">
       <section class="view-card active" id="view-inicio">
         <div class="section-hdr">Inicio</div>
-
         <div class="home-user-card">
           <div class="profile-pic" id="homePic">U</div>
           <div>
-            <div class="home-user-name" id="homeUsername">Jugador</div>
-            <div class="home-user-sub" id="homeUserMeta">Sin sesión automática · Logo y avatar visibles para todos</div>
+            <div style="font-size:15px;font-weight:900;" id="homeUsername">Jugador</div>
+            <div style="font-size:12px;color:var(--muted);">Logo y avatar sincronizados para todos</div>
           </div>
         </div>
-
         <div class="add-friend-box" onclick="openFriendSearch()">
           <div class="avatar-ring">👤+</div>
           <div>
-            <div class="add-title">Añadir amigo</div>
-            <div class="add-sub" id="friendCount">0 amigos añadidos</div>
+            <div style="font-size:14px;font-weight:800;">Añadir amigo</div>
+            <div style="font-size:12px;color:var(--muted);" id="friendCount">0 amigos añadidos</div>
           </div>
         </div>
-
         <div class="section-hdr">Juegos publicados</div>
         <div class="games-grid" id="gamesGrid"></div>
       </section>
@@ -577,90 +379,71 @@
           <div class="field" style="margin-bottom:0;">
             <label for="editUsername">Cambiar nombre de usuario</label>
             <div class="row">
-              <input type="text" id="editUsername" placeholder="Ej: TuNombre1234" />
+              <input type="text" id="editUsername" />
               <button type="button" onclick="saveUsername()">Guardar</button>
             </div>
           </div>
-
           <div>
-            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Cambiar perfil (visible para todos)</div>
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Avatar (visible para todos)</div>
             <div class="preset-row">
-              <button class="mini-btn" onclick="setAvatarPreset('U')">U</button>
+              <button class="mini-btn" onclick="setAvatarPreset('RX')">RX</button>
               <button class="mini-btn" onclick="setAvatarPreset('😎')">😎</button>
               <button class="mini-btn" onclick="setAvatarPreset('🔥')">🔥</button>
-              <label class="mini-btn">
-                Subir foto
-                <input type="file" accept="image/*" hidden onchange="uploadAvatar(event)" />
-              </label>
+              <label class="mini-btn">Subir foto <input type="file" accept="image/*" hidden onchange="uploadAvatar(event)" /></label>
             </div>
           </div>
-
           <div>
-            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Fondo de inicio (solo para tu cuenta)</div>
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Fondo (solo tu cuenta)</div>
             <div class="preset-row">
               <button class="swatch" style="background:#ffffff;" onclick="setWallpaper('#ffffff', false)"></button>
               <button class="swatch" style="background:linear-gradient(135deg,#0ea5e9,#22c55e);" onclick="setWallpaper('linear-gradient(135deg,#0ea5e9,#22c55e)', true)"></button>
               <button class="swatch" style="background:linear-gradient(135deg,#111827,#4f46e5);" onclick="setWallpaper('linear-gradient(135deg,#111827,#4f46e5)', true)"></button>
-              <button class="swatch" style="background:linear-gradient(135deg,#f59e0b,#ef4444);" onclick="setWallpaper('linear-gradient(135deg,#f59e0b,#ef4444)', true)"></button>
-              <label class="mini-btn">
-                Subir fondo
-                <input type="file" accept="image/*" hidden onchange="uploadWallpaper(event)" />
-              </label>
+              <label class="mini-btn">Subir fondo <input type="file" accept="image/*" hidden onchange="uploadWallpaper(event)" /></label>
             </div>
           </div>
         </div>
 
-        <div class="save-box" id="saveProgressBox">
-          <div style="font-size:14px;font-weight:900;">Progreso y guardado</div>
-          <div id="saveSummary"></div>
-        </div>
-
+        <div class="save-box"><div style="font-size:14px;font-weight:900;">Progreso y guardado</div><div id="saveSummary"></div></div>
         <button class="logout-btn" type="button" onclick="logoutSession()">Cerrar sesión</button>
-
-        <div class="my-games-box">
-          <div class="section-hdr" style="margin-top:4px;">Tus juegos</div>
-          <div id="myGamesList"></div>
-        </div>
+        <div style="margin-top:14px;"><div class="section-hdr">Tus juegos</div><div id="myGamesList"></div></div>
       </section>
 
       <section class="view-card" id="view-mas">
         <div class="section-hdr">Más</div>
-        <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">
-          Crea un juego con HTML, JS o Lua/Luau en <strong>RoRox.shit Studio</strong>.
-        </div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Crea un juego con HTML, JS o Lua en <strong>RoRox.shit Studio</strong>.</p>
         <button class="create-btn" onclick="openStudio()">Crear</button>
       </section>
     </main>
 
     <nav class="bottom-nav">
-      <button class="nav-item active" data-view="inicio"><span class="ico">🏠</span>Inicio</button>
-      <button class="nav-item" data-view="chat"><span class="ico">💬</span>Chat</button>
+      <button class="nav-item active" data-view="inicio"><span>🏠</span>Inicio</button>
+      <button class="nav-item" data-view="chat"><span>💬</span>Chat</button>
       <button class="nav-item" data-view="yo"><span class="mini-av" id="navAv">U</span>Yo</button>
-      <button class="nav-item" data-view="mas"><span class="ico">•••</span>Más</button>
+      <button class="nav-item" data-view="mas"><span>•••</span>Más</button>
     </nav>
   </div>
 
+  <!-- PANEL ADMIN -->
   <div class="overlay-modal admin-floating" id="adminModal">
     <div class="admin-card" id="adminCard">
       <div class="admin-drag-hdr" id="adminDragHeader">
         <div>
-          <div style="font-weight:900;font-size:17px;">🛡️ Panel de Control (Arrastrable)</div>
-          <div style="font-size:11.5px;color:#94a3b8;" id="adminRoleLabel">Autorizado: luishefra@gmail.com</div>
+          <div style="font-weight:900;font-size:17px;">🛡️ Panel de Control</div>
+          <div style="font-size:11.5px;color:#94a3b8;" id="adminRoleLabel">Owner: luishefra@gmail.com</div>
         </div>
         <button class="mini-btn" type="button" onclick="closeAdminPanel()">Cerrar</button>
       </div>
 
       <div class="admin-sec" id="adminGlobalSecBox">
-        <div class="admin-sec-title">📢 Mensaje global (banner + chat global + sonido tuut)</div>
+        <div class="admin-sec-title">📢 Anuncio global</div>
         <div class="row">
-          <input type="text" id="adminGlobalMsg" placeholder="Escribe un anuncio para todos..." />
-          <input type="number" id="adminGlobalSec" min="1" max="999999" value="8" style="max-width:86px;" title="Duración" />
-          <select id="adminGlobalUnit" style="max-width:106px;">
+          <input type="text" id="adminGlobalMsg" placeholder="Escribe un anuncio..." />
+          <input type="number" id="adminGlobalSec" min="1" value="10" style="max-width:80px;" />
+          <select id="adminGlobalUnit" style="max-width:104px;">
             <option value="seconds">segundos</option>
             <option value="minutes">minutos</option>
             <option value="hours">horas</option>
             <option value="days">días</option>
-            <option value="years">años</option>
           </select>
           <button type="button" onclick="adminBroadcastMessage()">Enviar</button>
         </div>
@@ -668,240 +451,128 @@
         <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.2);">
           <div class="admin-sec-title">📊 Encuesta global</div>
           <div class="row" style="margin-bottom:6px;">
-            <input type="text" id="adminPollQuestion" placeholder="Ej: ¿Quieren pizza?" />
-            <input type="number" id="adminPollDuration" min="1" max="999999" value="5" style="max-width:86px;" title="Duración" />
-            <select id="adminPollUnit" style="max-width:106px;">
+            <input type="text" id="adminPollQuestion" placeholder="¿Quieren pizza?" />
+            <input type="number" id="adminPollDuration" min="1" value="10" style="max-width:80px;" />
+            <select id="adminPollUnit" style="max-width:104px;">
               <option value="seconds">segundos</option>
               <option value="minutes" selected>minutos</option>
               <option value="hours">horas</option>
               <option value="days">días</option>
-              <option value="years">años</option>
             </select>
           </div>
-          <div class="row" style="margin-bottom:6px;">
-            <input type="text" id="adminPollOpt1" value="Sí" placeholder="Opción 1 (editable)" />
-            <input type="text" id="adminPollOpt2" value="No" placeholder="Opción 2 (editable)" />
-            <input type="text" id="adminPollOpt3" placeholder="Opción 3 (opcional: Tal vez)" />
-            <button type="button" onclick="adminSendPoll()">Enviar encuesta</button>
+          <div class="row">
+            <input type="text" id="adminPollOpt1" value="Sí" />
+            <input type="text" id="adminPollOpt2" value="No" />
+            <input type="text" id="adminPollOpt3" placeholder="Opción 3 (opcional)" />
+            <button type="button" onclick="adminSendPoll()">Enviar</button>
           </div>
         </div>
 
         <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.2);">
-          <div class="admin-sec-title">⏱️ Programación global (temporizador persistente)</div>
-          <div class="row" style="margin-bottom:6px;">
+          <div class="admin-sec-title">⏱️ Programación global</div>
+          <div class="row">
             <input type="text" id="adminSchedMsg" placeholder="Ej: Evento en..." />
-            <input type="number" id="adminSchedDelay" min="1" max="999999" value="10" style="max-width:86px;" title="Tiempo del temporizador" />
-            <select id="adminSchedDelayUnit" style="max-width:106px;">
+            <input type="number" id="adminSchedDelay" min="1" value="1" style="max-width:80px;" />
+            <select id="adminSchedDelayUnit" style="max-width:104px;">
               <option value="seconds">segundos</option>
-              <option value="minutes">minutos</option>
+              <option value="minutes" selected>minutos</option>
               <option value="hours">horas</option>
-              <option value="days" selected>días</option>
-              <option value="years">años</option>
+              <option value="days">días</option>
             </select>
             <button type="button" onclick="adminScheduleMessage()">Programar</button>
-            <button type="button" onclick="adminUnscheduleMessage()">Desprogramar</button>
+            <button type="button" onclick="adminUnscheduleMessage()">Quitar</button>
           </div>
-          <div id="adminScheduledList" style="margin-top:6px;"></div>
+          <div id="adminScheduledList"></div>
         </div>
       </div>
 
       <div class="admin-sec" id="adminGrantSecBox">
-        <div class="admin-sec-title">👑 Dar admin (sin poder escribir mensajes globales)</div>
+        <div class="admin-sec-title">👑 Delegar admin</div>
         <div class="row">
-          <select id="adminGrantSelect" style="flex:1;padding:8px 10px;border-radius:8px;font-size:12px;"></select>
+          <select id="adminGrantSelect"></select>
           <button type="button" onclick="adminGrantAdmin()">Dar admin</button>
         </div>
       </div>
 
       <div class="admin-sec">
-        <div class="admin-sec-title">💷 Economía y usuarios reales</div>
-        <div class="row" style="margin-bottom:8px;flex-wrap:wrap;">
-          <input type="number" id="adminSelfCoins" value="500" placeholder="Mis monedas" />
+        <div class="admin-sec-title">💷 Economía</div>
+        <div class="row" style="margin-bottom:8px;">
+          <input type="number" id="adminSelfCoins" value="500" />
           <button type="button" onclick="adminGiveSelfCoins()">Generarme 💷</button>
-          <input type="number" id="adminAllCoins" value="100" placeholder="A todos" />
+          <input type="number" id="adminAllCoins" value="100" />
           <button type="button" onclick="adminGiveAllCoins()">Dar a todos</button>
         </div>
         <div class="row">
-          <input type="text" id="adminTargetUser" list="adminRealUsersList" placeholder="Buscar user real o correo..." />
+          <input type="text" id="adminTargetUser" list="adminRealUsersList" placeholder="Usuario o correo..." />
           <datalist id="adminRealUsersList"></datalist>
-          <input type="number" id="adminTargetCoins" value="250" style="max-width:96px;" placeholder="Monto" />
-          <button type="button" onclick="adminGiveUserCoins()">Dar a user</button>
+          <input type="number" id="adminTargetCoins" value="250" style="max-width:90px;" />
+          <button type="button" onclick="adminGiveUserCoins()">Dar</button>
         </div>
-        <div id="adminUsersList" style="margin-top:8px;"></div>
+        <div id="adminUsersList"></div>
       </div>
 
       <div class="admin-sec">
-        <div class="admin-sec-title">🎮 Control de juegos</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-          <button class="mini-btn" type="button" onclick="adminBulkGames('free')">Todos gratis</button>
-          <button class="mini-btn" type="button" onclick="adminBulkGames('hide')">Ocultar todos</button>
-          <button class="mini-btn" type="button" onclick="adminBulkGames('show')">Publicar todos</button>
+        <div class="admin-sec-title">🎮 Juegos</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+          <button class="mini-btn" onclick="adminBulkGames('free')">Todos gratis</button>
+          <button class="mini-btn" onclick="adminBulkGames('hide')">Ocultar todos</button>
+          <button class="mini-btn" onclick="adminBulkGames('show')">Publicar todos</button>
+          <button class="mini-btn" onclick="adminClearChat()">Limpiar chat</button>
         </div>
         <div id="adminGamesList"></div>
-      </div>
-
-      <div class="admin-sec">
-        <div class="admin-sec-title">⚙️ Acciones rápidas</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="mini-btn" type="button" onclick="adminClearChat()">Limpiar chat global</button>
-          <button class="mini-btn" type="button" onclick="adminResetAllBalances()">Resetear saldos a 50</button>
-        </div>
       </div>
 
       <div class="admin-status" id="adminStatus"></div>
     </div>
   </div>
 
-  <div class="overlay-modal" id="notifModal">
-    <div class="publish-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div style="font-weight:900;font-size:16px;">Notificaciones</div>
-        <div style="display:flex;gap:6px;">
-          <button class="mini-btn" onclick="clearNotifications()">Limpiar</button>
-          <button class="mini-btn" onclick="closeNotifications()">Cerrar</button>
-        </div>
-      </div>
-      <div id="notifList"></div>
-    </div>
-  </div>
+  <!-- MODALES SECUNDARIOS -->
+  <div class="overlay-modal" id="notifModal"><div class="publish-card"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><strong>Notificaciones</strong><div style="display:flex;gap:6px;"><button class="mini-btn" onclick="clearNotifications()">Limpiar</button><button class="mini-btn" onclick="closeNotifications()">Cerrar</button></div></div><div id="notifList"></div></div></div>
+  <div class="overlay-modal" id="creatorModal"><div class="publish-card"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><strong id="creatorModalTitle">Perfil</strong><button class="mini-btn" onclick="closeCreatorModal()">Cerrar</button></div><div id="creatorModalBody"></div></div></div>
+  <div class="overlay-modal" id="friendModal"><div class="publish-card"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><strong>Añadir amigo</strong><button class="mini-btn" onclick="closeFriendSearch()">Cerrar</button></div><div class="row"><input type="text" id="friendSearchInput" oninput="renderFriendResults()" placeholder="Buscar..." /></div><div id="friendResults"></div></div></div>
+  <div class="overlay-modal" id="globalSearchModal"><div class="publish-card"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><strong>Buscar</strong><button class="mini-btn" onclick="closeGlobalSearch()">Cerrar</button></div><div class="row"><input type="text" id="globalSearchInput" oninput="renderGlobalSearch()" placeholder="Usuario o juego..." /></div><div id="globalSearchResults"></div></div></div>
+  <div class="overlay-modal" id="buyModal"><div class="publish-card"><strong style="font-size:16px;">Comprar juego</strong><div id="buyText" style="margin:8px 0;font-weight:700;"></div><div id="buySubText" style="font-size:12px;color:var(--muted);margin-bottom:10px;"></div><div id="buyError" style="color:#dc2626;font-size:12px;font-weight:700;margin-bottom:8px;"></div><div style="display:flex;gap:8px;"><button class="auth-submit" id="confirmBuyBtn">Sí, comprar</button><button class="mini-btn" onclick="closeBuyModal()">No</button></div></div></div>
 
-  <div class="overlay-modal" id="creatorModal">
-    <div class="publish-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div style="font-weight:900;font-size:16px;" id="creatorModalTitle">Perfil</div>
-        <button class="mini-btn" onclick="closeCreatorModal()">Cerrar</button>
-      </div>
-      <div id="creatorModalBody"></div>
-    </div>
-  </div>
-
-  <div class="overlay-modal" id="friendModal">
-    <div class="publish-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div style="font-weight:900;font-size:16px;">Añadir amigo</div>
-        <button class="mini-btn" onclick="closeFriendSearch()">Cerrar</button>
-      </div>
-      <div class="row">
-        <input type="text" id="friendSearchInput" placeholder="Buscar usuario real..." oninput="renderFriendResults()" />
-        <button type="button" onclick="renderFriendResults()">🔍</button>
-      </div>
-      <div id="friendResults" style="margin-top:10px;"></div>
-    </div>
-  </div>
-
-  <div class="overlay-modal" id="globalSearchModal">
-    <div class="publish-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div style="font-weight:900;font-size:16px;">Buscar usuarios o juegos</div>
-        <button class="mini-btn" onclick="closeGlobalSearch()">Cerrar</button>
-      </div>
-      <div class="row">
-        <input type="text" id="globalSearchInput" placeholder="Escribe un usuario o juego..." oninput="renderGlobalSearch()" />
-        <button type="button" onclick="renderGlobalSearch()">🔍</button>
-      </div>
-      <div id="globalSearchResults" style="margin-top:10px;"></div>
-    </div>
-  </div>
-
-  <div class="overlay-modal" id="buyModal">
-    <div class="publish-card">
-      <div style="font-weight:900;font-size:16px;margin-bottom:6px;">Comprar juego</div>
-      <div id="buyText" style="font-size:14px;color:#111827;font-weight:700;margin-bottom:6px;"></div>
-      <div id="buySubText" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;"></div>
-      <div id="buyError" style="color:#dc2626;font-size:12px;font-weight:700;margin-bottom:10px;"></div>
-      <div style="display:flex;gap:8px;">
-        <button class="auth-submit" type="button" id="confirmBuyBtn">Sí, comprar</button>
-        <button class="mini-btn" style="padding:12px 16px;font-size:13px;" type="button" onclick="closeBuyModal()">No</button>
-      </div>
-    </div>
-  </div>
-
+  <!-- STUDIO -->
   <div class="studio-modal" id="studioModal">
     <div class="studio-top">
-      <div style="font-weight:900;font-size:14px;">RoRox.shit Studio <span style="color:#86efac;">· HTML / JS / Lua</span></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button class="s-btn blue" onclick="compileAndPreview(true)">▶ Generar y Probar</button>
+      <strong>RoRox.shit Studio</strong>
+      <div style="display:flex;gap:6px;">
+        <button class="s-btn blue" onclick="compileAndPreview(true)">▶ Probar</button>
         <button class="s-btn primary" onclick="openPublishModal()">Crear</button>
         <button class="s-btn" onclick="closeStudio()">Salir</button>
       </div>
     </div>
-
-    <div class="studio-split">
-      <textarea class="script-area" id="studioScript" spellcheck="false"></textarea>
-      <div class="studio-preview">
-        <div class="studio-preview-bar">
-          <span id="scriptStatus">Script listo</span>
-          <button class="s-btn" style="padding:4px 8px;font-size:11px;" onclick="loadExampleScript()">Plantilla</button>
-        </div>
-        <canvas class="preview-canvas" id="previewCanvas"></canvas>
-        <iframe class="preview-frame" id="previewFrame" sandbox="allow-scripts allow-same-origin" style="display:none;"></iframe>
-      </div>
+    <textarea class="script-area" id="studioScript" spellcheck="false"></textarea>
+    <div class="studio-preview">
+      <div class="studio-preview-bar"><span id="scriptStatus">Listo</span><button class="s-btn" onclick="loadExampleScript()">Plantilla</button></div>
+      <canvas class="preview-canvas" id="previewCanvas"></canvas>
+      <iframe class="preview-frame" id="previewFrame" sandbox="allow-scripts allow-same-origin" style="display:none;"></iframe>
     </div>
   </div>
 
+  <!-- PUBLICAR -->
   <div class="publish-modal" id="publishModal">
     <div class="publish-card">
-      <div style="font-weight:900;font-size:17px;margin-bottom:12px;">Configurar y crear juego</div>
-
-      <div class="field">
-        <label for="pubName">Nombre del juego *</label>
-        <input type="text" id="pubName" placeholder="Ej: Vice Sun 3D" />
-      </div>
-
-      <div class="field">
-        <label>Imagen del juego (opcional)</label>
-        <div class="img-preview" id="pubImgPreview">Sin imagen</div>
-        <input type="file" accept="image/*" id="pubImgFile" onchange="handlePubImage(event)" />
-      </div>
-
-      <div class="field">
-        <label for="pubDesc">Descripción (opcional)</label>
-        <textarea id="pubDesc" rows="2" placeholder="Describe tu juego..."></textarea>
-      </div>
-
-      <div class="field">
-        <label for="pubPrivate">¿Crear servidor privado?</label>
-        <select id="pubPrivate">
-          <option value="no">No</option>
-          <option value="yes">Sí</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="pubPaid">¿Con dinero?</label>
-        <select id="pubPaid" onchange="togglePriceField()">
-          <option value="no">No</option>
-          <option value="yes">Sí</option>
-        </select>
-      </div>
-
-      <div class="field" id="pubPriceField" style="display:none;">
-        <label for="pubPrice">¿Cuánto quieres que cueste? (💷)</label>
-        <input type="number" id="pubPrice" min="1" value="10" />
-      </div>
-
+      <strong style="font-size:17px;display:block;margin-bottom:10px;">Publicar juego</strong>
+      <div class="field"><label>Nombre *</label><input type="text" id="pubName" /></div>
+      <div class="img-preview" id="pubImgPreview">Sin imagen</div>
+      <input type="file" accept="image/*" onchange="handlePubImage(event)" style="margin-bottom:10px;" />
+      <div class="field"><label>Descripción</label><textarea id="pubDesc" rows="2"></textarea></div>
+      <div class="field"><label>Servidor privado</label><select id="pubPrivate"><option value="no">No</option><option value="yes">Sí</option></select></div>
+      <div class="field"><label>¿Con dinero?</label><select id="pubPaid" onchange="togglePriceField()"><option value="no">No</option><option value="yes">Sí</option></select></div>
+      <div class="field" id="pubPriceField" style="display:none;"><label>Precio (💷)</label><input type="number" id="pubPrice" min="1" value="10" /></div>
       <div id="pubError" style="color:#dc2626;font-size:12px;font-weight:700;margin-bottom:8px;"></div>
-      <div style="display:flex;gap:8px;">
-        <button class="auth-submit" type="button" onclick="confirmCreateGame()">Publicar juego</button>
-        <button class="mini-btn" type="button" onclick="closePublishModal()">Cancelar</button>
-      </div>
+      <div style="display:flex;gap:8px;"><button class="auth-submit" onclick="confirmCreateGame()">Publicar</button><button class="mini-btn" onclick="closePublishModal()">Cancelar</button></div>
     </div>
   </div>
 
+  <!-- PLAY -->
   <div class="play-modal" id="playModal">
-    <div class="play-top">
-      <div>
-        <strong id="playTitle">Juego</strong>
-        <small id="playMeta" style="color:#94a3b8;margin-left:8px;"></small>
-      </div>
-      <button class="p-btn" onclick="closePlayModal()">Salir</button>
-    </div>
+    <div class="play-top"><div><strong id="playTitle">Juego</strong><small id="playMeta" style="color:#94a3b8;margin-left:8px;"></small></div><button class="p-btn" onclick="closePlayModal()">Salir</button></div>
     <canvas class="play-canvas" id="playCanvas"></canvas>
     <div class="play-controls">
-      <button class="p-btn" data-dir="left">◀</button>
-      <button class="p-btn" data-dir="up">▲</button>
-      <button class="p-btn" data-dir="down">▼</button>
-      <button class="p-btn" data-dir="right">▶</button>
+      <button class="p-btn" data-dir="left">◀</button><button class="p-btn" data-dir="up">▲</button><button class="p-btn" data-dir="down">▼</button><button class="p-btn" data-dir="right">▶</button>
     </div>
   </div>
 
@@ -909,8 +580,40 @@
     const SUPABASE_URL = 'https://fdgrbylgfzthxvvxirtb.supabase.co/rest/v1';
     const SUPABASE_ANON_KEY = 'sb_publishable_y539ih7K0p5sGDS0sJkJWA_Q0lTnCVX';
 
-    let cloudPollsSupported = true;
-    let cloudSchedSupported = true;
+    const ADMIN_EMAIL = 'luishefra@gmail.com';
+    const MIN_BALANCE = 50;
+    const KEYS = {
+      games: 'rox_shit_published_games_v11',
+      gamesBackup: 'rox_shit_published_games_backup_v1',
+      users: 'rox_shit_real_users_v1',
+      poll: 'rox_shit_global_poll_v1',
+      sched: 'rox_shit_scheduled_msgs_v1',
+      admins: 'rox_shit_delegated_admins_v1',
+      avatars: 'rox_shit_global_avatars_v1',
+      lastBannerId: 'rox_shit_last_banner_id_v1'
+    };
+
+    let balance = MIN_BALANCE;
+    let currentUser = 'Jugador';
+    let currentEmail = '';
+    let accountKey = '';
+    let currentAvatar = { text: 'RX', url: null };
+    let pubImageData = null;
+    let activeGameSession = null;
+    let bannerTimer = null;
+    let audioCtx = null;
+    let seenChatIds = new Set();
+
+    const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('rox_shit_chat_only') : null;
+    const gamesChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('rox_shit_games_feed') : null;
+    const adminChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('rox_shit_admin_bus') : null;
+    const pageChatList = document.getElementById('pageChatList');
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const normEmail = e => String(e || '').trim().toLowerCase();
+    const isOwnerAdmin = () => normEmail(currentEmail) === ADMIN_EMAIL;
+    const getDelegatedAdmins = () => { try { return JSON.parse(localStorage.getItem(KEYS.admins) || '[]').map(normEmail); } catch { return []; } };
+    const isAuthorizedAdmin = () => isOwnerAdmin() || getDelegatedAdmins().includes(normEmail(currentEmail));
 
     async function supabaseFetch(tabla, { method = 'GET', query = '', body } = {}) {
       const res = await fetch(`${SUPABASE_URL}/${tabla}${query}`, {
@@ -923,468 +626,132 @@
         },
         body: body ? JSON.stringify(body) : undefined
       });
-      if (!res.ok) {
-        const err = new Error(`Supabase error ${res.status}: ${await res.text()}`);
-        err.status = res.status;
-        throw err;
-      }
+      if (!res.ok) throw new Error(`Supabase ${res.status}: ${await res.text()}`);
       return res.json();
     }
 
-    const MIN_BALANCE = 50;
-    const ADMIN_EMAIL = 'luishefra@gmail.com';
-    const ALL_GAMES_KEY = 'rox_shit_published_games_v11';
-    const ALL_GAMES_BACKUP_KEY = 'rox_shit_published_games_backup_v1';
-    const SAVED_SESSION_KEY = 'rox_shit_saved_session_v1';
-    const REAL_USERS_KEY = 'rox_shit_real_users_v1';
-    const GLOBAL_ANNOUNCEMENT_KEY = 'rox_shit_global_announcement_v1';
-    const GLOBAL_POLL_KEY = 'rox_shit_global_poll_v1';
-    const SCHEDULED_MSGS_KEY = 'rox_shit_scheduled_msgs_v1';
-    const DELEGATED_ADMINS_KEY = 'rox_shit_delegated_admins_v1';
-    const GLOBAL_AVATARS_KEY = 'rox_shit_global_avatars_v1';
-
-    let balance = MIN_BALANCE;
-    let currentUser = 'Jugador';
-    let currentEmail = '';
-    let accountKey = '';
-    let currentAvatar = { text: 'U', url: null };
-    let pubImageData = null;
-    let activeGameSession = null;
-    let pendingBuyGame = null;
-    let bannerTimer = null;
-
-    const channel = ('BroadcastChannel' in window) ? new BroadcastChannel('rox_shit_chat_only') : null;
-    const gamesChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('rox_shit_games_feed') : null;
-    const adminChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('rox_shit_admin_bus') : null;
-    const pageChatList = document.getElementById('pageChatList');
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    const normEmail = e => String(e || '').trim().toLowerCase();
-    const isOwnerAdmin = () => normEmail(currentEmail) === ADMIN_EMAIL;
-
-    try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
-
-    function loadGlobalAvatars() {
-      try { return JSON.parse(localStorage.getItem(GLOBAL_AVATARS_KEY) || '{}'); } catch { return {}; }
+    // --- Audio con desbloqueo real ---
+    function unlockAudio() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      } catch {}
     }
-    function saveGlobalAvatar(email, avatarObj) {
+    document.addEventListener('pointerdown', unlockAudio, { passive: true });
+
+    function playGlobalSound() {
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const tone = (freq, start, dur) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + start);
+          gain.gain.setValueAtTime(0.001, now + start);
+          gain.gain.linearRampToValueAtTime(0.35, now + start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + start); osc.stop(now + start + dur + 0.02);
+        };
+        tone(580, 0, 0.16);
+        tone(760, 0.13, 0.22);
+      } catch {}
+    }
+
+    // --- Logo & Avatar Global ---
+    function loadAvatarsMap() { try { return JSON.parse(localStorage.getItem(KEYS.avatars) || '{}'); } catch { return {}; } }
+    function saveGlobalAvatar(email, av) {
       const clean = normEmail(email);
       if (!clean) return;
-      const map = loadGlobalAvatars();
-      map[clean] = { text: avatarObj.text || 'RX', url: avatarObj.url || null, updatedAt: Date.now() };
-      try { localStorage.setItem(GLOBAL_AVATARS_KEY, JSON.stringify(map)); } catch {}
+      const map = loadAvatarsMap();
+      map[clean] = { text: av.text || 'RX', url: av.url || null, updatedAt: Date.now() };
+      try { localStorage.setItem(KEYS.avatars, JSON.stringify(map)); } catch {}
       syncGlobalBrandLogo();
     }
-    function getGlobalAvatar(email, fallbackName = 'RX') {
-      const clean = normEmail(email);
-      const map = loadGlobalAvatars();
-      if (clean && map[clean]) return map[clean];
-      if (map[ADMIN_EMAIL]) return map[ADMIN_EMAIL];
-      return { text: 'RX', url: null };
+    function getOwnerAvatar() {
+      const map = loadAvatarsMap();
+      return map[ADMIN_EMAIL] || { text: 'RX', url: null };
     }
-
-    function applyAvatarElement(el, avatarText, avatarUrl, fallbackText = 'RX') {
+    function applyAvatarEl(el, av, fallback = 'RX') {
       if (!el) return;
-      if (avatarUrl) {
+      if (av && av.url) {
         el.textContent = '';
-        el.style.backgroundImage = `url("${avatarUrl}")`;
+        el.style.backgroundImage = `url("${av.url}")`;
       } else {
         el.style.backgroundImage = 'none';
-        el.textContent = avatarText || fallbackText || 'RX';
+        el.textContent = (av && av.text) || fallback;
       }
     }
-
     function syncGlobalBrandLogo() {
-      const ownerAv = getGlobalAvatar(ADMIN_EMAIL, 'RX');
-      const logoText = ownerAv.text || 'RX';
-      const logoUrl = ownerAv.url || null;
-      document.querySelectorAll('[data-global-logo]').forEach(el => {
-        applyAvatarElement(el, logoText, logoUrl, 'RX');
-      });
+      const ownerAv = getOwnerAvatar();
+      document.querySelectorAll('[data-global-logo]').forEach(el => applyAvatarEl(el, ownerAv, 'RX'));
     }
     syncGlobalBrandLogo();
 
     function durationToMs(amount, unit) {
       const n = Math.max(1, Number(amount) || 1);
-      const map = {
-        seconds: 1000,
-        minutes: 60 * 1000,
-        hours: 60 * 60 * 1000,
-        days: 24 * 60 * 60 * 1000,
-        years: 365 * 24 * 60 * 60 * 1000
-      };
-      return n * (map[unit] || 1000);
+      const m = { seconds: 1000, minutes: 60000, hours: 3600000, days: 86400000 };
+      return n * (m[unit] || 1000);
     }
-
     function formatCountdown(ms) {
-      const totalSec = Math.max(0, Math.floor(ms / 1000));
-      const years = Math.floor(totalSec / (365 * 86400));
-      const remY = totalSec % (365 * 86400);
-      const days = Math.floor(remY / 86400);
-      const remD = remY % 86400;
-      const hours = Math.floor(remD / 3600);
-      const mins = Math.floor((remD % 3600) / 60);
-      const secs = remD % 60;
-      const pad = n => String(n).padStart(2, '0');
-      const parts = [];
-      if (years > 0) parts.push(`${years}a`);
-      if (days > 0 || years > 0) parts.push(`${days}d`);
-      parts.push(`${pad(hours)}h`, `${pad(mins)}m`, `${pad(secs)}s`);
-      return parts.join(' ');
+      const s = Math.max(0, Math.floor(ms / 1000));
+      const d = Math.floor(s / 86400);
+      const h = Math.floor((s % 86400) / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      const p = n => String(n).padStart(2, '0');
+      return `${d ? d + 'd ' : ''}${p(h)}h ${p(m)}m ${p(sec)}s`;
     }
 
-    function getDelegatedAdmins() {
-      try {
-        const arr = JSON.parse(localStorage.getItem(DELEGATED_ADMINS_KEY) || '[]');
-        return Array.isArray(arr) ? arr.map(normEmail) : [];
-      } catch { return []; }
-    }
-    function saveDelegatedAdmins(list) {
-      const clean = [...new Set(list.map(normEmail).filter(Boolean).filter(e => e !== ADMIN_EMAIL))];
-      try { localStorage.setItem(DELEGATED_ADMINS_KEY, JSON.stringify(clean)); } catch {}
-    }
-    const isDelegatedAdmin = () => getDelegatedAdmins().includes(normEmail(currentEmail));
-    const isAuthorizedAdmin = () => isOwnerAdmin() || isDelegatedAdmin();
-
-    function playGlobalSound() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-        const comp = ctx.createDynamicsCompressor();
-        comp.connect(ctx.destination);
-
-        const playTone = (freq, start, dur) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now + start);
-          osc.frequency.exponentialRampToValueAtTime(freq * 1.06, now + start + dur);
-          gain.gain.setValueAtTime(0.001, now + start);
-          gain.gain.linearRampToValueAtTime(0.38, now + start + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
-          osc.connect(gain);
-          gain.connect(comp);
-          osc.start(now + start);
-          osc.stop(now + start + dur + 0.02);
-        };
-        playTone(580, 0, 0.16);
-        playTone(760, 0.13, 0.22);
-      } catch {}
-    }
-
-    (function initDraggableAdmin() {
-      const card = document.getElementById('adminCard');
-      const handle = document.getElementById('adminDragHeader');
-      if (!card || !handle) return;
-      let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
-
-      handle.addEventListener('pointerdown', e => {
-        if (e.target.closest('button')) return;
-        const rect = card.getBoundingClientRect();
-        card.style.transform = 'none';
-        card.style.left = rect.left + 'px';
-        card.style.top = rect.top + 'px';
-        origLeft = rect.left;
-        origTop = rect.top;
-        startX = e.clientX;
-        startY = e.clientY;
-        dragging = true;
-        handle.setPointerCapture(e.pointerId);
-      });
-
-      handle.addEventListener('pointermove', e => {
-        if (!dragging) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        const maxLeft = Math.max(8, window.innerWidth - card.offsetWidth - 8);
-        const maxTop = Math.max(8, window.innerHeight - card.offsetHeight - 8);
-        card.style.left = Math.min(maxLeft, Math.max(8, origLeft + dx)) + 'px';
-        card.style.top = Math.min(maxTop, Math.max(8, origTop + dy)) + 'px';
-      });
-
-      const stopDrag = () => { dragging = false; };
-      handle.addEventListener('pointerup', stopDrag);
-      handle.addEventListener('pointercancel', stopDrag);
-    })();
-
-    document.getElementById('toggleEye').onclick = () => {
-      const inp = document.getElementById('loginPassword');
-      inp.type = inp.type === 'password' ? 'text' : 'password';
-    };
-
-    const DEFAULT_SCRIPT = `-- HTML completo, JS o Lua/Luau
-game.speed = 7
-game.playerColor = "#38bdf8"
-game.bgColor = "#070b14"
-game.setSpawn(60, 60)
-game.addBlock(120, 110, 110, 22)
-game.addCoin(175, 78)
-game.addLava(250, 145, 110, 20)`;
-
-    document.getElementById('studioScript').value = DEFAULT_SCRIPT;
-    function loadExampleScript() {
-      document.getElementById('studioScript').value = DEFAULT_SCRIPT;
-      compileAndPreview(false);
-    }
-
-    function accountKeyForEmail(email) {
-      return 'rox_shit_private_' + encodeURIComponent(normEmail(email));
-    }
-    function loadAccountPrefs(key) {
-      if (!key) return {};
-      try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; }
-    }
-    function saveAccountPrefs(patch) {
-      if (!accountKey) return;
-      try { localStorage.setItem(accountKey, JSON.stringify({ ...loadAccountPrefs(accountKey), ...patch })); } catch {}
-    }
-
-    function mergeUniqueGames(...lists) {
-      const map = new Map();
-      for (const list of lists) {
-        if (!Array.isArray(list)) continue;
-        for (const g of list) {
-          if (!g || g.id == null) continue;
-          const key = String(g.id);
-          const existing = map.get(key);
-          if (!existing) {
-            map.set(key, { ...g, published: g.published !== false });
-          } else if (!existing.image && g.image) {
-            map.set(key, { ...existing, image: g.image });
-          }
-        }
-      }
-      return Array.from(map.values());
-    }
-
-    function loadAllGames() {
-      let mainList = [];
-      let backupList = [];
-      try {
-        mainList = JSON.parse(localStorage.getItem(ALL_GAMES_KEY) || '[]');
-        if (!Array.isArray(mainList)) mainList = [];
-      } catch { mainList = []; }
-
-      try {
-        backupList = JSON.parse(localStorage.getItem(ALL_GAMES_BACKUP_KEY) || '[]');
-        if (!Array.isArray(backupList)) backupList = [];
-      } catch { backupList = []; }
-
-      return mergeUniqueGames(mainList, backupList);
-    }
-
-    function saveAllGames(list) {
-      const merged = mergeUniqueGames(list);
-      try {
-        localStorage.setItem(ALL_GAMES_KEY, JSON.stringify(merged));
-      } catch {
-        const lightList = merged.map(g => ({ ...g, image: null }));
-        try { localStorage.setItem(ALL_GAMES_KEY, JSON.stringify(lightList)); } catch {}
-      }
-
-      try {
-        const backupLight = merged.map(g => ({ ...g, image: null }));
-        localStorage.setItem(ALL_GAMES_BACKUP_KEY, JSON.stringify(backupLight));
-      } catch {}
-
-      if (accountKey) {
-        const mine = merged
-          .filter(g => g.creatorEmail === currentEmail)
-          .map(g => ({ ...g, image: null }));
-        saveAccountPrefs({ myGamesSnapshot: mine });
-      }
-    }
-
-    async function syncGamesFromCloud() {
-      try {
-        const rows = await supabaseFetch('juegos', { query: '?select=*&order=id.desc' });
-        if (Array.isArray(rows) && rows.length) {
-          saveAllGames(mergeUniqueGames(rows, loadAllGames()));
-          renderGamesLocal();
-        }
-      } catch (e) {
-        console.warn('Supabase juegos sync:', e.message);
-      }
-    }
-
-    function logoutSession() {
-      saveAccountPrefs({
-        username: currentUser,
-        balance,
-        friends: getFriends(),
-        purchasedGames: getPurchasedGames()
-      });
-      try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
-      document.getElementById('appShell').classList.remove('active');
-      document.getElementById('authScreen').classList.remove('hidden');
-      document.getElementById('loginPassword').value = '';
-      syncAdminButton();
-      syncGlobalBrandLogo();
-    }
-
-    async function registerRealUser(username, email) {
-      const cleanEmail = normEmail(email);
-      let users = [];
-      try { users = JSON.parse(localStorage.getItem(REAL_USERS_KEY) || '[]'); } catch { users = []; }
-      const idx = users.findIndex(u => normEmail(u.email) === cleanEmail);
-      const entry = { username, email: cleanEmail, updatedAt: Date.now() };
-      if (idx >= 0) users[idx] = entry;
-      else users.push(entry);
-      try { localStorage.setItem(REAL_USERS_KEY, JSON.stringify(users)); } catch {}
-
-      try {
-        await supabaseFetch('usuarios', {
-          method: 'POST',
-          query: '?on_conflict=email',
-          body: { username, email: cleanEmail }
-        });
-      } catch (e) {
-        console.warn('Supabase usuarios sync:', e.message);
-      }
-    }
-    function getRealUsers() {
-      try { return JSON.parse(localStorage.getItem(REAL_USERS_KEY) || '[]'); } catch { return []; }
-    }
-
-    function syncAdminButton() {
-      const btn = document.getElementById('adminPanelBtn');
-      if (!btn) return;
-      btn.classList.toggle('visible', isAuthorizedAdmin());
-      const roleLbl = document.getElementById('adminRoleLabel');
-      const globalBox = document.getElementById('adminGlobalSecBox');
-      const grantBox = document.getElementById('adminGrantSecBox');
-      if (isOwnerAdmin()) {
-        if (roleLbl) roleLbl.textContent = 'Owner: luishefra@gmail.com';
-        globalBox?.classList.remove('hidden-sec');
-        grantBox?.classList.remove('hidden-sec');
-      } else {
-        if (roleLbl) roleLbl.textContent = 'Admin delegado (sin mensajes globales)';
-        globalBox?.classList.add('hidden-sec');
-        grantBox?.classList.add('hidden-sec');
-      }
-    }
-
-    function showGlobalBanner(text, durationMs = 8000, withSound = true, ownerName = 'Owner', avatarText = 'RX', avatarUrl = null) {
+    // --- Banners Globales ---
+    function showGlobalBanner(text, durationMs = 10000, ownerName = 'Owner', av = null, sound = true, id = null) {
       if (!text) return;
+      const ownerAv = av || getOwnerAvatar();
       const banner = document.getElementById('globalBanner');
-      const tagEl = document.getElementById('globalBannerTag');
-      const txtEl = document.getElementById('globalBannerText');
-      const avEl = document.getElementById('globalBannerAv');
-      const ownerAv = getGlobalAvatar(ADMIN_EMAIL, ownerName);
-      const finalUrl = avatarUrl || ownerAv.url || null;
-      const finalText = avatarText || ownerAv.text || 'RX';
-      if (tagEl) tagEl.textContent = `Owner · ${ownerName || currentUser}`;
-      applyAvatarElement(avEl, finalText, finalUrl, 'RX');
-      txtEl.textContent = String(text);
+      document.getElementById('globalBannerTag').textContent = `Owner · ${ownerName}`;
+      applyAvatarEl(document.getElementById('globalBannerAv'), ownerAv, 'RX');
+      document.getElementById('globalBannerText').textContent = String(text);
       banner.classList.add('show');
-      if (withSound) playGlobalSound();
+      if (sound) playGlobalSound();
+      if (id) try { localStorage.setItem(KEYS.lastBannerId, String(id)); } catch {}
       clearTimeout(bannerTimer);
-      const ms = Math.max(1000, Number(durationMs) || 8000);
-      bannerTimer = setTimeout(() => hideGlobalBanner(), Math.min(ms, 2147483647));
-    }
-    function hideGlobalBanner() {
-      document.getElementById('globalBanner')?.classList.remove('show');
+      bannerTimer = setTimeout(() => banner.classList.remove('show'), Math.max(1500, Number(durationMs) || 10000));
     }
 
-    function loadPoll() {
-      try { return JSON.parse(localStorage.getItem(GLOBAL_POLL_KEY) || 'null'); } catch { return null; }
-    }
-    function savePoll(poll) {
-      try { localStorage.setItem(GLOBAL_POLL_KEY, JSON.stringify(poll)); } catch {}
-    }
-
-    async function syncPollFromCloud() {
-      if (!cloudPollsSupported) {
-        renderPollBanner();
-        return;
-      }
-      try {
-        const rows = await supabaseFetch('encuestas', { query: '?select=*&order=id.desc&limit=1' });
-        if (Array.isArray(rows) && rows.length) {
-          const r = rows[0];
-          const localPoll = loadPoll();
-          const cloudVotes = r.votes_by_user || {};
-          const mergedVotes = (localPoll && Number(localPoll.id) === Number(r.id))
-            ? { ...cloudVotes, ...(localPoll.votesByUser || {}) }
-            : cloudVotes;
-          const poll = {
-            id: Number(r.id),
-            question: r.question,
-            options: Array.isArray(r.options) ? r.options : [],
-            ownerName: r.owner_name || 'Owner',
-            avatarText: r.avatar_text || 'RX',
-            avatarUrl: r.avatar_url || null,
-            expiresAt: Number(r.expires_at),
-            votesByUser: mergedVotes
-          };
-          savePoll(poll);
-        }
-        renderPollBanner();
-      } catch (e) {
-        if (e.status === 404 || e.status === 400) cloudPollsSupported = false;
-        renderPollBanner();
-      }
-    }
-
+    function loadPoll() { try { return JSON.parse(localStorage.getItem(KEYS.poll) || 'null'); } catch { return null; } }
+    function savePoll(p) { try { localStorage.setItem(KEYS.poll, JSON.stringify(p)); } catch {} }
     function renderPollBanner() {
       const box = document.getElementById('pollBanner');
-      if (!box) return;
       const poll = loadPoll();
-      if (!poll || poll.expiresAt <= Date.now()) {
-        box.classList.remove('show');
-        return;
-      }
+      if (!poll || poll.expiresAt <= Date.now()) { box.classList.remove('show'); return; }
       box.classList.add('show');
-      const ownerName = poll.ownerName || 'Owner';
-      const ownerAv = getGlobalAvatar(ADMIN_EMAIL, ownerName);
-      applyAvatarElement(
-        document.getElementById('pollAvatar'),
-        poll.avatarText || ownerAv.text,
-        poll.avatarUrl || ownerAv.url,
-        'RX'
-      );
-      document.getElementById('pollOwnerName').textContent = ownerName;
+      applyAvatarEl(document.getElementById('pollAvatar'), poll.avatar || getOwnerAvatar(), 'RX');
+      document.getElementById('pollOwnerName').textContent = poll.ownerName || 'Owner';
       document.getElementById('pollQuestion').textContent = `📊 ${poll.question}`;
       document.getElementById('pollMeta').textContent = `Restante: ${formatCountdown(poll.expiresAt - Date.now())}`;
-
       const voterId = normEmail(currentEmail) || 'anon';
       const myVote = poll.votesByUser?.[voterId] ?? null;
-
       const optsEl = document.getElementById('pollOptions');
       optsEl.innerHTML = '';
       poll.options.forEach((opt, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'poll-vote-btn' + (myVote === i ? ' voted' : '');
-        btn.textContent = opt;
-        btn.onclick = () => votePoll(i);
-        optsEl.appendChild(btn);
+        const b = document.createElement('button');
+        b.className = 'poll-vote-btn' + (myVote === i ? ' voted' : '');
+        b.textContent = opt;
+        b.onclick = () => votePoll(i);
+        optsEl.appendChild(b);
       });
-
-      const counts = poll.options.map((label, i) => ({
-        label,
-        votes: Object.values(poll.votesByUser || {}).filter(v => v === i).length
-      })).sort((a, b) => b.votes - a.votes);
-
-      const maxVotes = counts.length ? counts[0].votes : 0;
-      const total = counts.reduce((acc, x) => acc + x.votes, 0);
-      const rankEl = document.getElementById('pollRanking');
-      rankEl.innerHTML = counts.map((c, idx) => {
+      const counts = poll.options.map((label, i) => ({ label, votes: Object.values(poll.votesByUser || {}).filter(v => v === i).length })).sort((a, b) => b.votes - a.votes);
+      const maxV = counts[0]?.votes || 0;
+      const total = counts.reduce((a, c) => a + c.votes, 0);
+      document.getElementById('pollRanking').innerHTML = counts.map((c, idx) => {
         const pct = total ? Math.round((c.votes / total) * 100) : 0;
-        const isLeader = total > 0 && c.votes === maxVotes;
-        const isLoser = total > 0 && c.votes < maxVotes;
-        const barPct = total > 0 ? (isLeader ? 100 : Math.max(8, pct)) : 0;
-        const stateClass = isLeader ? 'leader' : (isLoser ? 'loser' : '');
-        const medal = isLeader ? '👑 ' : `#${idx + 1} `;
-        return `
-          <div class="poll-rank-row ${stateClass}">
-            <div class="poll-rank-fill" style="width:${barPct}%;"></div>
-            <div class="poll-rank-content">
-              <span>${medal}${esc(c.label)}</span>
-              <span>${c.votes} voto${c.votes === 1 ? '' : 's'} (${pct}%)</span>
-            </div>
-          </div>`;
+        const leader = total > 0 && c.votes === maxV;
+        const loser = total > 0 && c.votes < maxV;
+        return `<div class="poll-rank-row ${leader ? 'leader' : loser ? 'loser' : ''}"><div class="poll-rank-fill" style="width:${total ? (leader ? 100 : Math.max(8, pct)) : 0}%;"></div><div class="poll-rank-content"><span>${leader ? '👑 ' : `#${idx + 1} `}${esc(c.label)}</span><span>${c.votes} (${pct}%)</span></div></div>`;
       }).join('');
     }
 
@@ -1395,1446 +762,171 @@ game.addLava(250, 145, 110, 20)`;
       poll.votesByUser = poll.votesByUser || {};
       poll.votesByUser[voterId] = optIdx;
       savePoll(poll);
-      adminChannel?.postMessage({ type: 'poll_sync', poll });
       renderPollBanner();
-
-      if (cloudPollsSupported) {
-        try {
-          await supabaseFetch('encuestas', {
-            method: 'PATCH',
-            query: `?id=eq.${encodeURIComponent(poll.id)}`,
-            body: { votes_by_user: poll.votesByUser }
-          });
-        } catch (e) {
-          if (e.status === 404 || e.status === 400) cloudPollsSupported = false;
-        }
-      }
+      adminChannel?.postMessage({ type: 'poll_sync', poll });
       try {
-        await supabaseFetch('chat', {
-          method: 'POST',
-          body: {
-            who: `📊 Voto · ${currentUser}`,
-            text: `__POLL_VOTE__:${JSON.stringify({ id: poll.id, voterId, optIdx })}`,
-            avatarText: currentAvatar.text || '📊',
-            avatarUrl: currentAvatar.url || null
-          }
-        });
+        await supabaseFetch('chat', { method: 'POST', body: { who: `📊 ${currentUser}`, text: `__POLL_VOTE__:${JSON.stringify({ id: poll.id, voterId, optIdx })}` } });
       } catch {}
     }
 
-    async function adminSendPoll() {
-      if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede enviar encuestas globales.', true); return; }
-      const question = document.getElementById('adminPollQuestion').value.trim();
-      if (!question) { setAdminStatus('Escribe la pregunta de la encuesta.', true); return; }
-      const rawOpts = [
-        document.getElementById('adminPollOpt1').value.trim(),
-        document.getElementById('adminPollOpt2').value.trim(),
-        document.getElementById('adminPollOpt3').value.trim()
-      ].filter(Boolean);
-      const options = rawOpts.length >= 2 ? rawOpts : ['Sí', 'No'];
-      const amt = document.getElementById('adminPollDuration').value;
-      const unit = document.getElementById('adminPollUnit').value;
-      const durationMs = durationToMs(amt, unit);
-      const ownerName = currentUser || 'Owner';
-      const poll = {
-        id: Date.now(),
-        question,
-        options,
-        ownerName,
-        avatarText: currentAvatar.text || 'RX',
-        avatarUrl: currentAvatar.url || null,
-        expiresAt: Date.now() + durationMs,
-        votesByUser: {}
-      };
-      savePoll(poll);
-      playGlobalSound();
-      adminChannel?.postMessage({ type: 'poll_sync', poll });
-      renderPollBanner();
-
-      let cloudOk = false;
-      if (cloudPollsSupported) {
-        try {
-          await supabaseFetch('encuestas', {
-            method: 'POST',
-            body: {
-              id: poll.id,
-              question: poll.question,
-              options: poll.options,
-              owner_name: poll.ownerName,
-              avatar_text: poll.avatarText,
-              avatar_url: poll.avatarUrl,
-              expires_at: poll.expiresAt,
-              votes_by_user: poll.votesByUser
-            }
-          });
-          cloudOk = true;
-        } catch (e) {
-          if (e.status === 404 || e.status === 400) cloudPollsSupported = false;
-        }
-      }
-      try {
-        await supabaseFetch('chat', {
-          method: 'POST',
-          body: {
-            who: `📊 Owner · ${ownerName}`,
-            text: `__POLL__:${JSON.stringify(poll)}`,
-            avatarText: poll.avatarText,
-            avatarUrl: poll.avatarUrl
-          }
-        });
-        cloudOk = true;
-      } catch {}
-
-      setAdminStatus(cloudOk
-        ? `Encuesta global enviada y visible para todos (${amt} ${unit}).`
-        : 'Encuesta mostrada local.');
-    }
-
-    function loadScheduledMsgs() {
-      try {
-        const arr = JSON.parse(localStorage.getItem(SCHEDULED_MSGS_KEY) || '[]');
-        return Array.isArray(arr) ? arr : [];
-      } catch { return []; }
-    }
-    function saveScheduledMsgs(arr) {
-      try { localStorage.setItem(SCHEDULED_MSGS_KEY, JSON.stringify(arr)); } catch {}
-    }
-
-    async function syncScheduledFromCloud() {
-      if (!cloudSchedSupported) {
-        renderScheduledBanner();
-        return;
-      }
-      try {
-        const rows = await supabaseFetch('programaciones', { query: '?select=*&order=target_at.asc' });
-        if (Array.isArray(rows) && rows.length) {
-          const list = rows.map(r => ({
-            id: r.id,
-            text: r.text,
-            ownerName: r.owner_name || 'Owner',
-            avatarText: r.avatar_text || 'RX',
-            avatarUrl: r.avatar_url || null,
-            targetAt: Number(r.target_at),
-            notified: Boolean(r.notified)
-          }));
-          saveScheduledMsgs(list);
-          renderScheduledBanner();
-          if (document.getElementById('adminModal').classList.contains('open')) renderScheduledList();
-        }
-      } catch (e) {
-        if (e.status === 404 || e.status === 400) cloudSchedSupported = false;
-        renderScheduledBanner();
-      }
-    }
-
+    function loadSched() { try { return JSON.parse(localStorage.getItem(KEYS.sched) || '[]'); } catch { return []; } }
+    function saveSched(arr) { try { localStorage.setItem(KEYS.sched, JSON.stringify(arr)); } catch {} }
     function renderScheduledBanner() {
       const box = document.getElementById('schedBanner');
-      if (!box) return;
-      const list = loadScheduledMsgs();
+      const list = loadSched();
       const active = list[0];
-      if (!active) {
-        box.classList.remove('show');
-        return;
-      }
+      if (!active) { box.classList.remove('show'); return; }
       box.classList.add('show');
-      const ownerAv = getGlobalAvatar(ADMIN_EMAIL, active.ownerName);
-      applyAvatarElement(
-        document.getElementById('schedBannerAv'),
-        active.avatarText || ownerAv.text,
-        active.avatarUrl || ownerAv.url,
-        'RX'
-      );
+      applyAvatarEl(document.getElementById('schedBannerAv'), active.avatar || getOwnerAvatar(), 'RX');
       document.getElementById('schedBannerName').textContent = active.ownerName || 'Owner';
       document.getElementById('schedBannerTitle').textContent = `⏱️ ${active.text}`;
       const rem = active.targetAt - Date.now();
-      document.getElementById('schedBannerTimer').textContent =
-        rem > 0 ? `Temporizador: ${formatCountdown(rem)}` : 'Temporizador: 00h 00m 00s · Activo';
+      document.getElementById('schedBannerTimer').textContent = rem > 0 ? `Temporizador: ${formatCountdown(rem)}` : 'Temporizador: 00h 00m 00s · Activo';
+    }
+
+    // --- Admin Actions ---
+    function setAdminStatus(msg, err = false) {
+      const el = document.getElementById('adminStatus');
+      el.style.color = err ? '#f87171' : '#4ade80';
+      el.textContent = msg;
+    }
+
+    async function adminBroadcastMessage() {
+      if (!isOwnerAdmin()) return setAdminStatus('Solo Owner.', true);
+      const text = document.getElementById('adminGlobalMsg').value.trim();
+      if (!text) return setAdminStatus('Escribe un anuncio.', true);
+      const dur = durationToMs(document.getElementById('adminGlobalSec').value, document.getElementById('adminGlobalUnit').value);
+      const av = getOwnerAvatar();
+      const id = Date.now();
+      showGlobalBanner(text, dur, currentUser, av, true, id);
+      adminChannel?.postMessage({ type: 'announcement', text, durationMs: dur, ownerName: currentUser, av, id });
+      renderChatMsg({ who: `📢 Owner · ${currentUser}`, text, avatar: av, isGlobal: true });
+      try {
+        await supabaseFetch('chat', { method: 'POST', body: { who: `📢 Owner · ${currentUser}`, text: `__BANNER__:${JSON.stringify({ id, text, dur, ownerName: currentUser, av })}` } });
+        setAdminStatus('Anuncio enviado globalmente.');
+      } catch (e) { setAdminStatus('Error Supabase: ' + e.message, true); }
+    }
+
+    async function adminSendPoll() {
+      if (!isOwnerAdmin()) return setAdminStatus('Solo Owner.', true);
+      const question = document.getElementById('adminPollQuestion').value.trim();
+      if (!question) return setAdminStatus('Escribe una pregunta.', true);
+      const options = [1, 2, 3].map(i => document.getElementById('adminPollOpt' + i).value.trim()).filter(Boolean);
+      const poll = {
+        id: Date.now(), question, options: options.length >= 2 ? options : ['Sí', 'No'],
+        ownerName: currentUser, avatar: getOwnerAvatar(),
+        expiresAt: Date.now() + durationToMs(document.getElementById('adminPollDuration').value, document.getElementById('adminPollUnit').value),
+        votesByUser: {}
+      };
+      savePoll(poll); renderPollBanner(); playGlobalSound();
+      adminChannel?.postMessage({ type: 'poll_sync', poll });
+      try {
+        await supabaseFetch('chat', { method: 'POST', body: { who: `📊 Owner · ${currentUser}`, text: `__POLL__:${JSON.stringify(poll)}` } });
+        setAdminStatus('Encuesta enviada globalmente.');
+      } catch (e) { setAdminStatus('Error Supabase: ' + e.message, true); }
+    }
+
+    async function adminScheduleMessage() {
+      if (!isOwnerAdmin()) return setAdminStatus('Solo Owner.', true);
+      const text = document.getElementById('adminSchedMsg').value.trim();
+      if (!text) return setAdminStatus('Escribe el mensaje.', true);
+      const item = {
+        id: String(Date.now()), text, ownerName: currentUser, avatar: getOwnerAvatar(),
+        targetAt: Date.now() + durationToMs(document.getElementById('adminSchedDelay').value, document.getElementById('adminSchedDelayUnit').value)
+      };
+      const list = [item, ...loadSched()];
+      saveSched(list); renderScheduledBanner(); renderScheduledList(); playGlobalSound();
+      adminChannel?.postMessage({ type: 'sched_sync', list });
+      try {
+        await supabaseFetch('chat', { method: 'POST', body: { who: `⏱️ Owner · ${currentUser}`, text: `__SCHED__:${JSON.stringify(item)}` } });
+        setAdminStatus('Programación enviada globalmente.');
+      } catch (e) { setAdminStatus('Error Supabase: ' + e.message, true); }
     }
 
     async function adminUnscheduleMessage() {
-      if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede desprogramar.', true); return; }
-      const list = loadScheduledMsgs();
-      if (!list.length) { setAdminStatus('No hay programación activa para quitar.', true); return; }
+      const list = loadSched();
+      if (!list.length) return;
       const removed = list.shift();
-      saveScheduledMsgs(list);
+      saveSched(list); renderScheduledBanner(); renderScheduledList();
       adminChannel?.postMessage({ type: 'sched_sync', list });
-      renderScheduledBanner();
-      renderScheduledList();
-
-      if (cloudSchedSupported) {
-        try {
-          await supabaseFetch('programaciones', { method: 'DELETE', query: `?id=eq.${encodeURIComponent(removed.id)}` });
-        } catch (e) {
-          if (e.status === 404 || e.status === 400) cloudSchedSupported = false;
-        }
-      }
-      try {
-        await supabaseFetch('chat', {
-          method: 'POST',
-          body: {
-            who: `⏱️ Owner · ${currentUser}`,
-            text: `__SCHED_CLEAR__:${removed.id}`,
-            avatarText: currentAvatar.text || '⏱️',
-            avatarUrl: currentAvatar.url || null
-          }
-        });
-      } catch {}
-      setAdminStatus('Programación quitada globalmente.');
+      try { await supabaseFetch('chat', { method: 'POST', body: { who: `⏱️ Owner · ${currentUser}`, text: `__SCHED_CLEAR__:${removed.id}` } }); } catch {}
     }
 
     function renderScheduledList() {
       const box = document.getElementById('adminScheduledList');
-      if (!box) return;
-      const list = loadScheduledMsgs();
-      if (!list.length) {
-        box.innerHTML = '<div style="font-size:11.5px;color:#94a3b8;">No hay programaciones activas.</div>';
-        return;
-      }
-      box.innerHTML = '';
-      list.forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'admin-row';
-        const rem = item.targetAt - Date.now();
-        row.innerHTML = `
-          <div style="font-size:11.5px;">
-            <strong>${esc(item.text)}</strong> · ${rem > 0 ? formatCountdown(rem) : 'Listo'}
-          </div>`;
-        const btn = document.createElement('button');
-        btn.className = 'mini-btn';
-        btn.textContent = 'Desprogramar';
-        btn.onclick = async () => {
-          const next = loadScheduledMsgs().filter(x => x.id !== item.id);
-          saveScheduledMsgs(next);
-          adminChannel?.postMessage({ type: 'sched_sync', list: next });
-          renderScheduledBanner();
-          renderScheduledList();
-          if (cloudSchedSupported) {
-            try { await supabaseFetch('programaciones', { method: 'DELETE', query: `?id=eq.${encodeURIComponent(item.id)}` }); } catch {}
-          }
-          try {
-            await supabaseFetch('chat', {
-              method: 'POST',
-              body: {
-                who: `⏱️ Owner · ${currentUser}`,
-                text: `__SCHED_CLEAR__:${item.id}`,
-                avatarText: currentAvatar.text || '⏱️',
-                avatarUrl: currentAvatar.url || null
-              }
-            });
-          } catch {}
-        };
-        row.appendChild(btn);
-        box.appendChild(row);
-      });
+      const list = loadSched();
+      box.innerHTML = list.map(i => `<div class="admin-row"><span><strong>${esc(i.text)}</strong> · ${formatCountdown(i.targetAt - Date.now())}</span></div>`).join('');
     }
 
-    async function adminScheduleMessage() {
-      if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede programar mensajes globales.', true); return; }
-      const text = document.getElementById('adminSchedMsg').value.trim();
-      if (!text) { setAdminStatus('Escribe el mensaje de la programación.', true); return; }
-      const delayAmt = document.getElementById('adminSchedDelay').value;
-      const delayUnit = document.getElementById('adminSchedDelayUnit').value;
-      const ownerName = currentUser || 'Owner';
-      const item = {
-        id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        text,
-        ownerName,
-        avatarText: currentAvatar.text || 'RX',
-        avatarUrl: currentAvatar.url || null,
-        targetAt: Date.now() + durationToMs(delayAmt, delayUnit),
-        notified: false
-      };
-      const list = loadScheduledMsgs();
-      list.unshift(item);
-      saveScheduledMsgs(list);
-      document.getElementById('adminSchedMsg').value = '';
-      playGlobalSound();
-      adminChannel?.postMessage({ type: 'sched_sync', list });
-      renderScheduledBanner();
-      renderScheduledList();
-
-      let cloudOk = false;
-      if (cloudSchedSupported) {
-        try {
-          await supabaseFetch('programaciones', {
-            method: 'POST',
-            body: {
-              id: item.id,
-              text: item.text,
-              owner_name: item.ownerName,
-              avatar_text: item.avatarText,
-              avatar_url: item.avatarUrl,
-              target_at: item.targetAt,
-              notified: false
-            }
-          });
-          cloudOk = true;
-        } catch (e) {
-          if (e.status === 404 || e.status === 400) cloudSchedSupported = false;
-        }
-      }
-      try {
-        await supabaseFetch('chat', {
-          method: 'POST',
-          body: {
-            who: `⏱️ Owner · ${ownerName}`,
-            text: `__SCHED__:${JSON.stringify(item)}`,
-            avatarText: item.avatarText,
-            avatarUrl: item.avatarUrl
-          }
-        });
-        cloudOk = true;
-      } catch {}
-
-      setAdminStatus(cloudOk
-        ? `Programación global enviada y visible para todos (${delayAmt} ${delayUnit}).`
-        : 'Programación local lista.');
-    }
-
-    async function dispatchGlobalAnnouncement(text, durationMs, ownerName, avatarText, avatarUrl) {
-      const expiresAt = Date.now() + Math.max(1000, Number(durationMs) || 8000);
-      const payload = { text, ownerName, avatarText, avatarUrl, expiresAt };
-      try { localStorage.setItem(GLOBAL_ANNOUNCEMENT_KEY, JSON.stringify(payload)); } catch {}
-      showGlobalBanner(text, durationMs, true, ownerName, avatarText, avatarUrl);
-      adminChannel?.postMessage({ type: 'announcement', text, durationMs, ownerName, avatarText, avatarUrl });
-
-      const chatPayload = {
-        who: `📢 Owner · ${ownerName}`,
-        text,
-        avatarText,
-        avatarUrl,
-        isGlobal: true
-      };
-      renderChatMsg(chatPayload);
-      channel?.postMessage(chatPayload);
-      try {
-        await supabaseFetch('chat', { method: 'POST', body: { who: chatPayload.who, text: chatPayload.text, avatarText, avatarUrl } });
-      } catch (e) {
-        console.warn('No se pudo guardar anuncio en Supabase:', e.message);
-      }
-    }
-
-    setInterval(() => {
-      const now = Date.now();
-      const list = loadScheduledMsgs();
-      let changed = false;
-      list.forEach(item => {
-        if (!item.notified && item.targetAt <= now) {
-          item.notified = true;
-          changed = true;
-          playGlobalSound();
-        }
-      });
-      if (changed) saveScheduledMsgs(list);
-      renderScheduledBanner();
-      if (document.getElementById('adminModal').classList.contains('open')) renderScheduledList();
-      renderPollBanner();
-      syncGlobalBrandLogo();
-    }, 1000);
-
-    function refreshBalanceFromStorage() {
-      if (!accountKey) return;
-      const prefs = loadAccountPrefs(accountKey);
-      const savedBal = Number(prefs.balance);
-      if (Number.isFinite(savedBal)) {
-        balance = savedBal;
-        document.getElementById('balanceVal').textContent = balance;
-        renderSaveSummary();
-      }
-    }
-
-    if (adminChannel) {
-      adminChannel.onmessage = ev => {
-        const data = ev.data || {};
-        if (data.type === 'announcement' && data.text) {
-          showGlobalBanner(data.text, data.durationMs || (data.seconds ? data.seconds * 1000 : 8000), true, data.ownerName || 'Owner', data.avatarText, data.avatarUrl);
-          renderChatMsg({
-            who: `📢 Owner · ${data.ownerName || 'Owner'}`,
-            text: data.text,
-            avatarText: data.avatarText || 'RX',
-            avatarUrl: data.avatarUrl || null,
-            isGlobal: true
-          });
-        } else if (data.type === 'poll_sync' && data.poll) {
-          savePoll(data.poll);
-          renderPollBanner();
-        } else if (data.type === 'sched_sync' && Array.isArray(data.list)) {
-          saveScheduledMsgs(data.list);
-          renderScheduledBanner();
-          if (document.getElementById('adminModal').classList.contains('open')) renderScheduledList();
-        } else if (data.type === 'balance_sync') {
-          if (!data.targetEmail || normEmail(data.targetEmail) === normEmail(currentEmail)) {
-            refreshBalanceFromStorage();
-          }
-        } else if (data.type === 'admin_sync') {
-          syncAdminButton();
-          if (document.getElementById('adminModal').classList.contains('open')) renderAdminPanelData();
-        } else if (data.type === 'avatar_sync' && data.email && data.avatar) {
-          saveGlobalAvatar(data.email, data.avatar);
-          renderPollBanner();
-          renderScheduledBanner();
-        } else if (data.type === 'clear_chat') {
-          pageChatList.innerHTML = '';
-        }
-      };
-    }
-
-    window.addEventListener('storage', e => {
-      if (e.key === GLOBAL_POLL_KEY) renderPollBanner();
-      if (e.key === SCHEDULED_MSGS_KEY) { renderScheduledBanner(); renderScheduledList(); }
-      if (e.key === GLOBAL_AVATARS_KEY) { syncGlobalBrandLogo(); renderPollBanner(); renderScheduledBanner(); }
-      if (e.key === accountKey) refreshBalanceFromStorage();
-      if (e.key === DELEGATED_ADMINS_KEY) syncAdminButton();
-      if (e.key === ALL_GAMES_KEY || e.key === ALL_GAMES_BACKUP_KEY) renderGames();
-    });
-
-    function setAdminStatus(msg, isErr = false) {
-      const el = document.getElementById('adminStatus');
-      if (!el) return;
-      el.style.color = isErr ? '#f87171' : '#4ade80';
-      el.textContent = msg;
-    }
-
-    function openAdminPanel() {
-      if (!isAuthorizedAdmin()) return;
-      syncAdminButton();
-      renderAdminPanelData();
-      renderScheduledList();
-      setAdminStatus('');
-      document.getElementById('adminModal').classList.add('open');
-    }
-    function closeAdminPanel() {
-      document.getElementById('adminModal').classList.remove('open');
-    }
-
-    function renderAdminPanelData() {
-      const users = getRealUsers();
-      const delegated = getDelegatedAdmins();
-
-      const grantSel = document.getElementById('adminGrantSelect');
-      const candidates = users.filter(u => normEmail(u.email) !== ADMIN_EMAIL);
-      grantSel.innerHTML = candidates.length
-        ? candidates.map(u => `<option value="${esc(u.email)}">${esc(u.username)} (${esc(u.email)})${delegated.includes(normEmail(u.email)) ? ' · ADMIN' : ''}</option>`).join('')
-        : '<option value="">No hay otros usuarios reales</option>';
-
-      const dl = document.getElementById('adminRealUsersList');
-      dl.innerHTML = users.map(u => `<option value="${esc(u.username)}"></option><option value="${esc(u.email)}"></option>`).join('');
-
-      const uBox = document.getElementById('adminUsersList');
-      uBox.innerHTML = users.length ? '' : '<div style="font-size:12px;color:#94a3b8;">No hay usuarios registrados todavía.</div>';
-      users.forEach(u => {
-        const cleanE = normEmail(u.email);
-        const isOwner = cleanE === ADMIN_EMAIL;
-        const isDel = delegated.includes(cleanE);
-        const prefs = loadAccountPrefs(accountKeyForEmail(cleanE));
-        const bal = Number.isFinite(Number(prefs.balance)) ? Number(prefs.balance) : MIN_BALANCE;
-        const row = document.createElement('div');
-        row.className = 'admin-row';
-        row.innerHTML = `
-          <div>
-            <div style="font-size:12.5px;font-weight:800;">${esc(u.username)} ${isOwner ? '· OWNER' : (isDel ? '· ADMIN' : '')}</div>
-            <div style="font-size:11px;color:#94a3b8;">${esc(cleanE)} · Saldo: 💷 ${bal}</div>
-          </div>`;
-        const actions = document.createElement('div');
-        actions.style.display = 'flex';
-        actions.style.gap = '6px';
-        const btn = document.createElement('button');
-        btn.className = 'mini-btn';
-        btn.textContent = 'Seleccionar';
-        btn.onclick = () => { document.getElementById('adminTargetUser').value = u.username; };
-        actions.appendChild(btn);
-
-        if (isOwnerAdmin() && !isOwner) {
-          const btnAdm = document.createElement('button');
-          btnAdm.className = 'mini-btn';
-          btnAdm.textContent = isDel ? 'Quitar admin' : 'Dar admin';
-          btnAdm.onclick = () => isDel ? adminRevokeAdmin(cleanE) : adminGrantAdmin(cleanE);
-          actions.appendChild(btnAdm);
-        }
-        row.appendChild(actions);
-        uBox.appendChild(row);
-      });
-
-      const games = loadAllGames();
-      const gBox = document.getElementById('adminGamesList');
-      gBox.innerHTML = games.length ? '' : '<div style="font-size:12px;color:#94a3b8;">No hay juegos publicados.</div>';
-      games.forEach(g => {
-        const row = document.createElement('div');
-        row.className = 'admin-row';
-        row.innerHTML = `
-          <div style="flex:1;min-width:175px;">
-            <input type="text" value="${esc(g.title)}" data-gid="${g.id}" class="adm-game-title" style="padding:6px 8px;font-size:12px;margin-bottom:4px;" />
-            <input type="text" value="${esc(g.desc || '')}" data-gid="${g.id}" class="adm-game-desc" placeholder="Descripción..." style="padding:5px 8px;font-size:11.5px;" />
-          </div>
-          <input type="number" min="0" value="${Number(g.price) || 0}" data-gid="${g.id}" class="adm-game-price" style="width:74px;padding:6px 8px;font-size:12px;" title="Precio" />
-          <select data-gid="${g.id}" class="adm-game-priv" style="width:92px;padding:6px;font-size:12px;">
-            <option value="no" ${!g.privateServer ? 'selected' : ''}>Público</option>
-            <option value="yes" ${g.privateServer ? 'selected' : ''}>Privado</option>
-          </select>
-          <select data-gid="${g.id}" class="adm-game-pub" style="width:92px;padding:6px;font-size:12px;">
-            <option value="yes" ${g.published !== false ? 'selected' : ''}>Visible</option>
-            <option value="no" ${g.published === false ? 'selected' : ''}>Oculto</option>
-          </select>
-          <button class="mini-btn" type="button" onclick="adminSaveGame(${g.id})">Guardar</button>
-          <button class="mini-btn" type="button" onclick="adminCloneGame(${g.id})">Clonar</button>
-          <button class="mini-btn" type="button" onclick="adminTestGame(${g.id})">Probar</button>
-          <button class="mini-btn" type="button" onclick="adminDeleteGame(${g.id})">Borrar</button>
-        `;
-        gBox.appendChild(row);
-      });
-    }
-
-    function adminGrantAdmin(explicitEmail = '') {
-      if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede dar admin.', true); return; }
-      const targetEmail = normEmail(explicitEmail || document.getElementById('adminGrantSelect').value);
-      if (!targetEmail || targetEmail === ADMIN_EMAIL) { setAdminStatus('Elige un usuario válido.', true); return; }
-      const next = [...getDelegatedAdmins(), targetEmail];
-      saveDelegatedAdmins(next);
-      addNotificationForEmail(targetEmail, 'admin', 'Te dieron acceso al Panel de Control (sin mensajes globales).');
-      adminChannel?.postMessage({ type: 'admin_sync' });
-      renderAdminPanelData();
-      setAdminStatus(`Admin otorgado a ${targetEmail} (sin permiso de mensajes globales).`);
-    }
-
-    function adminRevokeAdmin(targetEmail) {
-      if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede quitar admin.', true); return; }
-      const clean = normEmail(targetEmail);
-      const next = getDelegatedAdmins().filter(e => e !== clean);
-      saveDelegatedAdmins(next);
-      adminChannel?.postMessage({ type: 'admin_sync' });
-      renderAdminPanelData();
-      setAdminStatus(`Admin quitado a ${clean}.`);
-    }
-
-    async function adminBroadcastMessage() {
-      if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede enviar mensajes globales.', true); return; }
-      const text = document.getElementById('adminGlobalMsg').value.trim();
-      const amt = document.getElementById('adminGlobalSec').value;
-      const unit = document.getElementById('adminGlobalUnit').value;
-      if (!text) { setAdminStatus('Escribe un mensaje.', true); return; }
-      const durationMs = durationToMs(amt, unit);
-      const ownerName = currentUser || 'Owner';
-      const avatarText = currentAvatar.text || 'RX';
-      const avatarUrl = currentAvatar.url || null;
-      await dispatchGlobalAnnouncement(text, durationMs, ownerName, avatarText, avatarUrl);
-      setAdminStatus(`Owner · ${ownerName} enviado (${amt} ${unit}).`);
-    }
-
-    function adminGiveSelfCoins() {
-      if (!isAuthorizedAdmin()) return;
-      const amt = Number(document.getElementById('adminSelfCoins').value) || 0;
-      balance = Math.max(0, balance + amt);
-      document.getElementById('balanceVal').textContent = balance;
-      saveAccountPrefs({ balance });
-      renderSaveSummary();
-      setAdminStatus(`Te agregaste 💷 ${amt}. Saldo actual: 💷 ${balance}.`);
-    }
-
-    function adminGiveAllCoins() {
-      if (!isAuthorizedAdmin()) return;
-      const amt = Number(document.getElementById('adminAllCoins').value) || 0;
-      const users = getRealUsers();
-      users.forEach(u => {
-        const key = accountKeyForEmail(u.email);
-        const prefs = loadAccountPrefs(key);
-        const cur = Number.isFinite(Number(prefs.balance)) ? Number(prefs.balance) : MIN_BALANCE;
-        const nextBal = Math.max(0, cur + amt);
-        try { localStorage.setItem(key, JSON.stringify({ ...prefs, balance: nextBal })); } catch {}
-        addNotificationForEmail(u.email, 'admin', `El administrador te envió 💷 ${amt}.`);
-      });
-      refreshBalanceFromStorage();
-      adminChannel?.postMessage({ type: 'balance_sync' });
-      renderAdminPanelData();
-      setAdminStatus(`Se enviaron 💷 ${amt} a ${users.length} usuario(s) reales.`);
-    }
-
-    function findRealUserByQuery(query) {
-      const q = String(query || '').trim().toLowerCase();
-      if (!q) return null;
-      const users = getRealUsers();
-      return (
-        users.find(u => normEmail(u.email) === q) ||
-        users.find(u => String(u.username || '').toLowerCase() === q) ||
-        users.find(u => String(u.username || '').toLowerCase().includes(q) || normEmail(u.email).includes(q)) ||
-        null
-      );
-    }
-
-    function adminGiveUserCoins() {
-      if (!isAuthorizedAdmin()) return;
-      const query = document.getElementById('adminTargetUser').value;
-      const amt = Number(document.getElementById('adminTargetCoins').value) || 0;
-      const target = findRealUserByQuery(query);
-      if (!target) { setAdminStatus('No se encontró ese usuario real.', true); return; }
-
-      const key = accountKeyForEmail(target.email);
-      const prefs = loadAccountPrefs(key);
-      const cur = Number.isFinite(Number(prefs.balance)) ? Number(prefs.balance) : MIN_BALANCE;
-      const nextBal = Math.max(0, cur + amt);
-      try { localStorage.setItem(key, JSON.stringify({ ...prefs, balance: nextBal })); } catch {}
-      addNotificationForEmail(target.email, 'admin', `Recibiste 💷 ${amt} del panel de control.`);
-      if (normEmail(target.email) === normEmail(currentEmail)) refreshBalanceFromStorage();
-      adminChannel?.postMessage({ type: 'balance_sync', targetEmail: target.email });
-      renderAdminPanelData();
-      setAdminStatus(`Listo: ${target.username} (${target.email}) ahora tiene 💷 ${nextBal}.`);
-    }
-
-    function adminSaveGame(id) {
-      if (!isAuthorizedAdmin()) return;
-      const titleInp = document.querySelector(`.adm-game-title[data-gid="${id}"]`);
-      const descInp = document.querySelector(`.adm-game-desc[data-gid="${id}"]`);
-      const priceInp = document.querySelector(`.adm-game-price[data-gid="${id}"]`);
-      const privSel = document.querySelector(`.adm-game-priv[data-gid="${id}"]`);
-      const pubSel = document.querySelector(`.adm-game-pub[data-gid="${id}"]`);
-      const list = loadAllGames();
-      const idx = list.findIndex(g => String(g.id) === String(id));
-      if (idx < 0) return;
-
-      const newTitle = (titleInp?.value || '').trim() || list[idx].title;
-      const newDesc = (descInp?.value || '').trim();
-      const newPrice = Math.max(0, Number(priceInp?.value) || 0);
-      const newPriv = privSel?.value === 'yes';
-      const newPub = pubSel?.value !== 'no';
-      list[idx] = { ...list[idx], title: newTitle, desc: newDesc, price: newPrice, privateServer: newPriv, published: newPub };
-      saveAllGames(list);
-      gamesChannel?.postMessage({ type: 'sync' });
-      renderGames();
-      renderAdminPanelData();
-      setAdminStatus(`Juego "${newTitle}" actualizado.`);
-    }
-
-    function adminCloneGame(id) {
-      if (!isAuthorizedAdmin()) return;
-      const list = loadAllGames();
-      const src = list.find(g => String(g.id) === String(id));
-      if (!src) return;
-      const copy = { ...src, id: Date.now(), title: `${src.title} (Copia)` };
-      list.unshift(copy);
-      saveAllGames(list);
-      gamesChannel?.postMessage({ type: 'sync' });
-      renderGames();
-      renderAdminPanelData();
-      setAdminStatus(`Juego clonado: "${copy.title}".`);
-    }
-
-    function adminTestGame(id) {
-      if (!isAuthorizedAdmin()) return;
-      const g = loadAllGames().find(x => String(x.id) === String(id));
-      if (g) openGame(g);
-    }
-
-    function adminBulkGames(mode) {
-      if (!isAuthorizedAdmin()) return;
-      const list = loadAllGames().map(g => {
-        if (mode === 'free') return { ...g, price: 0 };
-        if (mode === 'hide') return { ...g, published: false };
-        if (mode === 'show') return { ...g, published: true };
-        return g;
-      });
-      saveAllGames(list);
-      gamesChannel?.postMessage({ type: 'sync' });
-      renderGames();
-      renderAdminPanelData();
-      setAdminStatus('Acción masiva aplicada a todos los juegos.');
-    }
-
-    function adminDeleteGame(id) {
-      if (!isAuthorizedAdmin()) return;
-      deleteGame(id);
-      renderAdminPanelData();
-      setAdminStatus('Juego eliminado.');
-    }
-
-    function adminClearChat() {
-      if (!isAuthorizedAdmin()) return;
-      pageChatList.innerHTML = '';
-      adminChannel?.postMessage({ type: 'clear_chat' });
-      setAdminStatus('Chat global limpiado.');
-    }
-
-    function adminResetAllBalances() {
-      if (!isAuthorizedAdmin()) return;
-      const users = getRealUsers();
-      users.forEach(u => {
-        const key = accountKeyForEmail(u.email);
-        const prefs = loadAccountPrefs(key);
-        try { localStorage.setItem(key, JSON.stringify({ ...prefs, balance: MIN_BALANCE })); } catch {}
-      });
-      refreshBalanceFromStorage();
-      adminChannel?.postMessage({ type: 'balance_sync' });
-      renderAdminPanelData();
-      setAdminStatus(`Saldos reseteados a 💷 ${MIN_BALANCE}.`);
-    }
-
-    function getNotifications() {
-      const prefs = loadAccountPrefs(accountKey);
-      return Array.isArray(prefs.notifications) ? prefs.notifications : [];
-    }
-    function addNotification(type, text, extra = {}) {
-      if (!accountKey) return;
-      const list = getNotifications();
-      list.unshift({
-        id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        type,
-        text,
-        unread: true,
-        time: new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }),
-        ...extra
-      });
-      saveAccountPrefs({ notifications: list.slice(0, 50) });
-      updateNotifBadge();
-    }
-    function addNotificationForEmail(targetEmail, type, text, extra = {}) {
-      if (!targetEmail) return;
-      const key = accountKeyForEmail(targetEmail);
-      const prefs = loadAccountPrefs(key);
-      const list = Array.isArray(prefs.notifications) ? prefs.notifications : [];
-      list.unshift({
-        id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        type,
-        text,
-        unread: true,
-        time: new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }),
-        ...extra
-      });
-      try { localStorage.setItem(key, JSON.stringify({ ...prefs, notifications: list.slice(0, 50) })); } catch {}
-      if (normEmail(targetEmail) === normEmail(currentEmail)) updateNotifBadge();
-    }
-    function updateNotifBadge() {
-      const unread = getNotifications().filter(n => n.unread).length;
-      const badge = document.getElementById('notifBadge');
-      if (badge) badge.textContent = String(unread);
-    }
-    function openNotifications() {
-      const list = getNotifications().map(n => ({ ...n, unread: false }));
-      saveAccountPrefs({ notifications: list });
-      updateNotifBadge();
-      renderNotifications();
-      document.getElementById('notifModal').classList.add('open');
-    }
-    function closeNotifications() { document.getElementById('notifModal').classList.remove('open'); }
-    function clearNotifications() {
-      saveAccountPrefs({ notifications: [] });
-      updateNotifBadge();
-      renderNotifications();
-    }
-    function acceptFriendRequest(notifId, fromEmail, fromName) {
-      if (fromEmail) {
-        const friends = getFriends();
-        if (!friends.some(f => f.email === fromEmail)) {
-          friends.push({ username: fromName || fromEmail, email: fromEmail });
-          saveAccountPrefs({ friends });
-          updateFriendsLabel();
-          renderSaveSummary();
-        }
-      }
-      const list = getNotifications().map(n => n.id === notifId ? { ...n, type: 'info', text: `Aceptaste la solicitud de amistad de ${fromName || fromEmail}.` } : n);
-      saveAccountPrefs({ notifications: list });
-      renderNotifications();
-    }
-    function rejectFriendRequest(notifId, fromName) {
-      const list = getNotifications().map(n => n.id === notifId ? { ...n, type: 'info', text: `Rechazaste la solicitud de amistad de ${fromName || 'usuario'}.` } : n);
-      saveAccountPrefs({ notifications: list });
-      renderNotifications();
-    }
-    function renderNotifications() {
-      const box = document.getElementById('notifList');
-      const list = getNotifications();
-      if (!list.length) {
-        box.innerHTML = '<div style="font-size:13px;color:var(--muted);padding:8px 0;">No tienes notificaciones todavía.</div>';
-        return;
-      }
-      box.innerHTML = '';
-      list.forEach(n => {
-        const row = document.createElement('div');
-        row.className = 'result-row';
-        row.innerHTML = `
-          <div>
-            <div style="font-size:13px;font-weight:800;">${esc(n.text)}</div>
-            <div style="font-size:11px;color:var(--muted);">${esc(n.time || '')}</div>
-          </div>`;
-        if (n.type === 'friend_request') {
-          const actions = document.createElement('div');
-          actions.style.display = 'flex';
-          actions.style.gap = '6px';
-          const bYes = document.createElement('button');
-          bYes.className = 'mini-btn';
-          bYes.textContent = 'Aceptar';
-          bYes.onclick = () => acceptFriendRequest(n.id, n.fromEmail, n.fromName);
-          const bNo = document.createElement('button');
-          bNo.className = 'mini-btn';
-          bNo.textContent = 'No';
-          bNo.onclick = () => rejectFriendRequest(n.id, n.fromName);
-          actions.appendChild(bYes);
-          actions.appendChild(bNo);
-          row.appendChild(actions);
-        }
-        box.appendChild(row);
-      });
-    }
-
-    function openCreatorProfile(creatorName, creatorEmail) {
-      const name = creatorName || 'Jugador';
-      const email = creatorEmail || '';
-      const friends = getFriends();
-      const isMe = email && email === currentEmail;
-      const isFriend = email ? friends.some(f => f.email === email) : friends.some(f => f.username === name);
-      const games = loadAllGames().filter(g => g.published !== false && (email ? g.creatorEmail === email : g.creator === name));
-
-      document.getElementById('creatorModalTitle').textContent = name;
-      const body = document.getElementById('creatorModalBody');
-      body.innerHTML = `
-        <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">
-          Creador: <strong>${esc(name)}</strong>${email ? ` · ${esc(email)}` : ''}
-        </div>
-        <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">Juegos publicados (${games.length})</div>
-        ${games.map(g => `<div class="save-history-item"><strong>${esc(g.title)}</strong> · ${g.price > 0 ? '💷 ' + g.price : 'Gratis'}</div>`).join('') || '<div style="font-size:12px;color:var(--muted);">Sin juegos listados.</div>'}
-        <div id="creatorActionRow" style="display:flex;gap:8px;margin-top:14px;"></div>
-      `;
-      const actionRow = document.getElementById('creatorActionRow');
-      if (isMe) {
-        actionRow.innerHTML = '<div style="font-size:12.5px;color:var(--muted);">Este es tu perfil.</div>';
-      } else if (isFriend) {
-        actionRow.innerHTML = '<div style="font-size:12.5px;font-weight:800;color:#16a34a;">Ya es tu amigo.</div>';
-      } else {
-        const btnAdd = document.createElement('button');
-        btnAdd.className = 'auth-submit';
-        btnAdd.textContent = 'Agregar';
-        btnAdd.onclick = () => {
-          sendFriendRequest({ username: name, email });
-          btnAdd.textContent = 'Solicitud enviada';
-          btnAdd.disabled = true;
-        };
-        const btnNo = document.createElement('button');
-        btnAdd.style.flex = '1';
-        btnNo.className = 'mini-btn';
-        btnNo.style.padding = '12px 16px';
-        btnNo.textContent = 'No';
-        btnNo.onclick = closeCreatorModal;
-        actionRow.appendChild(btnAdd);
-        actionRow.appendChild(btnNo);
-      }
-      document.getElementById('creatorModal').classList.add('open');
-    }
-    function closeCreatorModal() { document.getElementById('creatorModal').classList.remove('open'); }
-
-    function sendFriendRequest(targetUser) {
-      if (!targetUser || !targetUser.email || targetUser.email === currentEmail) return;
-      addNotificationForEmail(
-        targetUser.email,
-        'friend_request',
-        `${currentUser} te envió una solicitud de amistad. ¿Aceptar?`,
-        { fromEmail: currentEmail, fromName: currentUser }
-      );
-      addNotification('info', `Enviaste solicitud de amistad a ${targetUser.username}.`);
-    }
-
-    function getPurchasedGames() {
-      const prefs = loadAccountPrefs(accountKey);
-      return Array.isArray(prefs.purchasedGames) ? prefs.purchasedGames : [];
-    }
-    function hasPurchasedGame(gameId) {
-      return getPurchasedGames().includes(String(gameId));
-    }
-    function markGamePurchased(gameId) {
-      const list = getPurchasedGames();
-      const key = String(gameId);
-      if (!list.includes(key)) {
-        list.push(key);
-        saveAccountPrefs({ purchasedGames: list, balance });
-      }
-    }
-
-    function enterAppWithSession(username, email) {
-      currentEmail = normEmail(email);
-      accountKey = accountKeyForEmail(currentEmail);
-      const prefs = loadAccountPrefs(accountKey);
-      currentUser = prefs.username || username;
-      const savedBal = Number(prefs.balance);
-      balance = Number.isFinite(savedBal) ? savedBal : MIN_BALANCE;
-      document.getElementById('balanceVal').textContent = balance;
-
-      try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
-      registerRealUser(currentUser, currentEmail);
-      syncAdminButton();
-      syncGlobalBrandLogo();
-      refreshUserLabels();
-      updateFriendsLabel();
-      updateNotifBadge();
-
-      if (prefs.avatarUrl) applyAvatar(prefs.avatarUrl, true, false);
-      else applyAvatar(prefs.avatarPreset || currentUser.charAt(0).toUpperCase() || 'U', false, false);
-      if (prefs.wallValue) setWallpaper(prefs.wallValue, Boolean(prefs.wallIsImage), false);
-      else setWallpaper('#ffffff', false, false);
-
-      renderSaveSummary();
-      document.getElementById('authScreen').classList.add('hidden');
-      document.getElementById('appShell').classList.add('active');
-      renderPollBanner();
-      renderScheduledBanner();
-      syncPollFromCloud();
-      syncScheduledFromCloud();
-      renderGames();
-      loadCloudChat();
-    }
-
-    function getFriends() {
-      const prefs = loadAccountPrefs(accountKey);
-      return Array.isArray(prefs.friends) ? prefs.friends : [];
-    }
-    function updateFriendsLabel() {
-      const friends = getFriends();
-      const el = document.getElementById('friendCount');
-      if (!friends.length) el.textContent = '0 amigos añadidos';
-      else {
-        const last = friends[friends.length - 1];
-        el.textContent = `${friends.length} amigo${friends.length === 1 ? '' : 's'} añadido${friends.length === 1 ? '' : 's'} · Último: ${last.username}`;
-      }
-    }
-    function addFriendReal(userObj) {
-      if (!userObj || userObj.email === currentEmail) return;
-      sendFriendRequest(userObj);
-      renderFriendResults();
-      renderGlobalSearch();
-    }
-
-    function openFriendSearch() {
-      document.getElementById('friendSearchInput').value = '';
-      document.getElementById('friendModal').classList.add('open');
-      renderFriendResults();
-    }
-    function closeFriendSearch() { document.getElementById('friendModal').classList.remove('open'); }
-
-    function renderFriendResults() {
-      const q = (document.getElementById('friendSearchInput').value || '').trim().toLowerCase();
-      const box = document.getElementById('friendResults');
-      const friends = getFriends();
-      const users = getRealUsers().filter(u =>
-        u.email !== currentEmail &&
-        (!q || u.username.toLowerCase().includes(q) || u.email.toLowerCase().includes(q))
-      );
-
-      if (!users.length) {
-        box.innerHTML = '<div style="font-size:12.5px;color:var(--muted);padding:8px 0;">No hay usuarios reales que coincidan.</div>';
-        return;
-      }
-
-      box.innerHTML = '';
-      users.forEach(u => {
-        const isFriend = friends.some(f => f.email === u.email);
-        const row = document.createElement('div');
-        row.className = 'result-row';
-        row.innerHTML = `<div><div style="font-size:13.5px;font-weight:800;">${esc(u.username)}</div><div style="font-size:11.5px;color:var(--muted);">${esc(u.email)}</div></div>`;
-        const btn = document.createElement('button');
-        btn.className = 'mini-btn';
-        btn.textContent = isFriend ? 'Amigo' : 'Añadir';
-        btn.disabled = isFriend;
-        btn.onclick = () => { addFriendReal(u); btn.textContent = 'Enviada'; btn.disabled = true; };
-        row.appendChild(btn);
-        box.appendChild(row);
-      });
-    }
-
-    function openGlobalSearch() {
-      document.getElementById('globalSearchInput').value = '';
-      document.getElementById('globalSearchModal').classList.add('open');
-      renderGlobalSearch();
-    }
-    function closeGlobalSearch() { document.getElementById('globalSearchModal').classList.remove('open'); }
-
-    function renderGlobalSearch() {
-      const q = (document.getElementById('globalSearchInput').value || '').trim().toLowerCase();
-      const box = document.getElementById('globalSearchResults');
-      const users = getRealUsers().filter(u =>
-        !q || u.username.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)
-      );
-      const games = loadAllGames().filter(g =>
-        g.published !== false &&
-        (!q || g.title.toLowerCase().includes(q) || (g.creator || '').toLowerCase().includes(q))
-      );
-      const friends = getFriends();
-
-      box.innerHTML = `<div style="font-size:12px;font-weight:900;margin-bottom:4px;">Usuarios (${users.length})</div>`;
-      if (!users.length) {
-        box.insertAdjacentHTML('beforeend', '<div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Sin usuarios.</div>');
-      } else {
-        users.forEach(u => {
-          const isMe = u.email === currentEmail;
-          const isFriend = friends.some(f => f.email === u.email);
-          const row = document.createElement('div');
-          row.className = 'result-row';
-          row.innerHTML = `<div><div style="font-size:13px;font-weight:800;">${esc(u.username)}</div><div style="font-size:11px;color:var(--muted);">${esc(u.email)}</div></div>`;
-          const btn = document.createElement('button');
-          btn.className = 'mini-btn';
-          btn.textContent = isMe ? 'Tú' : (isFriend ? 'Amigo' : 'Añadir');
-          btn.disabled = isMe || isFriend;
-          btn.onclick = () => { addFriendReal(u); btn.textContent = 'Enviada'; btn.disabled = true; };
-          row.appendChild(btn);
-          box.appendChild(row);
-        });
-      }
-
-      box.insertAdjacentHTML('beforeend', `<div style="font-size:12px;font-weight:900;margin:12px 0 4px;">Juegos (${games.length})</div>`);
-      if (!games.length) {
-        box.insertAdjacentHTML('beforeend', '<div style="font-size:12px;color:var(--muted);">Sin juegos.</div>');
-      } else {
-        games.forEach(g => {
-          const row = document.createElement('div');
-          row.className = 'result-row';
-          row.innerHTML = `<div><div style="font-size:13px;font-weight:800;">${esc(g.title)}</div><div style="font-size:11px;color:var(--muted);">Por ${esc(g.creator)}</div></div>`;
-          const btn = document.createElement('button');
-          btn.className = 'mini-btn';
-          btn.textContent = 'Jugar';
-          btn.onclick = () => { closeGlobalSearch(); handleGameClick(g); };
-          row.appendChild(btn);
-          box.appendChild(row);
-        });
-      }
-    }
-
-    function renderSaveSummary() {
-      const prefs = loadAccountPrefs(accountKey);
-      const history = Array.isArray(prefs.gameSaves) ? prefs.gameSaves : [];
-      const friends = Array.isArray(prefs.friends) ? prefs.friends : [];
-      const bought = Array.isArray(prefs.purchasedGames) ? prefs.purchasedGames : [];
-      const box = document.getElementById('saveSummary');
-      if (!box) return;
-
-      let html = `
-        <div class="save-line"><strong>Cuenta:</strong> ${esc(currentUser)} (${esc(currentEmail)})</div>
-        <div class="save-line"><strong>Saldo:</strong> 💷 ${balance} · <strong>Amigos:</strong> ${friends.length} · <strong>Comprados:</strong> ${bought.length}</div>
-        <div class="save-line"><strong>Partidas guardadas:</strong> ${history.length}</div>
-      `;
-      if (history.length) {
-        history.slice(0, 6).forEach(h => {
-          html += `<div class="save-history-item"><strong>${esc(h.title)}</strong> · Jugado ${h.plays} vez/veces · Mejor puntaje: ${h.bestScore} · Última salida: ${esc(h.lastExit)}</div>`;
-        });
-      } else {
-        html += `<div class="save-line" style="color:var(--muted);">Al salir de un juego, tu progreso se guarda aquí automáticamente.</div>`;
-      }
-      box.innerHTML = html;
-    }
-
-    function isFullHtmlScript(raw) {
-      const s = String(raw || '').trim().toLowerCase();
-      return s.includes('<!doctype') || s.includes('<html') || (s.includes('<canvas') && s.includes('<script'));
-    }
-    function looksLikeLuaScript(raw) {
-      const s = String(raw || '');
-      return /(^|\n)\s*local\s+/m.test(s) || /\b(then|elseif|end)\b/.test(s) || /--\[\[/.test(s) || /(^|\n)\s*--/m.test(s);
-    }
-    function luaToGameJs(rawLua) {
-      let code = String(rawLua || '');
-      code = code.replace(/--\[\[[\s\S]*?\]\]/g, '');
-      code = code.replace(/--.*$/gm, '');
-      code = code.replace(/\bnot\s+/g, '!');
-      code = code.replace(/~=/g, '!==');
-      code = code.replace(/\band\b/g, '&&');
-      code = code.replace(/\bor\b/g, '||');
-      code = code.replace(/\.\./g, '+');
-      code = code.replace(/^\s*local\s+/gm, 'let ');
-      code = code.replace(/function\s+([A-Za-z0-9_]+)\s*\(([^)]*)\)/g, 'function $1($2) {');
-      code = code.replace(/if\s+(.+?)\s+then\b/g, 'if ($1) {');
-      code = code.replace(/\belseif\s+(.+?)\s+then\b/g, '} else if ($1) {');
-      code = code.replace(/\belse\b/g, '} else {');
-      code = code.replace(/\bend\b/g, '}');
-      code = code.replace(/\bprint\s*\(/g, 'game.log(');
-      return code;
-    }
-    function sanitizeEmbedHtml(rawHtml) {
-      return String(rawHtml || '')
-        .replace(/<\/html>\s*[\s\S]*$/i, '</html>')
-        .replace(/localStorage\.getItem\(['"]crownAdminUntil['"]\)/g, '0')
-        .replace(/localStorage\.setItem\(['"]crownAdminUntil['"],\s*String\(expiresAt\)\)/g, 'void 0');
-    }
-
-    function compileScriptToWorld(rawScript) {
-      const raw = String(rawScript || '');
-      if (isFullHtmlScript(raw)) {
-        return {
-          mode: 'html', isHtmlGame: true, htmlDoc: sanitizeEmbedHtml(raw),
-          speed: 6, playerColor: '#38bdf8', bgColor: '#070b14',
-          spawn: { x: 60, y: 60 }, blocks: [], coins: [], lavas: []
-        };
-      }
-      const luaMode = looksLikeLuaScript(raw);
-      const execCode = luaMode ? luaToGameJs(raw) : raw;
-      const world = {
-        mode: luaMode ? 'lua-bridge' : 'js-game',
-        isHtmlGame: false, htmlDoc: '',
-        speed: 6, playerColor: '#38bdf8', bgColor: '#070b14',
-        spawn: { x: 60, y: 60 }, blocks: [], coins: [], lavas: []
-      };
-      const api = {
-        get speed() { return world.speed; },
-        set speed(v) { const n = Number(v); if (Number.isFinite(n) && n > 0) world.speed = Math.min(20, Math.max(2, n)); },
-        get playerColor() { return world.playerColor; },
-        set playerColor(v) { if (v) world.playerColor = String(v); },
-        get bgColor() { return world.bgColor; },
-        set bgColor(v) { if (v) world.bgColor = String(v); },
-        setSpawn(x, y) { world.spawn = { x: Number(x) || 60, y: Number(y) || 60 }; },
-        addBlock(x, y, w, h) { world.blocks.push({ x: Number(x) || 100, y: Number(y) || 100, w: Number(w) || 80, h: Number(h) || 22 }); },
-        addCoin(x, y) { world.coins.push({ x: Number(x) || 150, y: Number(y) || 100, w: 24, h: 24 }); },
-        addLava(x, y, w, h) { world.lavas.push({ x: Number(x) || 220, y: Number(y) || 160, w: Number(w) || 90, h: Number(h) || 22 }); },
-        log() {}
-      };
-      try { new Function('game', execCode)(api); } catch { world.blocks.push({ x: 110, y: 110, w: 90, h: 22 }); }
-      if (!world.coins.length) world.coins.push({ x: 200, y: 100, w: 24, h: 24 });
-      return world;
-    }
-
-    function drawPreviewWorld(world) {
-      const c = document.getElementById('previewCanvas');
-      const f = document.getElementById('previewFrame');
-      if (world.isHtmlGame) {
-        c.style.display = 'none';
-        f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-        f.style.display = 'block';
-        f.srcdoc = world.htmlDoc;
-        return;
-      }
-      f.style.display = 'none'; f.srcdoc = ''; c.style.display = 'block';
-      const ctx = c.getContext('2d');
-      c.width = c.clientWidth || 360; c.height = c.clientHeight || 170;
-      ctx.fillStyle = world.bgColor || '#070b14'; ctx.fillRect(0, 0, c.width, c.height);
-      for (const b of world.blocks) { ctx.fillStyle = '#475569'; ctx.fillRect(b.x, b.y, b.w, b.h); }
-      for (const l of world.lavas) { ctx.fillStyle = '#ef4444'; ctx.fillRect(l.x, l.y, l.w, l.h); }
-      for (const cn of world.coins) { ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(cn.x + 12, cn.y + 12, 11, 0, Math.PI * 2); ctx.fill(); }
-      ctx.fillStyle = world.playerColor || '#38bdf8';
-      ctx.beginPath(); ctx.arc(world.spawn.x, world.spawn.y, 13, 0, Math.PI * 2); ctx.fill();
-    }
-
-    function compileAndPreview(launchPlay = false) {
-      const raw = document.getElementById('studioScript').value;
-      const world = compileScriptToWorld(raw);
-      drawPreviewWorld(world);
-      document.getElementById('scriptStatus').textContent =
-        world.isHtmlGame ? 'Modo HTML · iframe activo' : `Modo ${world.mode} · ${world.blocks.length} bloques · ${world.coins.length} monedas`;
-      if (launchPlay) openGame({ id: 'preview', title: 'Prueba de Script', creator: currentUser, price: 0, privateServer: false, world });
-    }
-
-    function openStudio() { document.getElementById('studioModal').classList.add('open'); compileAndPreview(false); }
-    function closeStudio() { document.getElementById('studioModal').classList.remove('open'); }
-
-    function togglePriceField() {
-      const isPaid = document.getElementById('pubPaid').value === 'yes';
-      document.getElementById('pubPriceField').style.display = isPaid ? 'flex' : 'none';
-      if (!isPaid) document.getElementById('pubPrice').value = '0';
-    }
-
-    function openPublishModal() {
-      pubImageData = null;
-      document.getElementById('pubImgPreview').style.backgroundImage = 'none';
-      document.getElementById('pubImgPreview').textContent = 'Sin imagen';
-      document.getElementById('pubImgFile').value = '';
-      document.getElementById('pubName').value = '';
-      document.getElementById('pubDesc').value = '';
-      document.getElementById('pubPrivate').value = 'no';
-      document.getElementById('pubPaid').value = 'no';
-      document.getElementById('pubPrice').value = '10';
-      togglePriceField();
-      document.getElementById('pubError').textContent = '';
-      document.getElementById('publishModal').classList.add('open');
-    }
-    function closePublishModal() { document.getElementById('publishModal').classList.remove('open'); }
-
-    function handlePubImage(ev) {
-      const file = ev.target.files?.[0]; if (!file) return;
-      const r = new FileReader();
-      r.onload = () => {
-        pubImageData = r.result;
-        const prev = document.getElementById('pubImgPreview');
-        prev.style.backgroundImage = `url("${r.result}")`; prev.textContent = '';
-      };
-      r.readAsDataURL(file);
-    }
-
-    async function confirmCreateGame() {
-      const name = document.getElementById('pubName').value.trim();
-      const desc = document.getElementById('pubDesc').value.trim();
-      const privateServer = document.getElementById('pubPrivate').value === 'yes';
-      const isPaid = document.getElementById('pubPaid').value === 'yes';
-      const price = isPaid ? Math.max(1, Number(document.getElementById('pubPrice').value) || 1) : 0;
-      const err = document.getElementById('pubError');
-      if (!name) { err.textContent = 'Escribe el nombre del juego.'; return; }
-
-      const script = document.getElementById('studioScript').value;
-      const world = compileScriptToWorld(script);
-      const gameObj = {
-        id: Date.now(), title: name, desc, image: pubImageData,
-        privateServer, price, script, world,
-        creator: currentUser, creatorEmail: currentEmail, published: true
-      };
-      const list = loadAllGames();
-      list.unshift(gameObj);
-      try {
-        saveAllGames(list);
-      } catch {
-        gameObj.image = null;
-        saveAllGames(list);
-      }
-
-      try {
-        await supabaseFetch('juegos', { method: 'POST', body: gameObj });
-      } catch (e) {
-        console.warn('No se pudo guardar en Supabase:', e.message);
-      }
-
-      addNotification('publish', `Publicaste el juego "${name}".`);
-      gamesChannel?.postMessage({ type: 'sync' });
-      closePublishModal();
-      closeStudio();
-
-      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.view-card').forEach(v => v.classList.remove('active'));
-      document.querySelector('.nav-item[data-view="inicio"]')?.classList.add('active');
-      document.getElementById('view-inicio').classList.add('active');
-      renderGames();
-    }
-
-    function handleGameClick(g) {
-      const price = Number(g.price) || 0;
-      if (price <= 0 || hasPurchasedGame(g.id) || isAuthorizedAdmin()) {
-        openGame(g);
-        return;
-      }
-      pendingBuyGame = g;
-      const unit = price === 1 ? 'peso' : 'pesos';
-      document.getElementById('buyText').textContent = `Este juego cuesta ${price} ${unit} (💷 ${price}). ¿Quieres comprarlo?`;
-      document.getElementById('buySubText').textContent = `Tu saldo actual: 💷 ${balance} · Solo se paga una vez.`;
-      document.getElementById('buyError').textContent = '';
-      document.getElementById('confirmBuyBtn').onclick = () => {
-        if (balance < price) {
-          document.getElementById('buyError').textContent = 'No tienes suficientes monedas 💷.';
-          return;
-        }
-        balance = Math.max(0, balance - price);
-        document.getElementById('balanceVal').textContent = balance;
-        saveAccountPrefs({ balance });
-        markGamePurchased(g.id);
-        addNotification('purchase', `Has pagado el juego "${g.title}".`);
-        closeBuyModal();
-        renderGames();
-        renderSaveSummary();
-        openGame(g);
-      };
-      document.getElementById('buyModal').classList.add('open');
-    }
-    function closeBuyModal() {
-      pendingBuyGame = null;
-      document.getElementById('buyModal').classList.remove('open');
-    }
-
-    function renderGamesLocal() {
-      const grid = document.getElementById('gamesGrid');
-      const myListEl = document.getElementById('myGamesList');
-      const all = loadAllGames();
-      const published = all.filter(g => g.published !== false);
-
-      if (!published.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1;font-size:13px;color:var(--muted);">Aún no hay juegos publicados. Toca ••• → Crear.</div>';
-      } else {
-        grid.innerHTML = '';
-        published.forEach(g => {
-          const card = document.createElement('div');
-          card.className = 'game-card';
-          const bgStyle = g.image
-            ? `background-image:url("${g.image}");`
-            : `background:linear-gradient(135deg,#0f172a,${g.world?.playerColor || '#2563eb'});`;
-          const bought = hasPurchasedGame(g.id);
-          const priceTxt = g.price > 0
-            ? (bought ? `Pagado · 💷 ${g.price}` : `💷 ${g.price}`)
-            : 'Gratis';
-          const privTxt = g.privateServer ? ' · Privado' : '';
-          card.innerHTML = `
-            <div class="game-banner" style="${bgStyle}"><span>${esc(priceTxt)}${esc(privTxt)}</span></div>
-            <div class="game-body">
-              <div class="game-title">${esc(g.title)}</div>
-              <div class="game-meta">Por <span class="creator-link" data-creator="${esc(g.creator || 'Jugador')}" data-email="${esc(g.creatorEmail || '')}">${esc(g.creator || 'Jugador')}</span></div>
-              ${g.desc ? `<div class="game-desc">${esc(g.desc)}</div>` : ''}
-            </div>`;
-          const link = card.querySelector('.creator-link');
-          if (link) {
-            link.onclick = ev => {
-              ev.stopPropagation();
-              openCreatorProfile(link.dataset.creator, link.dataset.email);
-            };
-          }
-          card.onclick = () => handleGameClick(g);
-          grid.appendChild(card);
-        });
-      }
-
-      const mine = all.filter(g => g.creatorEmail && g.creatorEmail === currentEmail);
-      myListEl.innerHTML = mine.length ? '' : '<div style="font-size:12.5px;color:var(--muted);margin-top:6px;">No tienes juegos en tu perfil todavía.</div>';
-      mine.forEach(g => {
-        const row = document.createElement('div');
-        row.className = 'my-game-row';
-        row.innerHTML = `
-          <div>
-            <div style="font-size:13.5px;font-weight:800;">${esc(g.title)}</div>
-            <div style="font-size:11.5px;color:var(--muted);">${g.price > 0 ? '💷 ' + g.price : 'Gratis'} · ${g.privateServer ? 'Privado' : 'Público'}</div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button class="mini-btn" onclick="playGameById(${g.id})">Jugar</button>
-            <button class="mini-btn" onclick="deleteGame(${g.id})">Borrar</button>
-          </div>`;
-        myListEl.appendChild(row);
-      });
-    }
-
-    function renderGames() {
-      renderGamesLocal();
-      syncGamesFromCloud();
-    }
-
-    function playGameById(id) { const g = loadAllGames().find(x => String(x.id) === String(id)); if (g) handleGameClick(g); }
-
-    async function deleteGame(id) {
-      const next = loadAllGames().filter(x => String(x.id) !== String(id));
-      try {
-        localStorage.setItem(ALL_GAMES_KEY, JSON.stringify(next));
-        localStorage.setItem(ALL_GAMES_BACKUP_KEY, JSON.stringify(next.map(g => ({ ...g, image: null }))));
-      } catch {}
-      try {
-        await supabaseFetch('juegos', { method: 'DELETE', query: `?id=eq.${encodeURIComponent(id)}` });
-      } catch (e) {
-        console.warn('No se pudo borrar en Supabase:', e.message);
-      }
-      gamesChannel?.postMessage({ type: 'sync' });
-      renderGamesLocal();
-    }
-
-    if (gamesChannel) gamesChannel.onmessage = () => renderGames();
-
-    function refreshUserLabels() {
-      document.getElementById('homeUsername').textContent = currentUser;
-      document.getElementById('profileMeta').textContent = `${currentUser} · ${currentEmail}`;
-      document.getElementById('editUsername').value = currentUser;
-    }
-
-    document.getElementById('loginForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const username = document.getElementById('loginUsername').value.trim();
-      const email = normEmail(document.getElementById('loginEmail').value);
-      const pass = document.getElementById('loginPassword').value.trim();
-      const err = document.getElementById('authError');
-      if (!username) { err.textContent = 'El usuario es obligatorio.'; return; }
-      if (!email || !email.includes('@') || !email.includes('.')) { err.textContent = 'Ingresa un correo válido.'; return; }
-      if (!pass) { err.textContent = 'La contraseña es obligatoria.'; return; }
-
-      err.textContent = '';
-      enterAppWithSession(username, email);
-    });
-
-    function saveUsername() {
-      const val = document.getElementById('editUsername').value.trim(); if (!val) return;
-      currentUser = val;
-      registerRealUser(currentUser, currentEmail);
-      refreshUserLabels();
-      saveAccountPrefs({ username: currentUser });
-      renderSaveSummary();
-    }
-    function toggleProfileEditor() { document.getElementById('profileEditor').classList.toggle('open'); }
-    function applyAvatar(textOrUrl, isUrl = false, persist = true) {
-      currentAvatar = isUrl ? { text: '', url: textOrUrl } : { text: textOrUrl, url: null };
-      [document.getElementById('profilePic'), document.getElementById('homePic'), document.getElementById('navAv')].forEach(el => {
-        applyAvatarElement(el, currentAvatar.text, currentAvatar.url, currentUser.charAt(0).toUpperCase() || 'U');
-      });
-      if (currentEmail) saveGlobalAvatar(currentEmail, currentAvatar);
-      if (persist) {
-        saveAccountPrefs(isUrl ? { avatarUrl: textOrUrl, avatarPreset: null } : { avatarPreset: textOrUrl, avatarUrl: null });
-        adminChannel?.postMessage({ type: 'avatar_sync', email: currentEmail, avatar: currentAvatar });
-        if (currentEmail) {
-          supabaseFetch('chat', {
-            method: 'POST',
-            body: {
-              who: `🖼️ Avatar · ${currentUser}`,
-              text: `__AVATAR__:${JSON.stringify({ email: currentEmail, avatar: currentAvatar })}`,
-              avatarText: currentAvatar.text || 'RX',
-              avatarUrl: currentAvatar.url || null
-            }
-          }).catch(() => {});
-        }
-      }
-      syncGlobalBrandLogo();
-      renderPollBanner();
-      renderScheduledBanner();
-    }
-    function setAvatarPreset(val) { applyAvatar(val, false, true); }
-    function uploadAvatar(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => applyAvatar(r.result, true, true); r.readAsDataURL(f); }
-    function setWallpaper(val, isImg = false, persist = true) {
-      const shell = document.getElementById('appShell');
-      if (isImg) { shell.style.backgroundImage = val.startsWith('data:') ? `url("${val}")` : val; shell.style.backgroundColor = '#ffffff'; }
-      else { shell.style.backgroundImage = 'none'; shell.style.backgroundColor = val; }
-      if (persist) saveAccountPrefs({ wallValue: val, wallIsImage: isImg });
-    }
-    function uploadWallpaper(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setWallpaper(r.result, true, true); r.readAsDataURL(f); }
-
+    // --- Chat & Bus Universal ---
     function renderChatMsg(msg) {
       const item = document.createElement('div');
       item.className = 'chat-item' + (msg.isGlobal ? ' global-msg' : '');
       const av = document.createElement('div'); av.className = 'chat-av';
-      applyAvatarElement(av, msg.avatarText || 'RX', msg.avatarUrl || null, 'RX');
+      applyAvatarEl(av, msg.avatar || { text: msg.avatarText || 'RX', url: msg.avatarUrl || null }, 'RX');
       const body = document.createElement('div');
       body.innerHTML = `<div class="chat-who">${esc(msg.who)}</div><div class="chat-txt">${esc(msg.text)}</div>`;
       item.appendChild(av); item.appendChild(body);
-      pageChatList.appendChild(item); pageChatList.scrollTop = pageChatList.scrollHeight;
+      pageChatList.appendChild(item);
+      pageChatList.scrollTop = pageChatList.scrollHeight;
     }
 
-    function processControlChatRow(r) {
-      const txt = String(r.text || '');
-      if (txt.startsWith('__POLL__:')) {
+    function processControlRow(r) {
+      const t = String(r.text || '');
+      if (t.startsWith('__BANNER__:')) {
         try {
-          const p = JSON.parse(txt.slice(9));
-          const cur = loadPoll();
-          if (!cur || Number(p.id) >= Number(cur.id)) {
-            savePoll({ ...p, votesByUser: { ...(p.votesByUser || {}), ...(cur && Number(cur.id) === Number(p.id) ? cur.votesByUser : {}) } });
-            renderPollBanner();
+          const d = JSON.parse(t.slice(11));
+          if (d.av) saveGlobalAvatar(ADMIN_EMAIL, d.av);
+          const lastId = localStorage.getItem(KEYS.lastBannerId);
+          if (String(d.id) !== String(lastId) && (Date.now() - Number(d.id)) < Math.max(d.dur || 10000, 15000)) {
+            showGlobalBanner(d.text, d.dur || 10000, d.ownerName || 'Owner', d.av, true, d.id);
           }
+          renderChatMsg({ who: `📢 Owner · ${d.ownerName || 'Owner'}`, text: d.text, avatar: d.av, isGlobal: true });
         } catch {}
         return true;
       }
-      if (txt.startsWith('__POLL_VOTE__:')) {
+      if (t.startsWith('__POLL__:')) {
         try {
-          const v = JSON.parse(txt.slice(14));
+          const p = JSON.parse(t.slice(9));
+          if (p.avatar) saveGlobalAvatar(ADMIN_EMAIL, p.avatar);
+          const cur = loadPoll();
+          const mergedVotes = (cur && Number(cur.id) === Number(p.id)) ? { ...(p.votesByUser || {}), ...(cur.votesByUser || {}) } : (p.votesByUser || {});
+          savePoll({ ...p, votesByUser: mergedVotes });
+          renderPollBanner();
+        } catch {}
+        return true;
+      }
+      if (t.startsWith('__POLL_VOTE__:')) {
+        try {
+          const v = JSON.parse(t.slice(14));
           const cur = loadPoll();
           if (cur && Number(cur.id) === Number(v.id)) {
             cur.votesByUser = cur.votesByUser || {};
             cur.votesByUser[v.voterId] = v.optIdx;
-            savePoll(cur);
-            renderPollBanner();
+            savePoll(cur); renderPollBanner();
           }
         } catch {}
         return true;
       }
-      if (txt.startsWith('__SCHED__:')) {
+      if (t.startsWith('__SCHED__:')) {
         try {
-          const s = JSON.parse(txt.slice(10));
-          const list = loadScheduledMsgs();
-          if (!list.some(x => String(x.id) === String(s.id))) {
-            list.unshift(s);
-            saveScheduledMsgs(list);
-            renderScheduledBanner();
-          }
+          const s = JSON.parse(t.slice(10));
+          if (s.avatar) saveGlobalAvatar(ADMIN_EMAIL, s.avatar);
+          const list = loadSched();
+          if (!list.some(x => String(x.id) === String(s.id))) { list.unshift(s); saveSched(list); renderScheduledBanner(); }
         } catch {}
         return true;
       }
-      if (txt.startsWith('__SCHED_CLEAR__:')) {
-        const id = txt.slice(16).trim();
-        const next = loadScheduledMsgs().filter(x => String(x.id) !== id);
-        saveScheduledMsgs(next);
+      if (t.startsWith('__SCHED_CLEAR__:')) {
+        const id = t.slice(16).trim();
+        saveSched(loadSched().filter(x => String(x.id) !== id));
         renderScheduledBanner();
         return true;
       }
-      if (txt.startsWith('__AVATAR__:')) {
+      if (t.startsWith('__AVATAR__:')) {
         try {
-          const a = JSON.parse(txt.slice(11));
-          if (a.email && a.avatar) {
-            saveGlobalAvatar(a.email, a.avatar);
-            renderPollBanner();
-            renderScheduledBanner();
-          }
+          const a = JSON.parse(t.slice(11));
+          if (a.email && a.avatar) { saveGlobalAvatar(a.email, a.avatar); renderPollBanner(); renderScheduledBanner(); }
         } catch {}
         return true;
       }
@@ -2843,200 +935,278 @@ game.addLava(250, 145, 110, 20)`;
 
     async function loadCloudChat() {
       try {
-        const rows = await supabaseFetch('chat', { query: '?select=*&order=id.asc&limit=100' });
-        if (Array.isArray(rows) && rows.length) {
-          pageChatList.innerHTML = '';
-          rows.forEach(r => {
-            if (processControlChatRow(r)) return;
-            renderChatMsg({ ...r, isGlobal: String(r.who || '').startsWith('📢 Owner') });
-          });
-          syncGlobalBrandLogo();
-        }
-      } catch (e) {
-        console.warn('Supabase chat sync:', e.message);
-      }
+        const rows = await supabaseFetch('chat', { query: '?select=*&order=id.asc&limit=120' });
+        if (!Array.isArray(rows)) return;
+        const freshRows = rows.filter(r => !seenChatIds.has(r.id));
+        if (!freshRows.length && pageChatList.children.length) return;
+        rows.forEach(r => seenChatIds.add(r.id));
+        pageChatList.innerHTML = '';
+        rows.forEach(r => {
+          if (processControlRow(r)) return;
+          renderChatMsg({ who: r.who, text: r.text, avatar: { text: r.avatarText || r.avatartext || 'RX', url: r.avatarUrl || r.avatarurl || null } });
+        });
+        syncGlobalBrandLogo();
+      } catch (e) { console.warn('Chat sync:', e.message); }
     }
 
     async function sendPageChat() {
-      const inp = document.getElementById('pageChatInput'); const txt = inp.value.trim(); if (!txt) return;
-      const payload = { who: currentUser, text: txt, avatarText: currentAvatar.text || currentUser.charAt(0).toUpperCase() || 'U', avatarUrl: currentAvatar.url };
-      renderChatMsg(payload);
-      channel?.postMessage(payload);
+      const inp = document.getElementById('pageChatInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
       inp.value = '';
-      try {
-        await supabaseFetch('chat', { method: 'POST', body: payload });
-      } catch (e) {
-        console.warn('No se pudo enviar chat a Supabase:', e.message);
-      }
-    }
-    if (channel) channel.onmessage = ev => ev.data?.text && renderChatMsg(ev.data);
-
-    let playLoopId = null;
-    const playState = { x: 60, y: 60, score: 0, keys: {}, coins: [] };
-
-    function mountHtmlInModal(htmlDoc) {
-      const modal = document.getElementById('playModal');
-      let frame = document.getElementById('htmlGameFrame');
-      if (!frame) {
-        frame = document.createElement('iframe');
-        frame.id = 'htmlGameFrame';
-        frame.style.cssText = 'flex:1;width:100%;height:100%;border:none;background:#070b14;touch-action:none;';
-        modal.insertBefore(frame, document.getElementById('playCanvas'));
-      }
-      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-      document.getElementById('playCanvas').style.display = 'none';
-      document.querySelector('.play-controls').style.display = 'none';
-      frame.style.display = 'block';
-      frame.srcdoc = sanitizeEmbedHtml(htmlDoc);
-      frame.onload = () => { try { frame.contentWindow?.focus(); } catch {} };
+      renderChatMsg({ who: currentUser, text: txt, avatar: currentAvatar });
+      channel?.postMessage({ who: currentUser, text: txt, avatar: currentAvatar });
+      try { await supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: txt } }); } catch {}
     }
 
-    function openGame(g) {
-      const world = g.world || compileScriptToWorld(g.script || '');
-      activeGameSession = { id: g.id || g.title, title: g.title || 'Juego', startedAt: Date.now() };
-      document.getElementById('playTitle').textContent = g.title;
-      document.getElementById('playMeta').textContent = `by ${g.creator}${g.privateServer ? ' · Privado' : ''}`;
-      document.getElementById('playModal').classList.add('open');
+    // --- Perfil & Auth ---
+    function accountKeyForEmail(email) { return 'rox_shit_private_' + encodeURIComponent(normEmail(email)); }
+    function loadPrefs(k = accountKey) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } }
+    function savePrefs(patch) { if (accountKey) try { localStorage.setItem(accountKey, JSON.stringify({ ...loadPrefs(), ...patch })); } catch {} }
 
-      if (world.isHtmlGame && world.htmlDoc) {
-        cancelAnimationFrame(playLoopId);
-        mountHtmlInModal(world.htmlDoc);
-        return;
+    function applyAvatar(textOrUrl, isUrl = false, persist = true) {
+      currentAvatar = isUrl ? { text: '', url: textOrUrl } : { text: textOrUrl, url: null };
+      ['profilePic', 'homePic', 'navAv'].forEach(id => applyAvatarEl(document.getElementById(id), currentAvatar, currentUser[0] || 'U'));
+      if (currentEmail) saveGlobalAvatar(currentEmail, currentAvatar);
+      if (persist) {
+        savePrefs(isUrl ? { avatarUrl: textOrUrl, avatarPreset: null } : { avatarPreset: textOrUrl, avatarUrl: null });
+        adminChannel?.postMessage({ type: 'avatar_sync', email: currentEmail, avatar: currentAvatar });
+        supabaseFetch('chat', { method: 'POST', body: { who: `🖼️ ${currentUser}`, text: `__AVATAR__:${JSON.stringify({ email: currentEmail, avatar: currentAvatar })}` } }).catch(() => {});
       }
+      renderPollBanner(); renderScheduledBanner();
+    }
 
-      const frame = document.getElementById('htmlGameFrame');
-      if (frame) { frame.style.display = 'none'; frame.srcdoc = ''; }
-      document.getElementById('playCanvas').style.display = 'block';
-      document.querySelector('.play-controls').style.display = 'flex';
+    function enterAppWithSession(username, email) {
+      currentEmail = normEmail(email);
+      accountKey = accountKeyForEmail(currentEmail);
+      const prefs = loadPrefs();
+      currentUser = prefs.username || username;
+      balance = Number.isFinite(Number(prefs.balance)) ? Number(prefs.balance) : MIN_BALANCE;
+      document.getElementById('balanceVal').textContent = balance;
+      document.getElementById('homeUsername').textContent = currentUser;
+      document.getElementById('profileMeta').textContent = `${currentUser} · ${currentEmail}`;
+      document.getElementById('editUsername').value = currentUser;
 
-      const sp = world.spawn || { x: 60, y: 60 };
-      playState.x = sp.x; playState.y = sp.y; playState.score = 0;
-      playState.coins = (world.coins || []).map(o => ({ ...o, taken: false }));
+      let users = [];
+      try { users = JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch {}
+      const idx = users.findIndex(u => normEmail(u.email) === currentEmail);
+      if (idx >= 0) users[idx] = { username: currentUser, email: currentEmail }; else users.push({ username: currentUser, email: currentEmail });
+      try { localStorage.setItem(KEYS.users, JSON.stringify(users)); } catch {}
 
-      const c = document.getElementById('playCanvas');
+      if (prefs.avatarUrl) applyAvatar(prefs.avatarUrl, true, false);
+      else applyAvatar(prefs.avatarPreset || (isOwnerAdmin() ? 'RX' : currentUser[0].toUpperCase()), false, false);
+      if (prefs.wallValue) setWallpaper(prefs.wallValue, Boolean(prefs.wallIsImage), false);
+
+      document.getElementById('adminPanelBtn').classList.toggle('visible', isAuthorizedAdmin());
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.add('active');
+      renderPollBanner(); renderScheduledBanner(); renderGames(); loadCloudChat(); renderSaveSummary();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      unlockAudio();
+      const u = document.getElementById('loginUsername').value.trim();
+      const em = normEmail(document.getElementById('loginEmail').value);
+      const p = document.getElementById('loginPassword').value.trim();
+      const err = document.getElementById('authError');
+      if (!u || !em.includes('@') || !p) { err.textContent = 'Completa usuario, correo y contraseña.'; return; }
+      err.textContent = '';
+      enterAppWithSession(u, em);
+    });
+
+    function logoutSession() {
+      savePrefs({ username: currentUser, balance });
+      document.getElementById('appShell').classList.remove('active');
+      document.getElementById('authScreen').classList.remove('hidden');
+    }
+
+    function toggleProfileEditor() { document.getElementById('profileEditor').classList.toggle('open'); }
+    function saveUsername() { currentUser = document.getElementById('editUsername').value.trim() || currentUser; savePrefs({ username: currentUser }); document.getElementById('homeUsername').textContent = currentUser; }
+    function setAvatarPreset(v) { applyAvatar(v, false, true); }
+    function uploadAvatar(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => applyAvatar(r.result, true, true); r.readAsDataURL(f); }
+    function setWallpaper(val, isImg, persist = true) {
+      const s = document.getElementById('appShell');
+      s.style.backgroundImage = isImg ? (val.startsWith('data:') ? `url("${val}")` : val) : 'none';
+      s.style.backgroundColor = isImg ? '#ffffff' : val;
+      if (persist) savePrefs({ wallValue: val, wallIsImage: isImg });
+    }
+    function uploadWallpaper(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setWallpaper(r.result, true, true); r.readAsDataURL(f); }
+
+    // --- Admin Panel ---
+    function openAdminPanel() {
+      if (!isAuthorizedAdmin()) return;
+      const users = (() => { try { return JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch { return []; } })();
+      document.getElementById('adminGrantSelect').innerHTML = users.filter(u => normEmail(u.email) !== ADMIN_EMAIL).map(u => `<option value="${esc(u.email)}">${esc(u.username)} (${esc(u.email)})</option>`).join('') || '<option value="">Sin usuarios</option>';
+      document.getElementById('adminRealUsersList').innerHTML = users.map(u => `<option value="${esc(u.username)}"></option><option value="${esc(u.email)}"></option>`).join('');
+      document.getElementById('adminUsersList').innerHTML = users.map(u => `<div class="admin-row"><span><strong>${esc(u.username)}</strong> · ${esc(u.email)}</span><button class="mini-btn" onclick="document.getElementById('adminTargetUser').value='${esc(u.username)}'">Elegir</button></div>`).join('');
+      renderScheduledList();
+      renderAdminGames();
+      document.getElementById('adminModal').classList.add('open');
+    }
+    function closeAdminPanel() { document.getElementById('adminModal').classList.remove('open'); }
+    function adminGrantAdmin() {
+      const em = normEmail(document.getElementById('adminGrantSelect').value);
+      if (!em) return;
+      const next = [...new Set([...getDelegatedAdmins(), em])];
+      localStorage.setItem(KEYS.admins, JSON.stringify(next));
+      setAdminStatus(`Admin dado a ${em}`);
+    }
+    function adminGiveSelfCoins() { balance += Number(document.getElementById('adminSelfCoins').value) || 0; document.getElementById('balanceVal').textContent = balance; savePrefs({ balance }); setAdminStatus(`Saldo: 💷 ${balance}`); }
+    function adminGiveAllCoins() {
+      const amt = Number(document.getElementById('adminAllCoins').value) || 0;
+      const users = (() => { try { return JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch { return []; } })();
+      users.forEach(u => { const k = accountKeyForEmail(u.email); const p = loadPrefs(k); localStorage.setItem(k, JSON.stringify({ ...p, balance: (Number(p.balance) || MIN_BALANCE) + amt })); });
+      balance += amt; document.getElementById('balanceVal').textContent = balance;
+      setAdminStatus(`Enviados 💷 ${amt} a todos.`);
+    }
+    function adminGiveUserCoins() {
+      const q = document.getElementById('adminTargetUser').value.trim().toLowerCase();
+      const amt = Number(document.getElementById('adminTargetCoins').value) || 0;
+      const users = (() => { try { return JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch { return []; } })();
+      const t = users.find(u => normEmail(u.email) === q || u.username.toLowerCase() === q);
+      if (!t) return setAdminStatus('Usuario no encontrado.', true);
+      const k = accountKeyForEmail(t.email); const p = loadPrefs(k);
+      localStorage.setItem(k, JSON.stringify({ ...p, balance: (Number(p.balance) || MIN_BALANCE) + amt }));
+      if (normEmail(t.email) === currentEmail) { balance += amt; document.getElementById('balanceVal').textContent = balance; }
+      setAdminStatus(`Listo: ${t.username} +💷 ${amt}`);
+    }
+    function adminClearChat() { pageChatList.innerHTML = ''; seenChatIds.clear(); setAdminStatus('Chat limpiado.'); }
+
+    // --- Juegos & Studio ---
+    function loadGames() {
+      try { return JSON.parse(localStorage.getItem(KEYS.games) || '[]'); } catch { return []; }
+    }
+    function saveGames(list) {
+      try { localStorage.setItem(KEYS.games, JSON.stringify(list)); } catch {}
+      try { localStorage.setItem(KEYS.gamesBackup, JSON.stringify(list.map(g => ({ ...g, image: null })))); } catch {}
+    }
+    function renderAdminGames() {
+      const list = loadGames();
+      document.getElementById('adminGamesList').innerHTML = list.map(g => `<div class="admin-row"><span>${esc(g.title)} · 💷 ${g.price || 0}</span><button class="mini-btn" onclick="deleteGame(${g.id})">Borrar</button></div>`).join('');
+    }
+    function adminBulkGames(mode) {
+      const list = loadGames().map(g => mode === 'free' ? { ...g, price: 0 } : mode === 'hide' ? { ...g, published: false } : { ...g, published: true });
+      saveGames(list); renderGames(); renderAdminGames();
+    }
+    function deleteGame(id) { saveGames(loadGames().filter(g => String(g.id) !== String(id))); renderGames(); renderAdminGames(); }
+    function renderGames() {
+      const grid = document.getElementById('gamesGrid');
+      const list = loadGames().filter(g => g.published !== false);
+      grid.innerHTML = list.length ? list.map(g => `<div class="game-card" onclick='openGameById(${g.id})'><div class="game-banner" style="${g.image ? `background-image:url("${g.image}")` : 'background:linear-gradient(135deg,#0f172a,#2563eb)'}"><span>${g.price > 0 ? '💷 ' + g.price : 'Gratis'}</span></div><div class="game-body"><div class="game-title">${esc(g.title)}</div><div class="game-meta">Por <span class="creator-link">${esc(g.creator || 'Jugador')}</span></div></div></div>`).join('') : '<div style="grid-column:1/-1;font-size:13px;color:var(--muted);">Sin juegos aún. Ve a Más → Crear.</div>';
+      document.getElementById('myGamesList').innerHTML = loadGames().filter(g => g.creatorEmail === currentEmail).map(g => `<div class="my-game-row"><strong>${esc(g.title)}</strong><button class="mini-btn" onclick="deleteGame(${g.id})">Borrar</button></div>`).join('');
+    }
+    function openGameById(id) { const g = loadGames().find(x => String(x.id) === String(id)); if (g) openGame(g); }
+
+    const DEFAULT_SCRIPT = `game.speed = 7\ngame.playerColor = "#38bdf8"\ngame.bgColor = "#070b14"\ngame.setSpawn(60, 60)\ngame.addCoin(175, 78)`;
+    document.getElementById('studioScript').value = DEFAULT_SCRIPT;
+    function loadExampleScript() { document.getElementById('studioScript').value = DEFAULT_SCRIPT; compileAndPreview(false); }
+    function openStudio() { document.getElementById('studioModal').classList.add('open'); compileAndPreview(false); }
+    function closeStudio() { document.getElementById('studioModal').classList.remove('open'); }
+    function compileScriptToWorld(raw) {
+      const world = { speed: 6, playerColor: '#38bdf8', bgColor: '#070b14', spawn: { x: 60, y: 60 }, coins: [{ x: 180, y: 90 }] };
+      const api = { set speed(v){world.speed=+v||6;}, set playerColor(v){world.playerColor=v;}, set bgColor(v){world.bgColor=v;}, setSpawn(x,y){world.spawn={x:+x||60,y:+y||60};}, addCoin(x,y){world.coins.push({x:+x||150,y:+y||90});} };
+      try { new Function('game', String(raw || '').replace(/--.*$/gm, ''))(api); } catch {}
+      return world;
+    }
+    function compileAndPreview(launch) {
+      const world = compileScriptToWorld(document.getElementById('studioScript').value);
+      const c = document.getElementById('previewCanvas');
       const ctx = c.getContext('2d');
+      c.width = c.clientWidth || 320; c.height = c.clientHeight || 160;
+      ctx.fillStyle = world.bgColor; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#fbbf24'; world.coins.forEach(o => { ctx.beginPath(); ctx.arc(o.x, o.y, 10, 0, Math.PI * 2); ctx.fill(); });
+      ctx.fillStyle = world.playerColor; ctx.beginPath(); ctx.arc(world.spawn.x, world.spawn.y, 13, 0, Math.PI * 2); ctx.fill();
+      if (launch) openGame({ title: 'Prueba', creator: currentUser, world });
+    }
+    function openPublishModal() { pubImageData = null; document.getElementById('publishModal').classList.add('open'); }
+    function closePublishModal() { document.getElementById('publishModal').classList.remove('open'); }
+    function togglePriceField() { document.getElementById('pubPriceField').style.display = document.getElementById('pubPaid').value === 'yes' ? 'flex' : 'none'; }
+    function handlePubImage(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { pubImageData = r.result; document.getElementById('pubImgPreview').style.backgroundImage = `url("${r.result}")`; document.getElementById('pubImgPreview').textContent = ''; }; r.readAsDataURL(f); }
+    async function confirmCreateGame() {
+      const title = document.getElementById('pubName').value.trim();
+      if (!title) { document.getElementById('pubError').textContent = 'Pon un nombre.'; return; }
+      const price = document.getElementById('pubPaid').value === 'yes' ? Math.max(1, Number(document.getElementById('pubPrice').value) || 1) : 0;
+      const world = compileScriptToWorld(document.getElementById('studioScript').value);
+      const gameObj = { id: Date.now(), title, desc: document.getElementById('pubDesc').value.trim(), image: pubImageData, price, world, creator: currentUser, creatorEmail: currentEmail, published: true };
+      saveGames([gameObj, ...loadGames()]);
+      closePublishModal(); closeStudio(); renderGames();
+    }
+
+    let playLoop = null;
+    const playState = { x: 60, y: 60, score: 0, keys: {}, coins: [] };
+    function openGame(g) {
+      activeGameSession = { title: g.title };
+      document.getElementById('playTitle').textContent = g.title;
+      document.getElementById('playMeta').textContent = `by ${g.creator || 'Jugador'}`;
+      document.getElementById('playModal').classList.add('open');
+      const w = g.world || compileScriptToWorld('');
+      playState.x = w.spawn.x; playState.y = w.spawn.y; playState.score = 0; playState.coins = w.coins.map(o => ({ ...o, taken: false }));
+      const c = document.getElementById('playCanvas'); const ctx = c.getContext('2d');
       c.width = c.clientWidth; c.height = c.clientHeight;
-
-      cancelAnimationFrame(playLoopId);
+      cancelAnimationFrame(playLoop);
       const tick = () => {
-        const speed = world.speed || 6;
-        const prevX = playState.x, prevY = playState.y;
-        if (playState.keys.left) playState.x -= speed;
-        if (playState.keys.right) playState.x += speed;
-        if (playState.keys.up) playState.y -= speed;
-        if (playState.keys.down) playState.y += speed;
-        playState.x = Math.max(16, Math.min(c.width - 16, playState.x));
-        playState.y = Math.max(16, Math.min(c.height - 16, playState.y));
-
-        for (const b of world.blocks || []) {
-          if (playState.x + 15 > b.x && playState.x - 15 < b.x + b.w && playState.y + 15 > b.y && playState.y - 15 < b.y + b.h) {
-            playState.x = prevX; playState.y = prevY;
-          }
-        }
-        for (const l of world.lavas || []) {
-          if (playState.x + 14 > l.x && playState.x - 14 < l.x + l.w && playState.y + 14 > l.y && playState.y - 14 < l.y + l.h) {
-            playState.x = sp.x; playState.y = sp.y; playState.score = Math.max(0, playState.score - 5);
-          }
-        }
-        for (const cn of playState.coins) {
-          if (!cn.taken && Math.hypot(playState.x - (cn.x + 12), playState.y - (cn.y + 12)) < 26) {
-            cn.taken = true; playState.score += 10;
-          }
-        }
-
-        ctx.fillStyle = world.bgColor || '#070b14'; ctx.fillRect(0, 0, c.width, c.height);
-        for (const b of world.blocks || []) { ctx.fillStyle = '#475569'; ctx.fillRect(b.x, b.y, b.w, b.h); }
-        for (const l of world.lavas || []) { ctx.fillStyle = '#ef4444'; ctx.fillRect(l.x, l.y, l.w, l.h); }
-        for (const cn of playState.coins) {
-          if (cn.taken) continue;
-          ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(cn.x + 12, cn.y + 12, 11, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.fillStyle = world.playerColor || '#38bdf8';
-        ctx.beginPath(); ctx.arc(playState.x, playState.y, 15, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = '800 15px system-ui';
-        ctx.fillText(`Puntos: ${playState.score}`, 16, 28);
-        playLoopId = requestAnimationFrame(tick);
+        if (playState.keys.left) playState.x -= w.speed; if (playState.keys.right) playState.x += w.speed;
+        if (playState.keys.up) playState.y -= w.speed; if (playState.keys.down) playState.y += w.speed;
+        playState.coins.forEach(o => { if (!o.taken && Math.hypot(playState.x - o.x, playState.y - o.y) < 24) { o.taken = true; playState.score += 10; } });
+        ctx.fillStyle = w.bgColor; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#fbbf24'; playState.coins.forEach(o => { if (!o.taken) { ctx.beginPath(); ctx.arc(o.x, o.y, 10, 0, Math.PI * 2); ctx.fill(); } });
+        ctx.fillStyle = w.playerColor; ctx.beginPath(); ctx.arc(playState.x, playState.y, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '800 15px system-ui'; ctx.fillText(`Puntos: ${playState.score}`, 16, 28);
+        playLoop = requestAnimationFrame(tick);
       };
       tick();
     }
+    function closePlayModal() { cancelAnimationFrame(playLoop); document.getElementById('playModal').classList.remove('open'); renderSaveSummary(); }
+    function renderSaveSummary() { const p = loadPrefs(); document.getElementById('saveSummary').innerHTML = `<div class="save-line">Cuenta: ${esc(currentUser)} · Saldo: 💷 ${balance}</div>`; }
 
-    function saveGameProgressOnExit() {
-      if (!activeGameSession || !accountKey) return;
-      const prefs = loadAccountPrefs(accountKey);
-      const list = Array.isArray(prefs.gameSaves) ? [...prefs.gameSaves] : [];
-      const idx = list.findIndex(item => item.title === activeGameSession.title);
-      const nowStr = new Date().toLocaleString('es-MX', { hour12: false });
-      const scoreNow = Number(playState.score) || 0;
-
-      if (idx >= 0) {
-        list[idx] = {
-          ...list[idx],
-          plays: (Number(list[idx].plays) || 0) + 1,
-          bestScore: Math.max(Number(list[idx].bestScore) || 0, scoreNow),
-          lastExit: nowStr
-        };
-      } else {
-        list.unshift({
-          title: activeGameSession.title,
-          plays: 1,
-          bestScore: scoreNow,
-          lastExit: nowStr
-        });
-      }
-      saveAccountPrefs({ gameSaves: list, balance });
-      activeGameSession = null;
-      renderSaveSummary();
-    }
-
-    function closePlayModal() {
-      cancelAnimationFrame(playLoopId);
-      saveGameProgressOnExit();
-      const frame = document.getElementById('htmlGameFrame');
-      if (frame) { frame.style.display = 'none'; frame.srcdoc = ''; }
-      document.getElementById('playModal').classList.remove('open');
-    }
-
-    document.querySelectorAll('.p-btn[data-dir]').forEach(btn => {
-      const d = btn.dataset.dir;
-      btn.addEventListener('pointerdown', () => playState.keys[d] = true);
-      btn.addEventListener('pointerup', () => playState.keys[d] = false);
-      btn.addEventListener('pointerleave', () => playState.keys[d] = false);
+    // --- Navegación & Loops ---
+    document.querySelectorAll('.p-btn[data-dir]').forEach(b => {
+      const d = b.dataset.dir;
+      b.onpointerdown = () => playState.keys[d] = true;
+      b.onpointerup = b.onpointerleave = () => playState.keys[d] = false;
     });
-
-    window.addEventListener('keydown', e => {
-      const k = e.key.toLowerCase();
-      if (k === 'a' || k === 'arrowleft') playState.keys.left = true;
-      if (k === 'd' || k === 'arrowright') playState.keys.right = true;
-      if (k === 'w' || k === 'arrowup') playState.keys.up = true;
-      if (k === 's' || k === 'arrowdown') playState.keys.down = true;
-    });
-    window.addEventListener('keyup', e => {
-      const k = e.key.toLowerCase();
-      if (k === 'a' || k === 'arrowleft') playState.keys.left = false;
-      if (k === 'd' || k === 'arrowright') playState.keys.right = false;
-      if (k === 'w' || k === 'arrowup') playState.keys.up = false;
-      if (k === 's' || k === 'arrowdown') playState.keys.down = false;
-    });
-
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.view-card').forEach(v => v.classList.remove('active'));
         btn.classList.add('active');
-        const target = btn.dataset.view;
-        document.getElementById('view-' + target).classList.add('active');
-        if (target === 'yo') { renderGames(); renderSaveSummary(); }
-        if (target === 'chat') { loadCloudChat(); }
+        document.getElementById('view-' + btn.dataset.view).classList.add('active');
+        if (btn.dataset.view === 'chat') loadCloudChat();
       };
     });
+    document.getElementById('toggleEye').onclick = () => { const i = document.getElementById('loginPassword'); i.type = i.type === 'password' ? 'text' : 'password'; };
+    function openNotifications() { document.getElementById('notifModal').classList.add('open'); }
+    function closeNotifications() { document.getElementById('notifModal').classList.remove('open'); }
+    function clearNotifications() { document.getElementById('notifList').innerHTML = ''; }
+    function closeCreatorModal() { document.getElementById('creatorModal').classList.remove('open'); }
+    function openFriendSearch() { document.getElementById('friendModal').classList.add('open'); renderFriendResults(); }
+    function closeFriendSearch() { document.getElementById('friendModal').classList.remove('open'); }
+    function renderFriendResults() {
+      const users = (() => { try { return JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch { return []; } })();
+      document.getElementById('friendResults').innerHTML = users.filter(u => u.email !== currentEmail).map(u => `<div class="result-row"><span>${esc(u.username)}</span><button class="mini-btn">Añadir</button></div>`).join('') || 'Sin usuarios.';
+    }
+    function openGlobalSearch() { document.getElementById('globalSearchModal').classList.add('open'); renderGlobalSearch(); }
+    function closeGlobalSearch() { document.getElementById('globalSearchModal').classList.remove('open'); }
+    function renderGlobalSearch() { renderFriendResults(); }
+    function closeBuyModal() { document.getElementById('buyModal').classList.remove('open'); }
+
+    if (adminChannel) {
+      adminChannel.onmessage = ev => {
+        const d = ev.data || {};
+        if (d.type === 'announcement') showGlobalBanner(d.text, d.durationMs, d.ownerName, d.av, true, d.id);
+        if (d.type === 'poll_sync') { savePoll(d.poll); renderPollBanner(); }
+        if (d.type === 'sched_sync') { saveSched(d.list); renderScheduledBanner(); }
+        if (d.type === 'avatar_sync') { saveGlobalAvatar(d.email, d.avatar); renderPollBanner(); renderScheduledBanner(); }
+      };
+    }
 
     setInterval(() => {
-      if (document.getElementById('appShell').classList.contains('active')) {
-        syncPollFromCloud();
-        syncScheduledFromCloud();
-        loadCloudChat();
-      }
-    }, 5000);
+      renderScheduledBanner();
+      renderPollBanner();
+      syncGlobalBrandLogo();
+      if (document.getElementById('appShell').classList.contains('active')) loadCloudChat();
+    }, 3000);
   </script>
 </body>
 </html>
