@@ -24,17 +24,6 @@
       width: 100%; max-width: 390px; background: #fff; border: 1px solid var(--border);
       border-radius: 18px; padding: 24px; box-shadow: 0 12px 32px rgba(17, 24, 39, 0.08);
     }
-    .brand-logo-wrap { display: inline-flex; align-items: center; gap: 9px; }
-    .brand-badge {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: #111827;
-      color: #fff; display: grid; place-items: center;
-      font-weight: 900; font-size: 13px; letter-spacing: -0.5px;
-      border: 1.5px solid rgba(255,255,255,0.45);
-      box-shadow: 0 4px 12px rgba(17,24,39,0.2);
-      flex: 0 0 auto; overflow: hidden;
-      background-size: cover; background-position: center; background-repeat: no-repeat;
-    }
     .brand-title { font-weight: 900; font-size: 20px; letter-spacing: 0.4px; }
     .auth-sub { font-size: 13px; color: var(--muted); margin: 6px 0 18px; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
@@ -97,45 +86,28 @@
     }
     .global-banner-txt { font-size: 18px; font-weight: 900; line-height: 1.25; word-break: break-word; }
 
-    .poll-banner, .sched-banner {
+    .sched-banner {
       display: none; margin: 12px auto 0; width: min(94vw, 760px);
       border-radius: 16px; padding: 14px 16px; color: #090d16;
     }
-    .poll-banner.show { display: block; }
     .sched-banner.show { display: flex; align-items: center; gap: 13px; }
-    .poll-creator-hdr, .sched-creator-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
-    .poll-av, .sched-av {
+    .sched-creator-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .sched-av {
       width: 46px; height: 46px; border-radius: 50%; background: #111827; color: #fff;
       border: 2px solid #ffffff; display: grid; place-items: center;
       font-weight: 900; font-size: 18px; overflow: hidden;
       background-size: cover; background-position: center; background-repeat: no-repeat; flex: 0 0 auto;
     }
-    .poll-owner-name, .sched-name {
+    .sched-name {
       font-size: 13px; font-weight: 900; color: #fff;
       background: rgba(9, 13, 22, 0.88); padding: 2px 9px; border-radius: 999px;
     }
-    .poll-q, .sched-title { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
-    .poll-meta, .sched-timer {
+    .sched-title { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
+    .sched-timer {
       font-size: 11.5px; font-weight: 800; color: #fff;
       background: rgba(9, 13, 22, 0.85); display: inline-block;
-      padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-variant-numeric: tabular-nums;
+      padding: 2px 9px; border-radius: 999px; margin-bottom: 4px; font-variant-numeric: tabular-nums;
     }
-    .poll-opts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .poll-vote-btn {
-      padding: 9px 14px; border-radius: 10px; border: 2px solid #ffffff;
-      background: rgba(9, 13, 22, 0.9); color: #fff; font-weight: 800; font-size: 13px; cursor: pointer;
-    }
-    .poll-vote-btn.voted { background: #15803d; }
-    .poll-rank { display: flex; flex-direction: column; gap: 6px; }
-    .poll-rank-row {
-      position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center;
-      font-size: 12.5px; font-weight: 900; padding: 8px 11px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.92); border: 1.5px solid #ffffff; color: #090d16;
-    }
-    .poll-rank-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; transition: width 0.25s ease; z-index: 0; }
-    .poll-rank-row.leader .poll-rank-fill { background: linear-gradient(90deg, #16a34a, #22c55e); }
-    .poll-rank-row.loser .poll-rank-fill { background: linear-gradient(90deg, #dc2626, #f87171); }
-    .poll-rank-content { position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; gap: 8px; }
 
     /* Topbar & Layout */
     .topbar {
@@ -199,7 +171,7 @@
     .logout-btn { margin-top: 12px; width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; font-weight: 800; cursor: pointer; }
     .save-box { margin-top: 14px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #f9fafb; }
     .save-line { font-size: 12.5px; color: #374151; margin-top: 5px; }
-    .save-history-item, .result-row, .my-game-row { padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: #fff; margin-top: 6px; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .result-row, .my-game-row { padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: #fff; margin-top: 6px; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .create-btn { padding: 12px 18px; border-radius: 11px; border: none; background: #111827; color: #fff; font-weight: 900; cursor: pointer; }
 
     /* Modals & Studio */
@@ -225,7 +197,6 @@
     }
     .admin-drag-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: grab; touch-action: none; padding-bottom: 8px; border-bottom: 1px solid rgba(148,163,184,0.16); }
     .admin-sec { border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; background: #111827; padding: 12px; margin-top: 12px; }
-    .admin-sec.hidden-sec { display: none; }
     .admin-sec-title { font-size: 13px; font-weight: 900; color: #93c5fd; margin-bottom: 8px; }
     .admin-card input, .admin-card select { background: #020617; color: #f8fafc; border-color: #334155; }
     .admin-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid rgba(148,163,184,0.2); border-radius: 10px; background: #020617; margin-top: 8px; flex-wrap: wrap; }
@@ -254,12 +225,9 @@
   <section class="auth-screen" id="authScreen">
     <form class="auth-card" id="loginForm" novalidate>
       <div class="logo-row" style="margin-bottom:4px;">
-        <div class="brand-logo-wrap">
-          <span class="brand-badge" data-global-logo></span>
-          <span class="brand-title">rox.shit</span>
-        </div>
+        <span class="brand-title">rox.shit</span>
       </div>
-      <div class="auth-sub">Iniciar sesión (siempre reinicia al salir)</div>
+      <div class="auth-sub">Iniciar sesión</div>
 
       <div class="field">
         <label for="loginUsername">Usuario *</label>
@@ -267,7 +235,7 @@
       </div>
       <div class="field">
         <label for="loginEmail">Correo electrónico *</label>
-        <input type="email" id="loginEmail" placeholder="tu@correo.com" required oninput="syncLoginEmailLogo()" />
+        <input type="email" id="loginEmail" placeholder="luishefra@gmail.com" required />
       </div>
       <div class="field">
         <label for="loginPassword">Contraseña *</label>
@@ -287,7 +255,7 @@
       <div class="global-banner-left">
         <div class="global-banner-av" id="globalBannerAv"></div>
         <div>
-          <span class="global-banner-tag" id="globalBannerTag">Owner · Jugador</span>
+          <span class="global-banner-tag" id="globalBannerTag">luishefra@gmail.com</span>
           <div class="global-banner-txt" id="globalBannerText"></div>
         </div>
       </div>
@@ -295,10 +263,7 @@
 
     <header class="topbar">
       <div class="logo-row">
-        <div class="brand-logo-wrap">
-          <span class="brand-badge" data-global-logo></span>
-          <span class="brand-title" style="font-size:16px;">rox.shit</span>
-        </div>
+        <span class="brand-title" style="font-size:16px;">rox.shit</span>
       </div>
       <div class="top-actions">
         <button class="admin-pill-btn" id="adminPanelBtn" type="button" onclick="openAdminPanel()">🛡️ Panel</button>
@@ -308,24 +273,12 @@
       </div>
     </header>
 
-    <div class="poll-banner rainbow-surface" id="pollBanner">
-      <div class="poll-creator-hdr">
-        <div class="poll-av" id="pollAvatar"></div>
-        <span class="poll-owner-name" id="pollOwnerName">Owner</span>
-        <span style="font-size:11px;font-weight:700;">Encuesta global</span>
-      </div>
-      <div class="poll-q" id="pollQuestion"></div>
-      <div class="poll-meta" id="pollMeta"></div>
-      <div class="poll-opts" id="pollOptions"></div>
-      <div class="poll-rank" id="pollRanking"></div>
-    </div>
-
     <div class="sched-banner rainbow-surface" id="schedBanner">
       <div class="sched-av" id="schedBannerAv"></div>
       <div>
         <div class="sched-creator-row">
-          <span class="sched-name" id="schedBannerName">Owner</span>
-          <span style="font-size:11px;font-weight:700;">Programación global</span>
+          <span class="sched-name" id="schedBannerName">luishefra@gmail.com</span>
+          <span style="font-size:11px;font-weight:700;">Programación de eventos</span>
         </div>
         <div class="sched-title" id="schedBannerTitle"></div>
         <div class="sched-timer" id="schedBannerTimer"></div>
@@ -339,7 +292,7 @@
           <div class="profile-pic" id="homePic"></div>
           <div>
             <div style="font-size:15px;font-weight:900;" id="homeUsername">Jugador</div>
-            <div style="font-size:12px;color:var(--muted);" id="homeEmailSub">Logo y avatar sincronizados para todos</div>
+            <div style="font-size:12px;color:var(--muted);" id="homeEmailSub">luishefra@gmail.com</div>
           </div>
         </div>
         <div class="add-friend-box" onclick="openFriendSearch()">
@@ -384,7 +337,7 @@
             </div>
           </div>
           <div>
-            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Foto de perfil (se usa en todo)</div>
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Logo / avatar</div>
             <div class="preset-row">
               <button class="mini-btn" onclick="setAvatarPreset('👤')">👤</button>
               <button class="mini-btn" onclick="setAvatarPreset('😎')">😎</button>
@@ -393,7 +346,7 @@
             </div>
           </div>
           <div>
-            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Fondo (solo tu cuenta)</div>
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Fondo</div>
             <div class="preset-row">
               <button class="swatch" style="background:#ffffff;" onclick="setWallpaper('#ffffff', false)"></button>
               <button class="swatch" style="background:linear-gradient(135deg,#0ea5e9,#22c55e);" onclick="setWallpaper('linear-gradient(135deg,#0ea5e9,#22c55e)', true)"></button>
@@ -410,7 +363,7 @@
 
       <section class="view-card" id="view-mas">
         <div class="section-hdr">Más</div>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Crea un juego con HTML, JS o Lua en <strong>RoRox.shit Studio</strong>.</p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Crea un juego en <strong>RoRox.shit Studio</strong>.</p>
         <button class="create-btn" onclick="openStudio()">Crear</button>
       </section>
     </main>
@@ -429,69 +382,26 @@
       <div class="admin-drag-hdr" id="adminDragHeader">
         <div>
           <div style="font-weight:900;font-size:17px;">🛡️ Panel de Control</div>
-          <div style="font-size:11.5px;color:#94a3b8;" id="adminRoleLabel">Owner: luishefra@gmail.com</div>
+          <div style="font-size:11.5px;color:#94a3b8;">luishefra@gmail.com</div>
         </div>
         <button class="mini-btn" type="button" onclick="closeAdminPanel()">Cerrar</button>
       </div>
 
       <div class="admin-sec" id="adminGlobalSecBox">
-        <div class="admin-sec-title">📢 Anuncio global</div>
+        <div class="admin-sec-title">⏱️ Programación de eventos</div>
         <div class="row">
-          <input type="text" id="adminGlobalMsg" placeholder="Escribe un anuncio..." />
-          <input type="number" id="adminGlobalSec" min="1" value="10" style="max-width:80px;" />
-          <select id="adminGlobalUnit" style="max-width:104px;">
+          <input type="text" id="adminSchedMsg" placeholder="Evento..." />
+          <input type="number" id="adminSchedDelay" min="1" value="1" style="max-width:80px;" />
+          <select id="adminSchedDelayUnit" style="max-width:104px;">
             <option value="seconds">segundos</option>
-            <option value="minutes">minutos</option>
+            <option value="minutes" selected>minutos</option>
             <option value="hours">horas</option>
             <option value="days">días</option>
           </select>
-          <button type="button" onclick="adminBroadcastMessage()">Enviar</button>
+          <button type="button" onclick="adminScheduleMessage()">Programar</button>
+          <button type="button" onclick="adminUnscheduleMessage()">Quitar</button>
         </div>
-
-        <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.2);">
-          <div class="admin-sec-title">📊 Encuesta global</div>
-          <div class="row" style="margin-bottom:6px;">
-            <input type="text" id="adminPollQuestion" placeholder="¿Quieren pizza?" />
-            <input type="number" id="adminPollDuration" min="1" value="10" style="max-width:80px;" />
-            <select id="adminPollUnit" style="max-width:104px;">
-              <option value="seconds">segundos</option>
-              <option value="minutes" selected>minutos</option>
-              <option value="hours">horas</option>
-              <option value="days">días</option>
-            </select>
-          </div>
-          <div class="row">
-            <input type="text" id="adminPollOpt1" value="Sí" />
-            <input type="text" id="adminPollOpt2" value="No" />
-            <input type="text" id="adminPollOpt3" placeholder="Opción 3 (opcional)" />
-            <button type="button" onclick="adminSendPoll()">Enviar</button>
-          </div>
-        </div>
-
-        <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.2);">
-          <div class="admin-sec-title">⏱️ Programación global</div>
-          <div class="row">
-            <input type="text" id="adminSchedMsg" placeholder="Ej: Evento en..." />
-            <input type="number" id="adminSchedDelay" min="1" value="1" style="max-width:80px;" />
-            <select id="adminSchedDelayUnit" style="max-width:104px;">
-              <option value="seconds">segundos</option>
-              <option value="minutes" selected>minutos</option>
-              <option value="hours">horas</option>
-              <option value="days">días</option>
-            </select>
-            <button type="button" onclick="adminScheduleMessage()">Programar</button>
-            <button type="button" onclick="adminUnscheduleMessage()">Quitar</button>
-          </div>
-          <div id="adminScheduledList"></div>
-        </div>
-      </div>
-
-      <div class="admin-sec" id="adminGrantSecBox">
-        <div class="admin-sec-title">👑 Delegar admin</div>
-        <div class="row">
-          <select id="adminGrantSelect"></select>
-          <button type="button" onclick="adminGrantAdmin()">Dar admin</button>
-        </div>
+        <div id="adminScheduledList"></div>
       </div>
 
       <div class="admin-sec">
@@ -580,15 +490,13 @@
     const SUPABASE_URL = 'https://fdgrbylgfzthxvvxirtb.supabase.co/rest/v1';
     const SUPABASE_ANON_KEY = 'sb_publishable_y539ih7K0p5sGDS0sJkJWA_Q0lTnCVX';
 
-    const ADMIN_EMAIL = 'luishefra@gmail.com';
+    const OWNER_EMAIL = 'luishefra@gmail.com';
     const MIN_BALANCE = 50;
     const KEYS = {
       games: 'rox_shit_published_games_v11',
       gamesBackup: 'rox_shit_published_games_backup_v1',
       users: 'rox_shit_real_users_v1',
-      poll: 'rox_shit_global_poll_v1',
       sched: 'rox_shit_scheduled_msgs_v1',
-      admins: 'rox_shit_delegated_admins_v1',
       avatars: 'rox_shit_global_avatars_v1',
       lastBannerId: 'rox_shit_last_banner_id_v1'
     };
@@ -597,7 +505,7 @@
     let currentUser = 'Jugador';
     let currentEmail = '';
     let accountKey = '';
-    let currentAvatar = { text: '@', url: null, bg: '#111827' };
+    let currentAvatar = { text: '👤', url: null, bg: '#111827' };
     let pubImageData = null;
     let activeGameSession = null;
     let bannerTimer = null;
@@ -609,9 +517,7 @@
 
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const normEmail = e => String(e || '').trim().toLowerCase();
-    const isOwnerAdmin = () => normEmail(currentEmail) === ADMIN_EMAIL;
-    const getDelegatedAdmins = () => { try { return JSON.parse(localStorage.getItem(KEYS.admins) || '[]').map(normEmail); } catch { return []; } };
-    const isAuthorizedAdmin = () => isOwnerAdmin() || getDelegatedAdmins().includes(normEmail(currentEmail));
+    const isOwnerAdmin = () => normEmail(currentEmail) === OWNER_EMAIL;
 
     async function supabaseFetch(tabla, { method = 'GET', query = '', body } = {}) {
       const res = await fetch(`${SUPABASE_URL}/${tabla}${query}`, {
@@ -629,13 +535,11 @@
       try { return JSON.parse(raw); } catch { return []; }
     }
 
-    // Conserva SIEMPRE la foto real del usuario (sin borrarla en banners/encuestas)
     function compactAvatarForBus(av) {
-      if (!av) return { text: '@', url: null, bg: '#111827' };
+      if (!av) return { text: '👤', url: null, bg: '#111827' };
       return { text: av.text || '', url: av.url || null, bg: av.bg || '#111827' };
     }
 
-    // --- Audio ---
     function unlockAudio() {
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -667,21 +571,9 @@
       } catch {}
     }
 
-    // --- Foto/Logo vinculado SIEMPRE a tu correo ---
-    function emailColor(email) {
-      const palette = ['#1d4ed8', '#0f766e', '#7c3aed', '#be123c', '#b45309', '#0369a1', '#4338ca'];
-      const clean = normEmail(email);
-      let hash = 0;
-      for (let i = 0; i < clean.length; i++) hash = ((hash << 5) - hash + clean.charCodeAt(i)) | 0;
-      return palette[Math.abs(hash) % palette.length];
-    }
-
-    function emailMonogramLogo(email) {
-      const clean = normEmail(email);
-      const localPart = clean.split('@')[0] || '';
-      const letter = (localPart[0] || '@').toUpperCase();
-      return { text: letter, url: null, bg: emailColor(clean), email: clean };
-    }
+    function accountKeyForEmail(email) { return 'rox_shit_private_' + encodeURIComponent(normEmail(email)); }
+    function loadPrefs(k = accountKey) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } }
+    function savePrefs(patch) { if (accountKey) try { localStorage.setItem(accountKey, JSON.stringify({ ...loadPrefs(), ...patch })); } catch {} }
 
     function loadAvatarsMap() { try { return JSON.parse(localStorage.getItem(KEYS.avatars) || '{}'); } catch { return {}; } }
     function saveGlobalAvatar(email, av) {
@@ -690,38 +582,28 @@
       const map = loadAvatarsMap();
       const prev = map[clean] || {};
       map[clean] = {
-        text: av.text ?? prev.text ?? emailMonogramLogo(clean).text,
+        text: av.text ?? prev.text ?? '👤',
         url: av.url || prev.url || null,
-        bg: av.bg || prev.bg || emailColor(clean),
+        bg: av.bg || prev.bg || '#111827',
         email: clean,
         updatedAt: Date.now()
       };
       try { localStorage.setItem(KEYS.avatars, JSON.stringify(map)); } catch {}
-      if (clean === normEmail(currentEmail)) syncGlobalBrandLogo();
     }
 
-    function emailLogoFor(email) {
-      const clean = normEmail(email);
-      if (!clean) return { text: '@', url: null, bg: '#111827', email: '' };
-      const prefs = loadPrefs(accountKeyForEmail(clean));
-      if (prefs.avatarUrl) return { text: '', url: prefs.avatarUrl, bg: emailColor(clean), email: clean };
-      if (prefs.avatarPreset) return { text: prefs.avatarPreset, url: null, bg: emailColor(clean), email: clean };
+    function ownerLogo() {
+      const prefs = loadPrefs(accountKeyForEmail(OWNER_EMAIL));
+      if (prefs.avatarUrl) return { text: '', url: prefs.avatarUrl, bg: '#111827', email: OWNER_EMAIL };
+      if (prefs.avatarPreset) return { text: prefs.avatarPreset, url: null, bg: '#111827', email: OWNER_EMAIL };
       const map = loadAvatarsMap();
-      if (map[clean] && map[clean].url) return { text: '', url: map[clean].url, bg: map[clean].bg || emailColor(clean), email: clean };
-      if (map[clean] && map[clean].text) return { text: map[clean].text, url: null, bg: map[clean].bg || emailColor(clean), email: clean };
-      return emailMonogramLogo(clean);
+      if (map[OWNER_EMAIL] && map[OWNER_EMAIL].url) return { text: '', url: map[OWNER_EMAIL].url, bg: '#111827', email: OWNER_EMAIL };
+      if (map[OWNER_EMAIL] && map[OWNER_EMAIL].text) return { text: map[OWNER_EMAIL].text, url: null, bg: '#111827', email: OWNER_EMAIL };
+      return { text: '👤', url: null, bg: '#111827', email: OWNER_EMAIL };
     }
 
-    function getProfileLogo() {
-      if (currentEmail) return emailLogoFor(currentEmail);
-      const draftEmail = normEmail(document.getElementById('loginEmail')?.value || '');
-      if (draftEmail) return emailLogoFor(draftEmail);
-      return { text: '@', url: null, bg: '#111827', email: '' };
-    }
-
-    function applyAvatarEl(el, av, fallback = '@') {
+    function applyAvatarEl(el, av, fallback = '👤') {
       if (!el) return;
-      const src = av || getProfileLogo();
+      const src = av || ownerLogo();
       el.style.backgroundColor = src.bg || '#111827';
       if (src && src.url) {
         el.textContent = '';
@@ -731,17 +613,6 @@
         el.textContent = (src && src.text) || fallback;
       }
     }
-
-    function syncGlobalBrandLogo() {
-      const logo = getProfileLogo();
-      document.querySelectorAll('[data-global-logo]').forEach(el => applyAvatarEl(el, logo, '@'));
-    }
-
-    function syncLoginEmailLogo() {
-      if (!currentEmail) syncGlobalBrandLogo();
-    }
-
-    syncGlobalBrandLogo();
 
     function durationToMs(amount, unit) {
       const n = Math.max(1, Number(amount) || 1);
@@ -758,69 +629,19 @@
       return `${d ? d + 'd ' : ''}${p(h)}h ${p(m)}m ${p(sec)}s`;
     }
 
-    // --- Banners Globales ---
-    function showGlobalBanner(text, durationMs = 10000, ownerName = 'Owner', av = null, sound = true, id = null, email = ADMIN_EMAIL) {
+    function showGlobalBanner(text, durationMs = 10000, av = null, sound = true, id = null) {
       if (!text) return;
-      const ownerLogo = emailLogoFor(email);
-      const bannerAv = (av && av.url) ? av : ownerLogo;
+      const logo = ownerLogo();
+      const bannerAv = (av && av.url) ? av : logo;
       const banner = document.getElementById('globalBanner');
-      document.getElementById('globalBannerTag').textContent = `Owner · ${ownerName}`;
-      applyAvatarEl(document.getElementById('globalBannerAv'), bannerAv, '@');
+      document.getElementById('globalBannerTag').textContent = OWNER_EMAIL;
+      applyAvatarEl(document.getElementById('globalBannerAv'), bannerAv, '👤');
       document.getElementById('globalBannerText').textContent = String(text);
       banner.classList.add('show');
       if (sound) playGlobalSound();
       if (id) try { localStorage.setItem(KEYS.lastBannerId, String(id)); } catch {}
       clearTimeout(bannerTimer);
       bannerTimer = setTimeout(() => banner.classList.remove('show'), Math.max(1500, Number(durationMs) || 10000));
-    }
-
-    function loadPoll() { try { return JSON.parse(localStorage.getItem(KEYS.poll) || 'null'); } catch { return null; } }
-    function savePoll(p) { try { localStorage.setItem(KEYS.poll, JSON.stringify(p)); } catch {} }
-    function renderPollBanner() {
-      const box = document.getElementById('pollBanner');
-      const poll = loadPoll();
-      if (!poll || poll.expiresAt <= Date.now()) { box.classList.remove('show'); return; }
-      box.classList.add('show');
-      const byEmail = poll.ownerEmail ? emailLogoFor(poll.ownerEmail) : emailLogoFor(ADMIN_EMAIL);
-      const ownerLogo = byEmail.url ? byEmail : ((poll.avatar && poll.avatar.url) ? poll.avatar : byEmail);
-      applyAvatarEl(document.getElementById('pollAvatar'), ownerLogo, '@');
-      document.getElementById('pollOwnerName').textContent = poll.ownerName || 'Owner';
-      document.getElementById('pollQuestion').textContent = `📊 ${poll.question}`;
-      document.getElementById('pollMeta').textContent = `Restante: ${formatCountdown(poll.expiresAt - Date.now())}`;
-      const voterId = normEmail(currentEmail) || 'anon';
-      const myVote = poll.votesByUser?.[voterId] ?? null;
-      const optsEl = document.getElementById('pollOptions');
-      optsEl.innerHTML = '';
-      poll.options.forEach((opt, i) => {
-        const b = document.createElement('button');
-        b.className = 'poll-vote-btn' + (myVote === i ? ' voted' : '');
-        b.textContent = opt;
-        b.onclick = () => votePoll(i);
-        optsEl.appendChild(b);
-      });
-      const counts = poll.options.map((label, i) => ({ label, votes: Object.values(poll.votesByUser || {}).filter(v => v === i).length })).sort((a, b) => b.votes - a.votes);
-      const maxV = counts[0]?.votes || 0;
-      const total = counts.reduce((a, c) => a + c.votes, 0);
-      document.getElementById('pollRanking').innerHTML = counts.map((c, idx) => {
-        const pct = total ? Math.round((c.votes / total) * 100) : 0;
-        const leader = total > 0 && c.votes === maxV;
-        const loser = total > 0 && c.votes < maxV;
-        return `<div class="poll-rank-row ${leader ? 'leader' : loser ? 'loser' : ''}"><div class="poll-rank-fill" style="width:${total ? (leader ? 100 : Math.max(8, pct)) : 0}%;"></div><div class="poll-rank-content"><span>${leader ? '👑 ' : `#${idx + 1} `}${esc(c.label)}</span><span>${c.votes} (${pct}%)</span></div></div>`;
-      }).join('');
-    }
-
-    async function votePoll(optIdx) {
-      const poll = loadPoll();
-      if (!poll || poll.expiresAt <= Date.now()) return;
-      const voterId = normEmail(currentEmail) || 'anon';
-      poll.votesByUser = poll.votesByUser || {};
-      poll.votesByUser[voterId] = optIdx;
-      savePoll(poll);
-      renderPollBanner();
-      adminChannel?.postMessage({ type: 'poll_sync', poll });
-      try {
-        await supabaseFetch('chat', { method: 'POST', body: { who: `📊 ${currentUser}`, text: `__POLL_VOTE__:${JSON.stringify({ id: poll.id, voterId, optIdx })}` } });
-      } catch {}
     }
 
     function loadSched() { try { return JSON.parse(localStorage.getItem(KEYS.sched) || '[]'); } catch { return []; } }
@@ -831,84 +652,53 @@
       const active = list[0];
       if (!active) { box.classList.remove('show'); return; }
       box.classList.add('show');
-      const byEmail = active.ownerEmail ? emailLogoFor(active.ownerEmail) : emailLogoFor(ADMIN_EMAIL);
-      const ownerLogo = byEmail.url ? byEmail : ((active.avatar && active.avatar.url) ? active.avatar : byEmail);
-      applyAvatarEl(document.getElementById('schedBannerAv'), ownerLogo, '@');
-      document.getElementById('schedBannerName').textContent = active.ownerName || 'Owner';
+      const logo = ownerLogo();
+      applyAvatarEl(document.getElementById('schedBannerAv'), (active.avatar && active.avatar.url) ? active.avatar : logo, '👤');
+      document.getElementById('schedBannerName').textContent = OWNER_EMAIL;
       document.getElementById('schedBannerTitle').textContent = `⏱️ ${active.text}`;
       const rem = active.targetAt - Date.now();
       document.getElementById('schedBannerTimer').textContent = rem > 0 ? `Temporizador: ${formatCountdown(rem)}` : 'Temporizador: 00h 00m 00s · Activo';
     }
 
-    // --- Admin Actions ---
     function setAdminStatus(msg, err = false) {
       const el = document.getElementById('adminStatus');
       el.style.color = err ? '#f87171' : '#4ade80';
       el.textContent = msg;
     }
 
-    async function adminBroadcastMessage() {
-      if (!isOwnerAdmin()) return setAdminStatus('Solo Owner.', true);
-      const text = document.getElementById('adminGlobalMsg').value.trim();
-      if (!text) return setAdminStatus('Escribe un anuncio.', true);
-      const dur = durationToMs(document.getElementById('adminGlobalSec').value, document.getElementById('adminGlobalUnit').value);
-      const logo = getProfileLogo();
-      const av = compactAvatarForBus(logo);
-      const id = Date.now();
-      showGlobalBanner(text, dur, currentUser, logo, true, id, currentEmail);
-      adminChannel?.postMessage({ type: 'announcement', text, durationMs: dur, ownerName: currentUser, ownerEmail: currentEmail, av, id });
-      renderChatMsg({ who: `📢 Owner · ${currentUser}`, text, avatar: logo, email: currentEmail, isGlobal: true });
-      try {
-        await supabaseFetch('chat', { method: 'POST', body: { who: `📢 Owner · ${currentUser}`, text: `__BANNER__:${JSON.stringify({ id, text, dur, ownerName: currentUser, ownerEmail: currentEmail, av })}` } });
-        setAdminStatus('Anuncio guardado en Supabase (global).');
-      } catch (e) { setAdminStatus('NO SE GUARDÓ EN SUPABASE: ' + e.message, true); }
-    }
-
-    async function adminSendPoll() {
-      if (!isOwnerAdmin()) return setAdminStatus('Solo Owner.', true);
-      const question = document.getElementById('adminPollQuestion').value.trim();
-      if (!question) return setAdminStatus('Escribe una pregunta.', true);
-      const options = [1, 2, 3].map(i => document.getElementById('adminPollOpt' + i).value.trim()).filter(Boolean);
-      const logo = getProfileLogo();
-      const poll = {
-        id: Date.now(), question, options: options.length >= 2 ? options : ['Sí', 'No'],
-        ownerName: currentUser, ownerEmail: currentEmail, avatar: compactAvatarForBus(logo),
-        expiresAt: Date.now() + durationToMs(document.getElementById('adminPollDuration').value, document.getElementById('adminPollUnit').value),
-        votesByUser: {}
-      };
-      savePoll({ ...poll, avatar: logo }); renderPollBanner(); playGlobalSound();
-      adminChannel?.postMessage({ type: 'poll_sync', poll });
-      try {
-        await supabaseFetch('chat', { method: 'POST', body: { who: `📊 Owner · ${currentUser}`, text: `__POLL__:${JSON.stringify(poll)}` } });
-        setAdminStatus('Encuesta guardada en Supabase (global).');
-      } catch (e) { setAdminStatus('NO SE GUARDÓ EN SUPABASE: ' + e.message, true); }
-    }
-
     async function adminScheduleMessage() {
-      if (!isOwnerAdmin()) return setAdminStatus('Solo Owner.', true);
+      if (!isOwnerAdmin()) return setAdminStatus('Solo luishefra@gmail.com.', true);
       const text = document.getElementById('adminSchedMsg').value.trim();
-      if (!text) return setAdminStatus('Escribe el mensaje.', true);
-      const logo = getProfileLogo();
+      if (!text) return setAdminStatus('Escribe el evento.', true);
+      const logo = ownerLogo();
       const item = {
-        id: String(Date.now()), text, ownerName: currentUser, ownerEmail: currentEmail, avatar: compactAvatarForBus(logo),
+        id: String(Date.now()),
+        text,
+        ownerEmail: OWNER_EMAIL,
+        avatar: compactAvatarForBus(logo),
         targetAt: Date.now() + durationToMs(document.getElementById('adminSchedDelay').value, document.getElementById('adminSchedDelayUnit').value)
       };
       const list = [{ ...item, avatar: logo }, ...loadSched()];
-      saveSched(list); renderScheduledBanner(); renderScheduledList(); playGlobalSound();
+      saveSched(list);
+      renderScheduledBanner();
+      renderScheduledList();
+      playGlobalSound();
       adminChannel?.postMessage({ type: 'sched_sync', list });
       try {
-        await supabaseFetch('chat', { method: 'POST', body: { who: `⏱️ Owner · ${currentUser}`, text: `__SCHED__:${JSON.stringify(item)}` } });
-        setAdminStatus('Programación guardada en Supabase (global).');
-      } catch (e) { setAdminStatus('NO SE GUARDÓ EN SUPABASE: ' + e.message, true); }
+        await supabaseFetch('chat', { method: 'POST', body: { who: OWNER_EMAIL, text: `__SCHED__:${JSON.stringify(item)}` } });
+        setAdminStatus('Evento programado.');
+      } catch (e) { setAdminStatus('Error: ' + e.message, true); }
     }
 
     async function adminUnscheduleMessage() {
       const list = loadSched();
       if (!list.length) return;
       const removed = list.shift();
-      saveSched(list); renderScheduledBanner(); renderScheduledList();
+      saveSched(list);
+      renderScheduledBanner();
+      renderScheduledList();
       adminChannel?.postMessage({ type: 'sched_sync', list });
-      try { await supabaseFetch('chat', { method: 'POST', body: { who: `⏱️ Owner · ${currentUser}`, text: `__SCHED_CLEAR__:${removed.id}` } }); } catch {}
+      try { await supabaseFetch('chat', { method: 'POST', body: { who: OWNER_EMAIL, text: `__SCHED_CLEAR__:${removed.id}` } }); } catch {}
     }
 
     function renderScheduledList() {
@@ -917,17 +707,13 @@
       box.innerHTML = list.map(i => `<div class="admin-row"><span><strong>${esc(i.text)}</strong> · ${formatCountdown(i.targetAt - Date.now())}</span></div>`).join('');
     }
 
-    // --- Chat & Bus Universal ---
     function renderChatMsg(msg) {
       const item = document.createElement('div');
       item.className = 'chat-item' + (msg.isGlobal ? ' global-msg' : '');
       const av = document.createElement('div'); av.className = 'chat-av';
-      const resolvedAv = msg.email
-        ? emailLogoFor(msg.email)
-        : (msg.avatar || { text: msg.avatarText || '@', url: msg.avatarUrl || null, bg: '#111827' });
-      applyAvatarEl(av, resolvedAv, '@');
+      applyAvatarEl(av, ownerLogo(), '👤');
       const body = document.createElement('div');
-      body.innerHTML = `<div class="chat-who">${esc(msg.who)}</div><div class="chat-txt">${esc(msg.text)}</div>`;
+      body.innerHTML = `<div class="chat-who">${esc(OWNER_EMAIL)}</div><div class="chat-txt">${esc(msg.text)}</div>`;
       item.appendChild(av); item.appendChild(body);
       pageChatList.appendChild(item);
       pageChatList.scrollTop = pageChatList.scrollHeight;
@@ -938,35 +724,10 @@
       if (t.startsWith('__BANNER__:')) {
         try {
           const d = JSON.parse(t.slice(11));
-          const ownerEmail = normEmail(d.ownerEmail || ADMIN_EMAIL);
-          if (d.av) saveGlobalAvatar(ownerEmail, d.av);
+          if (d.av) saveGlobalAvatar(OWNER_EMAIL, d.av);
           const lastId = localStorage.getItem(KEYS.lastBannerId);
           if (String(d.id) !== String(lastId)) {
-            showGlobalBanner(d.text, d.dur || 10000, d.ownerName || 'Owner', d.av || emailLogoFor(ownerEmail), true, d.id, ownerEmail);
-          }
-        } catch {}
-        return true;
-      }
-      if (t.startsWith('__POLL__:')) {
-        try {
-          const p = JSON.parse(t.slice(9));
-          const ownerEmail = normEmail(p.ownerEmail || ADMIN_EMAIL);
-          if (p.avatar) saveGlobalAvatar(ownerEmail, p.avatar);
-          const cur = loadPoll();
-          const mergedVotes = (cur && Number(cur.id) === Number(p.id)) ? { ...(p.votesByUser || {}), ...(cur.votesByUser || {}) } : (p.votesByUser || {});
-          savePoll({ ...p, ownerEmail, avatar: p.avatar || emailLogoFor(ownerEmail), votesByUser: mergedVotes });
-          renderPollBanner();
-        } catch {}
-        return true;
-      }
-      if (t.startsWith('__POLL_VOTE__:')) {
-        try {
-          const v = JSON.parse(t.slice(14));
-          const cur = loadPoll();
-          if (cur && Number(cur.id) === Number(v.id)) {
-            cur.votesByUser = cur.votesByUser || {};
-            cur.votesByUser[v.voterId] = v.optIdx;
-            savePoll(cur); renderPollBanner();
+            showGlobalBanner(d.text, d.dur || 10000, d.av || ownerLogo(), true, d.id);
           }
         } catch {}
         return true;
@@ -974,10 +735,13 @@
       if (t.startsWith('__SCHED__:')) {
         try {
           const s = JSON.parse(t.slice(10));
-          const ownerEmail = normEmail(s.ownerEmail || ADMIN_EMAIL);
-          if (s.avatar) saveGlobalAvatar(ownerEmail, s.avatar);
+          if (s.avatar) saveGlobalAvatar(OWNER_EMAIL, s.avatar);
           const list = loadSched();
-          if (!list.some(x => String(x.id) === String(s.id))) { list.unshift({ ...s, ownerEmail, avatar: s.avatar || emailLogoFor(ownerEmail) }); saveSched(list); renderScheduledBanner(); }
+          if (!list.some(x => String(x.id) === String(s.id))) {
+            list.unshift({ ...s, avatar: s.avatar || ownerLogo() });
+            saveSched(list);
+            renderScheduledBanner();
+          }
         } catch {}
         return true;
       }
@@ -990,7 +754,7 @@
       if (t.startsWith('__AVATAR__:')) {
         try {
           const a = JSON.parse(t.slice(11));
-          if (a.email && a.avatar) { saveGlobalAvatar(a.email, a.avatar); renderPollBanner(); renderScheduledBanner(); }
+          if (a.avatar) { saveGlobalAvatar(OWNER_EMAIL, a.avatar); renderScheduledBanner(); }
         } catch {}
         return true;
       }
@@ -1001,38 +765,23 @@
       try {
         const rows = await supabaseFetch('chat', { query: '?select=*&order=id.asc&limit=120' });
         if (!Array.isArray(rows)) return;
-
         rows.forEach(r => {
           const t = String(r.text || '');
-          if (t.startsWith('__BANNER__:') || t.startsWith('__POLL__:') || t.startsWith('__POLL_VOTE__:') || t.startsWith('__SCHED__:') || t.startsWith('__SCHED_CLEAR__:') || t.startsWith('__AVATAR__:')) {
+          if (t.startsWith('__BANNER__:') || t.startsWith('__SCHED__:') || t.startsWith('__SCHED_CLEAR__:') || t.startsWith('__AVATAR__:')) {
             processControlRow(r);
           }
         });
-
         const normalRows = rows.filter(r => {
           const t = String(r.text || '');
           return !t.startsWith('__') && r.id != null;
         });
-
         const sig = normalRows.map(r => `${r.id}:${r.text}`).join('|');
         if (pageChatList.dataset.sig === sig) return;
         pageChatList.dataset.sig = sig;
-
         pageChatList.innerHTML = '';
-        normalRows.forEach(r => {
-          const rowEmail = normEmail(r.email || r.sender_email || '');
-          renderChatMsg({
-            who: r.who,
-            text: r.text,
-            email: rowEmail || undefined,
-            avatar: rowEmail
-              ? emailLogoFor(rowEmail)
-              : { text: r.avatarText || r.avatartext || '@', url: r.avatarUrl || r.avatarurl || null, bg: '#111827' }
-          });
-        });
-        syncGlobalBrandLogo();
+        normalRows.forEach(r => renderChatMsg({ who: OWNER_EMAIL, text: r.text }));
       } catch (e) {
-        setAdminStatus('Error leyendo chat Supabase: ' + e.message, true);
+        setAdminStatus('Error leyendo chat: ' + e.message, true);
       }
     }
 
@@ -1041,34 +790,27 @@
       const txt = inp.value.trim();
       if (!txt) return;
       inp.value = '';
-      renderChatMsg({ who: currentUser, text: txt, avatar: currentAvatar, email: currentEmail });
-      channel?.postMessage({ who: currentUser, text: txt, avatar: currentAvatar, email: currentEmail });
+      renderChatMsg({ who: OWNER_EMAIL, text: txt });
+      channel?.postMessage({ who: OWNER_EMAIL, text: txt });
       try {
-        await supabaseFetch('chat', { method: 'POST', body: { who: currentUser, text: txt } });
+        await supabaseFetch('chat', { method: 'POST', body: { who: OWNER_EMAIL, text: txt } });
         loadCloudChat();
       } catch (e) {
         setAdminStatus('Error enviando chat: ' + e.message, true);
       }
     }
 
-    // --- Perfil & Auth ---
-    function accountKeyForEmail(email) { return 'rox_shit_private_' + encodeURIComponent(normEmail(email)); }
-    function loadPrefs(k = accountKey) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } }
-    function savePrefs(patch) { if (accountKey) try { localStorage.setItem(accountKey, JSON.stringify({ ...loadPrefs(), ...patch })); } catch {} }
-
     function applyAvatar(textOrUrl, isUrl = false, persist = true) {
-      const bg = emailColor(currentEmail);
-      currentAvatar = isUrl ? { text: '', url: textOrUrl, bg, email: currentEmail } : { text: textOrUrl, url: null, bg, email: currentEmail };
-      ['profilePic', 'homePic', 'navAv'].forEach(id => applyAvatarEl(document.getElementById(id), currentAvatar, emailMonogramLogo(currentEmail).text));
+      currentAvatar = isUrl ? { text: '', url: textOrUrl, bg: '#111827' } : { text: textOrUrl, url: null, bg: '#111827' };
+      ['profilePic', 'homePic', 'navAv'].forEach(id => applyAvatarEl(document.getElementById(id), currentAvatar, '👤'));
       if (currentEmail) saveGlobalAvatar(currentEmail, currentAvatar);
-      syncGlobalBrandLogo();
       if (persist) {
         savePrefs(isUrl ? { avatarUrl: textOrUrl, avatarPreset: null } : { avatarPreset: textOrUrl, avatarUrl: null });
         const compactAv = compactAvatarForBus(currentAvatar);
         adminChannel?.postMessage({ type: 'avatar_sync', email: currentEmail, avatar: compactAv });
-        supabaseFetch('chat', { method: 'POST', body: { who: `🖼️ ${currentUser}`, text: `__AVATAR__:${JSON.stringify({ email: currentEmail, avatar: compactAv })}` } }).catch(() => {});
+        supabaseFetch('chat', { method: 'POST', body: { who: OWNER_EMAIL, text: `__AVATAR__:${JSON.stringify({ email: currentEmail, avatar: compactAv })}` } }).catch(() => {});
       }
-      renderPollBanner(); renderScheduledBanner();
+      renderScheduledBanner();
     }
 
     function enterAppWithSession(username, email) {
@@ -1079,25 +821,22 @@
       balance = Number.isFinite(Number(prefs.balance)) ? Number(prefs.balance) : MIN_BALANCE;
       document.getElementById('balanceVal').textContent = balance;
       document.getElementById('homeUsername').textContent = currentUser;
-      document.getElementById('homeEmailSub').textContent = `Cuenta: ${currentEmail}`;
-      document.getElementById('profileMeta').textContent = `${currentUser} · ${currentEmail}`;
+      document.getElementById('homeEmailSub').textContent = OWNER_EMAIL;
+      document.getElementById('profileMeta').textContent = `${currentUser} · ${OWNER_EMAIL}`;
       document.getElementById('editUsername').value = currentUser;
 
-      let users = [];
-      try { users = JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch {}
-      const idx = users.findIndex(u => normEmail(u.email) === currentEmail);
-      if (idx >= 0) users[idx] = { username: currentUser, email: currentEmail }; else users.push({ username: currentUser, email: currentEmail });
-      try { localStorage.setItem(KEYS.users, JSON.stringify(users)); } catch {}
-
-      const logo = emailLogoFor(currentEmail);
+      const logo = ownerLogo();
       if (logo.url) applyAvatar(logo.url, true, false);
       else applyAvatar(logo.text, false, false);
       if (prefs.wallValue) setWallpaper(prefs.wallValue, Boolean(prefs.wallIsImage), false);
 
-      document.getElementById('adminPanelBtn').classList.toggle('visible', isAuthorizedAdmin());
+      document.getElementById('adminPanelBtn').classList.toggle('visible', isOwnerAdmin());
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appShell').classList.add('active');
-      renderPollBanner(); renderScheduledBanner(); renderGames(); loadCloudChat(); renderSaveSummary();
+      renderScheduledBanner();
+      renderGames();
+      loadCloudChat();
+      renderSaveSummary();
     }
 
     document.getElementById('loginForm').addEventListener('submit', e => {
@@ -1116,9 +855,7 @@
       savePrefs({ username: currentUser, balance });
       currentEmail = '';
       accountKey = '';
-      currentAvatar = { text: '@', url: null, bg: '#111827', email: '' };
       setWallpaper('#ffffff', false, false);
-      syncGlobalBrandLogo();
       document.getElementById('appShell').classList.remove('active');
       document.getElementById('authScreen').classList.remove('hidden');
     }
@@ -1135,47 +872,28 @@
     }
     function uploadWallpaper(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setWallpaper(r.result, true, true); r.readAsDataURL(f); }
 
-    // --- Admin Panel ---
     function openAdminPanel() {
-      if (!isAuthorizedAdmin()) return;
-      const users = (() => { try { return JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch { return []; } })();
-      document.getElementById('adminGrantSelect').innerHTML = users.filter(u => normEmail(u.email) !== ADMIN_EMAIL).map(u => `<option value="${esc(u.email)}">${esc(u.username)} (${esc(u.email)})</option>`).join('') || '<option value="">Sin usuarios</option>';
-      document.getElementById('adminRealUsersList').innerHTML = users.map(u => `<option value="${esc(u.username)}"></option><option value="${esc(u.email)}"></option>`).join('');
-      document.getElementById('adminUsersList').innerHTML = users.map(u => `<div class="admin-row"><span><strong>${esc(u.username)}</strong> · ${esc(u.email)}</span><button class="mini-btn" onclick="document.getElementById('adminTargetUser').value='${esc(u.username)}'">Elegir</button></div>`).join('');
+      if (!isOwnerAdmin()) return;
       renderScheduledList();
       renderAdminGames();
       document.getElementById('adminModal').classList.add('open');
     }
     function closeAdminPanel() { document.getElementById('adminModal').classList.remove('open'); }
-    function adminGrantAdmin() {
-      const em = normEmail(document.getElementById('adminGrantSelect').value);
-      if (!em) return;
-      const next = [...new Set([...getDelegatedAdmins(), em])];
-      localStorage.setItem(KEYS.admins, JSON.stringify(next));
-      setAdminStatus(`Admin dado a ${em}`);
-    }
     function adminGiveSelfCoins() { balance += Number(document.getElementById('adminSelfCoins').value) || 0; document.getElementById('balanceVal').textContent = balance; savePrefs({ balance }); setAdminStatus(`Saldo: 💷 ${balance}`); }
     function adminGiveAllCoins() {
       const amt = Number(document.getElementById('adminAllCoins').value) || 0;
-      const users = (() => { try { return JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch { return []; } })();
-      users.forEach(u => { const k = accountKeyForEmail(u.email); const p = loadPrefs(k); localStorage.setItem(k, JSON.stringify({ ...p, balance: (Number(p.balance) || MIN_BALANCE) + amt })); });
       balance += amt; document.getElementById('balanceVal').textContent = balance;
-      setAdminStatus(`Enviados 💷 ${amt} a todos.`);
+      savePrefs({ balance });
+      setAdminStatus(`Enviados 💷 ${amt}.`);
     }
     function adminGiveUserCoins() {
-      const q = document.getElementById('adminTargetUser').value.trim().toLowerCase();
       const amt = Number(document.getElementById('adminTargetCoins').value) || 0;
-      const users = (() => { try { return JSON.parse(localStorage.getItem(KEYS.users) || '[]'); } catch { return []; } })();
-      const t = users.find(u => normEmail(u.email) === q || u.username.toLowerCase() === q);
-      if (!t) return setAdminStatus('Usuario no encontrado.', true);
-      const k = accountKeyForEmail(t.email); const p = loadPrefs(k);
-      localStorage.setItem(k, JSON.stringify({ ...p, balance: (Number(p.balance) || MIN_BALANCE) + amt }));
-      if (normEmail(t.email) === currentEmail) { balance += amt; document.getElementById('balanceVal').textContent = balance; }
-      setAdminStatus(`Listo: ${t.username} +💷 ${amt}`);
+      balance += amt; document.getElementById('balanceVal').textContent = balance;
+      savePrefs({ balance });
+      setAdminStatus(`Listo: +💷 ${amt}`);
     }
     function adminClearChat() { pageChatList.innerHTML = ''; pageChatList.dataset.sig = ''; setAdminStatus('Chat limpiado localmente.'); }
 
-    // --- Juegos & Studio ---
     function loadGames() { try { return JSON.parse(localStorage.getItem(KEYS.games) || '[]'); } catch { return []; } }
     function saveGames(list) {
       try { localStorage.setItem(KEYS.games, JSON.stringify(list)); } catch {}
@@ -1258,9 +976,8 @@
       tick();
     }
     function closePlayModal() { cancelAnimationFrame(playLoop); document.getElementById('playModal').classList.remove('open'); renderSaveSummary(); }
-    function renderSaveSummary() { document.getElementById('saveSummary').innerHTML = `<div class="save-line">Cuenta: ${esc(currentUser)} (${esc(currentEmail)}) · Saldo: 💷 ${balance}</div>`; }
+    function renderSaveSummary() { document.getElementById('saveSummary').innerHTML = `<div class="save-line">Cuenta: ${esc(currentUser)} · Saldo: 💷 ${balance}</div>`; }
 
-    // --- Navegación & Loops ---
     document.querySelectorAll('.p-btn[data-dir]').forEach(b => {
       const d = b.dataset.dir;
       b.onpointerdown = () => playState.keys[d] = true;
@@ -1294,17 +1011,14 @@
     if (adminChannel) {
       adminChannel.onmessage = ev => {
         const d = ev.data || {};
-        if (d.type === 'announcement') showGlobalBanner(d.text, d.durationMs, d.ownerName, d.av, true, d.id, d.ownerEmail || ADMIN_EMAIL);
-        if (d.type === 'poll_sync') { savePoll(d.poll); renderPollBanner(); }
+        if (d.type === 'announcement') showGlobalBanner(d.text, d.durationMs, d.av, true, d.id);
         if (d.type === 'sched_sync') { saveSched(d.list); renderScheduledBanner(); }
-        if (d.type === 'avatar_sync') { saveGlobalAvatar(d.email, d.avatar); renderPollBanner(); renderScheduledBanner(); }
+        if (d.type === 'avatar_sync') { saveGlobalAvatar(OWNER_EMAIL, d.avatar); renderScheduledBanner(); }
       };
     }
 
     setInterval(() => {
       renderScheduledBanner();
-      renderPollBanner();
-      syncGlobalBrandLogo();
       if (document.getElementById('appShell').classList.contains('active')) loadCloudChat();
     }, 3000);
   </script>
