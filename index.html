@@ -72,7 +72,7 @@
       background-size: 320% 320%;
       animation: ownerRainbowShift 3.6s ease infinite;
       color: #090d16; border: 2px solid #ffffff; border-radius: 14px;
-      padding: 12px 16px; box-shadow: 0 16px 38px rgba(2, 6, 23, 0.48);
+      padding: 13px 16px; box-shadow: 0 16px 38px rgba(2, 6, 23, 0.48);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       opacity: 0; pointer-events: none; transition: transform 0.28s ease, opacity 0.28s ease;
     }
@@ -80,18 +80,19 @@
       transform: translateX(-50%) translateY(0);
       opacity: 1; pointer-events: auto;
     }
-    .global-banner-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .global-banner-left { display: flex; align-items: center; gap: 13px; min-width: 0; }
     .global-banner-av {
-      width: 42px; height: 42px; border-radius: 50%; background: #111827; color: #fff;
-      border: 2px solid #ffffff; display: grid; place-items: center;
-      font-weight: 900; font-size: 16px; overflow: hidden;
+      width: 54px; height: 54px; border-radius: 50%; background: #111827; color: #fff;
+      border: 2.5px solid #ffffff; display: grid; place-items: center;
+      font-weight: 900; font-size: 20px; overflow: hidden;
       background-size: cover; background-position: center; flex: 0 0 auto;
+      box-shadow: 0 6px 14px rgba(2, 6, 23, 0.28);
     }
     .global-banner-tag {
       font-size: 11px; font-weight: 900; letter-spacing: 0.7px; text-transform: uppercase;
       background: rgba(9, 13, 22, 0.85); color: #fff; padding: 2px 8px; border-radius: 999px; display: inline-block; margin-bottom: 4px;
     }
-    .global-banner-txt { font-size: 17px; font-weight: 900; line-height: 1.25; word-break: break-word; text-shadow: 0 1px 0 rgba(255,255,255,0.65); }
+    .global-banner-txt { font-size: 18px; font-weight: 900; line-height: 1.25; word-break: break-word; text-shadow: 0 1px 0 rgba(255,255,255,0.65); }
 
     .topbar {
       position: sticky; top: 0; z-index: 30;
@@ -170,6 +171,10 @@
     .chat-item {
       display: flex; align-items: center; gap: 10px;
       padding: 8px 10px; border: 1px solid var(--border); border-radius: 12px; background: #f9fafb;
+    }
+    .chat-item.global-msg {
+      border-color: #f59e0b;
+      background: linear-gradient(90deg, rgba(255,238,0,0.18), rgba(0,176,255,0.14));
     }
     .chat-av {
       width: 34px; height: 34px; border-radius: 50%; background: #111827; color: #fff;
@@ -528,7 +533,6 @@
     </nav>
   </div>
 
-  <!-- Modal de llave "Guardar" al iniciar sesión -->
   <div class="overlay-modal" id="keySaveModal">
     <div class="publish-card">
       <div style="font-weight:900;font-size:16px;margin-bottom:6px;">🔑 Guardar llave de acceso</div>
@@ -554,7 +558,7 @@
       </div>
 
       <div class="admin-sec" id="adminGlobalSecBox">
-        <div class="admin-sec-title">📢 Owner (con sonido tuut + tu nombre y logo)</div>
+        <div class="admin-sec-title">📢 Owner (banner + chat global + sonido tuut)</div>
         <div class="row">
           <input type="text" id="adminGlobalMsg" placeholder="Escribe un anuncio para todos..." />
           <input type="number" id="adminGlobalSec" min="2" max="60" value="8" style="max-width:74px;" title="Segundos" />
@@ -810,10 +814,8 @@
     const normEmail = e => String(e || '').trim().toLowerCase();
     const isOwnerAdmin = () => normEmail(currentEmail) === ADMIN_EMAIL;
 
-    // Siempre reiniciar sesión al salir/recargar
     try { localStorage.removeItem(SAVED_SESSION_KEY); } catch {}
 
-    // --- Bóveda de llave: guarda y rellena nombre, correo y contraseña juntos ---
     function encodeSecret(obj) {
       const json = JSON.stringify(obj);
       const bytes = new TextEncoder().encode(json);
@@ -1196,6 +1198,13 @@ game.addLava(250, 145, 110, 20)`;
         const data = ev.data || {};
         if (data.type === 'announcement' && data.text) {
           showGlobalBanner(data.text, data.seconds || 8, true, data.ownerName || 'Owner', data.avatarText, data.avatarUrl);
+          renderChatMsg({
+            who: `📢 Owner · ${data.ownerName || 'Owner'}`,
+            text: data.text,
+            avatarText: data.avatarText || 'U',
+            avatarUrl: data.avatarUrl || null,
+            isGlobal: true
+          });
         } else if (data.type === 'balance_sync') {
           if (!data.targetEmail || normEmail(data.targetEmail) === normEmail(currentEmail)) {
             refreshBalanceFromStorage();
@@ -1334,7 +1343,7 @@ game.addLava(250, 145, 110, 20)`;
       setAdminStatus(`Admin quitado a ${clean}.`);
     }
 
-    function adminBroadcastMessage() {
+    async function adminBroadcastMessage() {
       if (!isOwnerAdmin()) { setAdminStatus('Solo el Owner puede enviar mensajes globales.', true); return; }
       const text = document.getElementById('adminGlobalMsg').value.trim();
       const seconds = Math.max(2, Math.min(60, Number(document.getElementById('adminGlobalSec').value) || 8));
@@ -1346,7 +1355,22 @@ game.addLava(250, 145, 110, 20)`;
       try { localStorage.setItem(GLOBAL_ANNOUNCEMENT_KEY, JSON.stringify(payload)); } catch {}
       showGlobalBanner(text, seconds, true, ownerName, avatarText, avatarUrl);
       adminChannel?.postMessage({ type: 'announcement', text, seconds, ownerName, avatarText, avatarUrl });
-      setAdminStatus(`Owner · ${ownerName} enviado (${seconds}s) con tu logo y tuut.`);
+
+      const chatPayload = {
+        who: `📢 Owner · ${ownerName}`,
+        text,
+        avatarText,
+        avatarUrl,
+        isGlobal: true
+      };
+      renderChatMsg(chatPayload);
+      channel?.postMessage(chatPayload);
+      try {
+        await supabaseFetch('chat', { method: 'POST', body: { who: chatPayload.who, text: chatPayload.text, avatarText, avatarUrl } });
+      } catch (e) {
+        console.warn('No se pudo guardar anuncio en Supabase:', e.message);
+      }
+      setAdminStatus(`Owner · ${ownerName} enviado al banner y chat (${seconds}s).`);
     }
 
     function adminGiveSelfCoins() {
@@ -2185,7 +2209,8 @@ game.addLava(250, 145, 110, 20)`;
     function uploadWallpaper(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setWallpaper(r.result, true, true); r.readAsDataURL(f); }
 
     function renderChatMsg(msg) {
-      const item = document.createElement('div'); item.className = 'chat-item';
+      const item = document.createElement('div');
+      item.className = 'chat-item' + (msg.isGlobal ? ' global-msg' : '');
       const av = document.createElement('div'); av.className = 'chat-av';
       if (msg.avatarUrl) av.style.backgroundImage = `url("${msg.avatarUrl}")`; else av.textContent = msg.avatarText || 'U';
       const body = document.createElement('div');
@@ -2199,7 +2224,7 @@ game.addLava(250, 145, 110, 20)`;
         const rows = await supabaseFetch('chat', { query: '?select=*&order=id.asc&limit=50' });
         if (Array.isArray(rows) && rows.length) {
           pageChatList.innerHTML = '';
-          rows.forEach(renderChatMsg);
+          rows.forEach(r => renderChatMsg({ ...r, isGlobal: String(r.who || '').startsWith('📢 Owner') }));
         }
       } catch (e) {
         console.warn('Supabase chat sync:', e.message);
